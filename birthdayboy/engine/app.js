@@ -30,7 +30,7 @@ const UI = {
     demo: "Demo con personas inventadas. Lo que escribas queda en este navegador.", made: "Hecho por It's My Day", host: "Vista del anfitrión", back: "Volver a la invitación", coming: "personas vienen", cant: "no pueden", res: "regalos reservados", let: "cartas", none: "Todavía nada.", answers: "Respuestas", err: "No se guardó. Probá de nuevo." },
 };
 /* Tipo de fiesta: agrega su portada, secciones y textos sobre la misma base */
-let K = null; if (E.kind) { for (const f of { kids: ["dinos", "sea", "cake", "kids"] }[E.kind]) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = `engine/${f}.js${window.V || ""}`; s.onload = ok; s.onerror = no; document.head.append(s); }); }
+let K = null; if (E.kind) { for (const f of { kids: ["dinos", "sea", "cake", "kids"], wedding: ["dinos", "tower", "couple", "floor", "wedding"] }[E.kind]) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = `engine/${f}.js${window.V || ""}`; s.onload = ok; s.onerror = no; document.head.append(s); }); }
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const db = makeBackend(E.slug, E.demo ? E.seed : {});
 let lang = store.get("imd_lang") || ((navigator.language || "en").startsWith("es") ? "es" : "en");
@@ -67,8 +67,8 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isInterse
 function details() { document.querySelectorAll(".facts .card, #letter").forEach((c) => seen.has(c.id || c.classList[1]) ? c.classList.add("go", "still") : io.observe(c)); tick(); }
 
 let born = params.has("born") && !E.kind;
-const ex = makeExtras({ $, db, esc, date, calm: () => calm(), toast: (m) => toast(m), hearts: (b) => hearts(b), confetti: () => confetti(), ding: (f, v) => ding(f, v), get fly() { return E.fly || `assets/baby-${baby}.webp`; }, get E() { return E; }, get lang() { return lang; }, get born() { return born; } });
-if (E.kind) { K = window.KINDS[E.kind]({ $, db, esc, store, date, stage, calm: () => calm(), toast: (m) => toast(m), hearts: (b) => hearts(b), confetti: () => confetti(), ding: (f, v) => ding(f, v), get night() { return night; }, setNight: (v) => setNight(v), get mob() { return mob; }, get E() { return E; }, get lang() { return lang; }, get UI() { return UI[lang]; } }); for (const l of ["en", "es"]) Object.assign(UI[l], K.ui[l]); }
+const ex = makeExtras({ $, db, esc, date, calm: () => calm(), toast: (m) => toast(m), hearts: (b) => hearts(b), confetti: () => confetti(), ding: (f, v) => ding(f, v), get fly() { return E.fly || `assets/baby-${baby}.webp`; }, get E() { return E; }, get lang() { return lang; }, get born() { return born; }, get K() { return K; } });
+if (E.kind) { K = window.KINDS[E.kind]({ showCard: (...a) => ex.showCard(...a), $, db, esc, store, date, stage, calm: () => calm(), toast: (m) => toast(m), hearts: (b) => hearts(b), confetti: () => confetti(), ding: (f, v) => ding(f, v), get night() { return night; }, setNight: (v) => setNight(v), get mob() { return mob; }, get E() { return E; }, get lang() { return lang; }, get UI() { return UI[lang]; } }); for (const l of ["en", "es"]) Object.assign(UI[l], K.ui[l]); }
 function page() {
   clearInterval(beatT); beatT = null;
   const u = UI[lang], x = E.text[lang];
@@ -108,7 +108,7 @@ function page() {
   <header class="top"><a class="mark" href="#top">${E.mark || x.name}</a><nav>${(K ? K.nav() : born ? [["guess", u.guessN], ["letter", u.letter], ["album", u.albumN]] : [["rsvp", u.rsvp], ["gifts", u.gifts], ["guess", u.guessN], ["letter", u.letter], ["album", u.albumN]]).map(([h, l]) => `<a href="#${h}">${l}</a>`).join("")}</nav>${langs}</header>
   <main id="top">
   <section class="hero">${ex.flyer()}
-    <div class="copy">${Object.keys(E.babies).length > 1 ? `<div class="who" role="group" aria-label="${u.who}" data-on="${baby}">${Object.entries(E.babies).map(([k]) => `<button data-baby="${k}" aria-pressed="${k === baby}">${u[k]}</button>`).join("")}</div>` : ""}<h1><small>${hi.kicker}</small><span class="nm">${x.name}</span>${E.age ? ` <span class="age" data-n="${E.age}">${E.age}</span>` : ""}</h1><p class="intro">${hi.intro}</p>
+    <div class="copy">${Object.keys(E.babies).length > 1 ? `<div class="who" role="group" aria-label="${u.who}" data-on="${baby}">${Object.entries(E.babies).map(([k]) => `<button data-baby="${k}" aria-pressed="${k === baby}">${u[k]}</button>`).join("")}</div>` : ""}<h1><small>${hi.kicker}</small><span class="nm">${K?.title ? K.title() : x.name}</span>${E.age ? ` <span class="age" data-n="${E.age}">${E.age}</span>` : ""}</h1><p class="intro">${hi.intro}</p>
     <div class="cta">${born ? `<a class="btn" href="#letter">${ex.X().write}</a>` : `<a class="btn" href="#rsvp">${u.rsvp}</a>`}${K ? K.cta() : ""}<button class="btn line" data-night aria-pressed="${night}">${night ? u.lightsOn : u.lightsOff}</button></div></div>
     <div class="art"><div class="stage"></div><p class="tap">${u.tap}</p></div>
   </section>
@@ -186,7 +186,7 @@ function ding(f, vol = 1) { try { ac = ac || new (window.AudioContext || window.
   [[1, .2, 1.8], [2, .05, .9], [5.4, .025, .25]].forEach(([m, v, l]) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = f * m; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + l); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + l + .1); }); } catch {} }
 function tapToy(i) { ding(A[note]); mob?.bounce(i); if (++note === A.length) { note = 0; toast(E.text[lang].song); confetti(); if (!night) setTimeout(() => setNight(true), 900); } }
 function lullaby() { let i = 0; clearTimeout(timer); const step = () => { if (!night || i >= SONG.length) return; if (!document.hidden) { ding(SONG[i], .6); mob?.bounce(i % E.mobile.length, .5); } const long = i % 7 === 6; i++; timer = setTimeout(step, long ? 1150 : 575); }; timer = setTimeout(step, 900); }
-function setNight(on) { night = on; document.body.classList.toggle("night", on); mob?.night(on); const b = $("[data-night]"), u = UI[lang]; if (b) { b.textContent = on ? u.lightsOn : u.lightsOff; b.setAttribute("aria-pressed", on); } if (on) { paintStars(); toast(u.shh); if (!K) lullaby(); } else clearTimeout(timer); }
+function setNight(on) { night = on; document.body.classList.toggle("night", on); K?.party?.(on); mob?.night(on); const b = $("[data-night]"), u = UI[lang]; if (b) { b.textContent = on ? u.lightsOn : u.lightsOff; b.setAttribute("aria-pressed", on); } if (on) { paintStars(); toast(u.shh); if (!K) lullaby(); } else clearTimeout(timer); }
 /* Estrellas proyectadas en toda la página, como la bola disco */
 function paintStars() {
   const p = $("#proj"); if (p.firstChild) return; const c = document.createElement("canvas"), S = c.width = c.height = 1800, x = c.getContext("2d");
@@ -235,7 +235,7 @@ document.addEventListener("change", (e) => {
   if (e.target.name === "going") { const no = e.target.value === "no"; $("#more").hidden = no; $("#more [name=count]").disabled = no; }
 });
 document.addEventListener("submit", async (e) => {
-  e.preventDefault(); const f = e.target, u = UI[lang], v = Object.fromEntries(new FormData(f)); if (!v.name?.trim()) return; v.name = v.name.trim(); const al = new FormData(f).getAll("allergy"); if (al.length) v.allergy = al;
+  e.preventDefault(); const f = e.target, u = UI[lang], v = Object.fromEntries(new FormData(f)); if (!v.name?.trim()) return; v.name = v.name.trim(); const al = new FormData(f).getAll("allergy"); if (al.length) v.allergy = al; if (f.id === "rsvpF") K?.collect?.(f, v);
   try {
     if (f.id === "giveF") { const g = E.gifts.find((i) => i.id === f.dataset.id); const r = await db.add("gifts", { id: g.id, group: !!g.group, name: v.name, mine: true }); $("#dlg").close(); await drawGifts(); if (r.ok) { confetti(); ex.showCard(v.name, g.group ? "" : ex.label(g), u.reserved); } else toast(u.takenErr); }
     if (f.id === "letterF") { await db.add("letters", v); $("#env .sheet").textContent = v.msg; f.reset(); f.hidden = true; $("#env").hidden = false; $("[data-more]").focus({ preventScroll: true }); $("#env").scrollIntoView({ block: "center" }); toast(u.sent); }

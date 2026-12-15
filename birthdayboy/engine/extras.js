@@ -67,14 +67,14 @@ window.makeExtras = (c) => {
   const label = (q) => q[c.lang].replace(/^(A|Una?) /, "").replace(/^./, (m) => m.toLowerCase());
   const baby = () => `<span class="baby" style="background-image:url(${c.fly})"></span>`;
   /* Tarjeta de agradecimiento: se da vuelta al tocarla. Con nombre y regalo queda personalizada */
-  const card = (guest, gift) => { const x = X(), k = E().text[c.lang].thankYou, fill = (s) => esc(s.replace("{guest}", guest || "").replace("{gift}", gift || ""));
-    return `<button class="tc" data-flip aria-pressed="false"><span class="tcF"><i class="puff"></i><i class="puff"></i><i class="puff"></i>${baby()}<b>${x.cover}</b><small>${x.tap}</small></span><span class="tcB"><em>${fill(guest ? k.hi : k.to)}</em><span>${fill(gift ? k.gift : c.born ? k.born : k.text)}</span><strong>${esc(k.sign)}</strong></span></button>`; };
+  const card = (guest, gift, key) => { const x = X(), k = E().text[c.lang].thankYou, fill = (s) => esc(s.replace("{guest}", guest || "").replace("{gift}", gift || ""));
+    return `<button class="tc" data-flip aria-pressed="false"><span class="tcF"><i class="puff"></i><i class="puff"></i><i class="puff"></i>${baby()}<b>${x.cover}</b><small>${x.tap}</small></span><span class="tcB"><em>${fill(guest ? k.hi : k.to)}</em><span>${fill(key ? k[key] : gift ? k.gift : c.born ? k.born : k.text)}</span><strong>${esc(k.sign)}</strong></span></button>`; };
   const thankYou = () => `<section id="thanks"><div><h2>${X().cT}</h2><p class="lead">${X().cP(E().hosts[c.lang])}</p></div>${card()}</section>`;
-  function showCard(guest, gift, title = "") { const d = $("#dlg"); d.innerHTML = `<div class="cardBox"><h2 id="dlgT">${title || X().cover}</h2>${card(guest, gift)}<button class="btn" data-close>${X().close}</button></div>`; if (!d.open) d.showModal(); }
+  function showCard(guest, gift, title = "", key) { const d = $("#dlg"); d.innerHTML = `<div class="cardBox"><h2 id="dlgT">${title || X().cover}</h2>${card(guest, gift, key)}<button class="btn" data-close>${X().close}</button></div>`; if (!d.open) d.showModal(); }
   const flyer = () => `<div class="sky" aria-hidden="true"><div class="flyer"><i></i><i></i><i></i><i></i><div class="loop">${baby()}</div></div></div>`;
 
   async function thanks() { const x = X(), [gf, fd, th] = await Promise.all(["gifts", "fund", "thanks"].map((t) => db.list(t)));
-    const list = [...gf.map((r) => { const q = E().gifts.find((i) => i.id === r.id); return { k: r.id + "|" + r.name, n: r.name, g: q ? label(q) : "" }; }), ...fd.map((r, i) => ({ k: "fund|" + i + r.name, n: r.name, g: x.diapers }))];
+    const list = [...gf.map((r) => { const q = E().gifts.find((i) => i.id === r.id); return { k: r.id + "|" + r.name, n: r.name, g: q ? label(q) : "" }; }), ...fd.map((r, i) => ({ k: "fund|" + i + r.name, n: r.name, g: x.diapers })), ...((await c.K?.thanks?.()) || []).map((r, i) => ({ k: "m|" + i + r.name, n: r.name, g: r.gift }))];
     return `<h2>${x.tT}</h2><p class="small">${x.tP}</p><ul class="thanks">${list.map((r) => { const on = th.some((t) => t.k === r.k); return `<li class="${on ? "on" : ""}"><label><input type="checkbox" data-thank="${esc(r.k)}" ${on ? "checked" : ""}><b>${esc(r.n)}</b><span>${esc(r.g)}</span></label><p>${esc(E().text[c.lang].thankMsg?.replace("{guest}", r.n).replace("{gift}", r.g) ?? x.msg(r.n, r.g, name(), E().hosts[c.lang]))}</p><button class="btn line sm" data-copy>${x.copy}</button></li>`; }).join("")}</ul>`; }
 
   document.addEventListener("click", async (e) => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset, x = X();
