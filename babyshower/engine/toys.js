@@ -91,7 +91,19 @@ window.loadToys = async function () {
     pineapple() { const g = G(ball(felt(C.butter), .66, 0, -.25, 0, .95, 1.15, .95)); for (let i = 0; i < 70; i++) { const y = 1 - i / 69 * 2, r = Math.sqrt(1 - y * y), a = i * 2.4; if (Math.sin(a) * r > .75 && y < .45 && y > -.4) continue; g.add(ball(felt(C.orange), .065, Math.cos(a) * r * .63, y * .76 - .25, Math.sin(a) * r * .63)); } for (let i = 0; i < 12; i++) { const a = i * 2.4, k = i / 12; g.add(at(ball(felt(C.leaf), .13, 0, 0, 0, .9, 3, .5), Math.cos(a) * .2 * (1 - k), .72 + k * .2, Math.sin(a) * .2 * (1 - k), Math.sin(a) * .6 * (1 - k), 0, -Math.cos(a) * .7 * (1 - k))); } g.add(face(0, -.2, .65, 1.35)); return g; },
     watermelon() { const geo = new T.SphereGeometry(.95, 160, 60), p = geo.attributes.position, col = [], A = new T.Color("#4fb06a"), B = new T.Color("#176043"); for (let i = 0; i < p.count; i++) { const y = p.getY(i), a = Math.atan2(p.getZ(i), p.getX(i)), v = Math.sin(a * 9 + Math.sin(y * 14) * .55), c = A.clone().lerp(B, Math.min(1, Math.max(0, v * 4 + .2))); col.push(c.r, c.g, c.b); } geo.setAttribute("color", new T.Float32BufferAttribute(col, 3)); const m = gloss("#ffffff"); m.vertexColors = true; const o = new T.Mesh(geo, m); o.scale.set(1.1, .92, .95); return G(o, face(0, 0, .91, 1.6), caps(felt(C.leaf), .05, .18, .03, .95, 0, 0, 0, -.4)); },
   };
+  // Bebé volador: t de 0 a 1 es un ciclo completo (capa y piernas). Vuela hacia la derecha.
+  function baby(t) {
+    const w = t * Math.PI * 2, skin = felt(C.skin), suit = felt(C.white), hair = felt(C.brown), g = G();
+    const fc = face(0, -.03, .5, 1.12, true); [1, 3].forEach((i, n) => at(fc.children[i], (n ? 1 : -1) * .36, -.12, -.17, 0, (n ? 1 : -1) * .85)); const head = G(ball(skin, .56, 0, 0, 0, 1.04, .97, .95), ball(skin, .11, -.57, -.04, 0), ball(skin, .11, .57, -.04, 0), fc, ring(hair, .1, .035, .02, .58, .1, 0, .3, -.4, 4.6), caps(hair, .04, .1, -.1, .55, .12, 0, 0, .7));
+    g.add(at(head, .55, .24 + .02 * Math.sin(w), .12, -.05, .42, .05));
+    g.add(at(ball(suit, .42, 0, 0, 0, 1.35, .92, .95), -.2, -.12, 0, 0, 0, .12), ball(suit, .4, -.58, -.18, 0, 1, .95, 1), at(ring(felt(C.sky), .33, .075, 0, 0, 0, 0, Math.PI / 2 - .2), .22, -.02, .04));
+    const st = star(C.butter, false); st.scale.setScalar(.2); g.add(at(st, -.2, -.1, .42, 0, 0, .1));
+    g.add(caps(suit, .135, .36, .72, -.32, .34, 0, 0, -1.35), ball(skin, .145, 1.04, -.25, .34), caps(suit, .13, .3, .1, -.42, .4, 0, 0, .5), ball(skin, .14, .22, -.64, .42));
+    [[1, .24], [-1, -.2]].forEach(([d, z]) => { const a = .2 * Math.sin(w * 2) * d, leg = G(caps(suit, .16, .3, -.22, 0, 0, 0, 0, Math.PI / 2), ball(skin, .165, -.52, .04, 0, 1, 1.1, .9)); g.add(at(leg, -.78, -.2, z, 0, 0, -.12 + a)); });
+    const N = 26, M = 12, pos = [], idx = []; for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) { const u = i / N, v = j / M, k = .34 + u * .5, f = u * u * .17 * Math.sin(w - u * 5.5 + v * 1.2) + .035 * u * Math.sin(w * 2 + v * 7); pos.push(.2 - u * 1.65, .16 + u * .26 + v * k + f, .12 - v * .5 + f * .6); if (i < N && j < M) { const q = i * (M + 1) + j; idx.push(q, q + 1, q + M + 1, q + 1, q + M + 2, q + M + 1); } }
+    const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); const cm = felt(C.sky); cm.side = T.DoubleSide; cm.bumpMap = null; g.add(new T.Mesh(geo, cm)); return g;
+  }
   const env = (r) => new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
   const lights = () => { const k = new T.DirectionalLight("#fff3df", 2.1); k.position.set(-3, 5, 6); const f = new T.DirectionalLight("#b9ccff", .8); f.position.set(5, 0, 3); return { k, f }; };
-  return { T, C, toys, felt, gloss, ball, cyl, ring, G, at, env, lights };
+  return { T, C, toys, baby, felt, gloss, ball, cyl, ring, G, at, env, lights };
 };
