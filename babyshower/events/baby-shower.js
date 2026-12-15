@@ -27,6 +27,7 @@ window.EVENT = {
       quizTitle: "Ashley or Jake?", quizIntro: "Ten small confessions. Guess whose they are.",
       results: ["Are you sure you're at the right shower?", "Not bad. You clearly follow them on Instagram.", "Perfect score. {name} will be asking you for the family gossip."],
       letterTitle: "A letter for {name}", letterIntro: "A wish, a piece of advice, or a good story about {her|his} parents. Ashley and Jake will read it to {her|him}.",
+      thankYou: { to: "Dear friends and family,", hi: "Dear {guest},", text: "Thank you for every gift, every letter and every opinion about names. {name} isn't here yet and already has a crowd waiting.", gift: "Thank you for the {gift}. It means a lot to us, and we'll make sure {name} knows it came from you.", born: "Thank you for every gift, every letter and every guess. {name} is here, and can't wait to meet you.", sign: "Love, Ashley, Jake and {name}" },
       letterSample: { text: "Dear {name},\nWe can't wait to meet you. We've been counting the days, painting your room and arguing over who gets to hold you first. (It's going to be me.) The cookie jar already has your name on it.", sign: "Love, Grammy" },
     },
     es: {
@@ -37,6 +38,7 @@ window.EVENT = {
       quizTitle: "¿Ashley o Jake?", quizIntro: "Diez pequeñas confesiones. Adiviná de quién es cada una.",
       results: ["¿Seguro que es este el baby shower?", "Nada mal. Se nota que los seguís en Instagram.", "Puntaje perfecto. {name} te va a pedir a vos los chismes de la familia."],
       letterTitle: "Una carta para {name}", letterIntro: "Un deseo, un consejo o una buena historia de sus papás. Ashley y Jake se la van a leer.",
+      thankYou: { to: "Querida familia, queridos amigos:", hi: "Hola, {guest}:", text: "Gracias por cada regalo, cada carta y cada opinión sobre el nombre. {name} todavía no llegó y ya tiene mucha gente esperando.", gift: "Gracias por tu regalo: {gift}. Significa mucho para nosotros, y le vamos a contar a {name} que fue de tu parte.", born: "Gracias por cada regalo, cada carta y cada apuesta. {name} ya está acá y tiene muchas ganas de conocerte.", sign: "Con amor, Ashley, Jake y {name}" },
       letterSample: { text: "Querid{a|o} {name}:\nAnsiamos conocerte. Venimos contando los días, pintando tu cuarto y discutiendo quién te va a alzar primero. (Voy a ser yo.) El frasco de galletitas ya tiene tu nombre.", sign: "Con amor, tu abuela" },
     },
   },

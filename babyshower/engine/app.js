@@ -65,7 +65,7 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isInterse
 function details() { document.querySelectorAll(".facts .card, #letter").forEach((c) => seen.has(c.id || c.classList[1]) ? c.classList.add("go", "still") : io.observe(c)); tick(); }
 
 let born = params.has("born");
-const ex = makeExtras({ $, db, esc, date, calm: () => calm(), toast: (m) => toast(m), hearts: (b) => hearts(b), confetti: () => confetti(), get E() { return E; }, get lang() { return lang; }, get born() { return born; } });
+const ex = makeExtras({ $, db, esc, date, calm: () => calm(), toast: (m) => toast(m), hearts: (b) => hearts(b), confetti: () => confetti(), ding: (f, v) => ding(f, v), get who() { return baby; }, get E() { return E; }, get lang() { return lang; }, get born() { return born; } });
 function page() {
   clearInterval(beatT); beatT = null;
   const u = UI[lang], x = E.text[lang];
@@ -103,12 +103,12 @@ function page() {
   ${E.demo ? `<p class="demo">${u.demo}</p>` : ""}
   <header class="top"><a class="mark" href="#top">${x.name}</a><nav>${(born ? [["guess", u.guessN], ["letter", u.letter], ["album", u.albumN]] : [["rsvp", u.rsvp], ["gifts", u.gifts], ["guess", u.guessN], ["letter", u.letter], ["album", u.albumN]]).map(([h, l]) => `<a href="#${h}">${l}</a>`).join("")}</nav>${langs}</header>
   <main id="top">
-  <section class="hero">
+  <section class="hero">${ex.flyer()}
     <div class="copy">${Object.keys(E.babies).length > 1 ? `<div class="who" role="group" aria-label="${u.who}" data-on="${baby}">${Object.entries(E.babies).map(([k]) => `<button data-baby="${k}" aria-pressed="${k === baby}">${u[k]}</button>`).join("")}</div>` : ""}<h1><small>${hi.kicker}</small><span class="nm">${x.name}</span></h1><p class="intro">${hi.intro}</p>
     <div class="cta">${born ? `<a class="btn" href="#letter">${ex.X().write}</a>` : `<a class="btn" href="#rsvp">${u.rsvp}</a>`}<button class="btn line" data-night aria-pressed="${night}">${night ? u.lightsOn : u.lightsOff}</button></div></div>
     <div class="art"><div class="stage"></div><p class="tap">${u.tap}</p></div>
   </section>
-  ${born ? ex.birth() + ex.guess() + letter + ex.album() : facts + rsvp + gifts + game + ex.guess() + letter + ex.album()}
+  ${born ? ex.birth() + ex.guess() + letter + ex.album() + ex.thankYou() : facts + rsvp + gifts + game + ex.guess() + letter + ex.album() + ex.thankYou()}
   </main>
   <footer><span>${u.made}</span>${E.demo ? `<span class="prev"><button data-born>${born ? ex.X().back : ex.X().see}</button><a href="?event=${E.slug}&host">${u.host}</a></span>` : ""}</footer>`;
   $(".stage").replaceWith(stage);
@@ -233,7 +233,7 @@ document.addEventListener("change", (e) => {
 document.addEventListener("submit", async (e) => {
   e.preventDefault(); const f = e.target, u = UI[lang], v = Object.fromEntries(new FormData(f)); v.name = v.name.trim(); if (!v.name) return;
   try {
-    if (f.id === "giveF") { const g = E.gifts.find((i) => i.id === f.dataset.id); const r = await db.add("gifts", { id: g.id, group: !!g.group, name: v.name, mine: true }); $("#dlg").close(); await drawGifts(); toast(r.ok ? u.reserved : u.takenErr); if (r.ok) confetti(); }
+    if (f.id === "giveF") { const g = E.gifts.find((i) => i.id === f.dataset.id); const r = await db.add("gifts", { id: g.id, group: !!g.group, name: v.name, mine: true }); $("#dlg").close(); await drawGifts(); if (r.ok) { confetti(); ex.showCard(v.name, g.group ? "" : ex.label(g), u.reserved); } else toast(u.takenErr); }
     if (f.id === "letterF") { await db.add("letters", v); $("#env .sheet").textContent = v.msg; f.reset(); f.hidden = true; $("#env").hidden = false; $("[data-more]").focus({ preventScroll: true }); $("#env").scrollIntoView({ block: "center" }); toast(u.sent); }
     if (f.id === "rsvpF") { await db.add("rsvp", v); f.reset(); $("#more").hidden = false; $("#more [name=count]").disabled = false; toast(v.going === "yes" ? u.okYes : u.okNo); if (v.going === "yes") confetti(); }
   } catch { toast(u.err); }
