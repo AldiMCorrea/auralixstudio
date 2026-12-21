@@ -24,7 +24,7 @@ button{font:inherit;font-weight:700;min-height:50px;width:100%;margin-top:14px;b
 <script>
 (()=>{
 const $=i=>document.getElementById(i),K='casa-llave',un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),en=u=>btoa(String.fromCharCode(...u));
-let dat;const datos=()=>dat||=fetch('d.bin?v=64b1003f4d').then(r=>{if(!r.ok)throw Error('red');return r.arrayBuffer()}).catch(e=>{dat=null;throw Error('red')});
+let dat;const datos=()=>dat||=fetch('d.bin?v=2b6f567876').then(r=>{if(!r.ok)throw Error('red');return r.arrayBuffer()}).catch(e=>{dat=null;throw Error('red')});
 async function abrir(raw){
   const d=new Uint8Array(await datos()),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
   const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)));
