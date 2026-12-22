@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cómo CherryPlate cuida tus datos: todo queda en tu iPhone.">
+<title>Privacidad de CherryPlate</title>
+<meta name="robots" content="index,follow">
+<style>
+/* Layout: one readable column, Spanish first, English below; a short summary card on top */
+:root {
+  --bg: #F7F4EA; --fg: #2A2A1F; --muted: #5F5E4C; --card: #FFFFFF; --line: #E3DDC8; --accent: #5B6B2E; --mustard: #A8780A;
+  --font-text: "Inter", -apple-system, system-ui, sans-serif; --font-head: "Nunito", "Inter", -apple-system, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #14160E; --fg: #EEF0E2; --muted: #A9AB95; --card: #1E2116; --line: #31351F; --accent: #C3CF8A; --mustard: #E2AE2A; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #14160E; --fg: #EEF0E2; --muted: #A9AB95; --card: #1E2116; --line: #31351F; --accent: #C3CF8A; --mustard: #E2AE2A; color-scheme: dark }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--font-text) }
+main { max-width: 720px; margin: auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; margin: 0 }
+h1 { font-size: 2rem } h2 { font-size: 1.35rem; margin-top: 8px } h3 { font-size: 1.05rem; margin-top: 4px }
+p, ul { margin: 0 } ul { padding-left: 1.2em; display: grid; gap: 6px }
+.date { color: var(--muted); font-size: .9rem }
+.summary { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; display: grid; gap: 10px }
+.summary strong { color: var(--accent) }
+.section { display: grid; gap: 10px }
+.lang { border-top: 1px solid var(--line); padding-top: 28px }
+.kicker { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mustard) }
+a { color: var(--accent) }
+code { font-size: .9em }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@700;800&display=swap">
+</head>
+<body>
+<main>
+  <header class="section">
+    <span class="kicker">CherryPlate · Auralix Studio</span>
+    <h1>Política de privacidad</h1>
+    <p class="date">Última actualización: 22 de diciembre de 2026</p>
+  </header>
+
+  <div class="summary">
+    <p><strong>En pocas palabras:</strong> tus datos viven en tu iPhone. No tenemos servidores, no pedimos cuenta, no mostramos publicidad y no rastreamos lo que hacés.</p>
+    <p>La app se conecta a internet solo en dos casos: cuando escaneás un código de barras (manda <em>solo el número del código</em> a Open Food Facts para buscar el producto) y para mostrarte la temperatura, cuando pide el clima a Open-Meteo con <em>las coordenadas de tu ciudad, o tu ubicación aproximada redondeada a unos 10 km</em> si la autorizás. Nunca se envía tu dirección.</p>
+  </div>
+
+  <section class="section">
+    <h2>Qué datos guarda la app</h2>
+    <p>Lo que cargás para usarla: tu nombre o apodo, fecha de nacimiento, altura, peso, objetivo, actividad, condiciones de salud y alimentación que elijas indicar, comidas, agua, gimnasio, medicación, ánimo, hambre antes y después de comer, ayuno, días de tu ciclo menstrual si activás esa función, recetas propias, lista de compras, precios y fotos que agregues (tu foto de perfil, las de tus recetas, las de tus comidas y tus fotos de progreso del gimnasio).</p>
+    <p>Todo se guarda <strong>solo en tu teléfono</strong>, protegido por el cifrado de iOS. No lo enviamos a ningún servidor ni lo vemos nosotros.</p>
+  </section>
+
+  <section class="section">
+    <h2>Escáner de alimentos</h2>
+    <ul>
+      <li><strong>Código de barras:</strong> la app manda el número del código a <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, una base abierta de productos, para traer el nombre y los valores nutricionales. No se envía nada más: ni tu nombre, ni tus comidas, ni la imagen.</li>
+      <li><strong>Clima:</strong> para mostrarte la temperatura en "Hoy" y sumar agua los días de calor, la app pide el clima a <a href="https://open-meteo.com/en/terms">Open-Meteo</a> como mucho cada 30 minutos. De entrada usa las coordenadas de la ciudad que indica la zona horaria del teléfono (por ejemplo, el centro de Córdoba). Si activás "Usar mi ubicación aproximada" y das permiso, usa la ubicación aproximada del teléfono <em>redondeada a unos 10 km</em> antes de enviarla: nunca sale tu dirección ni ningún otro dato tuyo. La ubicación no se guarda. Todo se puede apagar en Perfil → Clima.</li>
+      <li><strong>Foto de la tabla nutricional:</strong> se lee dentro de tu teléfono con las herramientas de Apple. La imagen no sale del dispositivo y no se guarda.</li>
+      <li><strong>Foto del plato:</strong> la analizan, dentro de tu iPhone, el modelo de Apple Intelligence y un reconocedor de comidas propio que viene con la app. La foto no sale del dispositivo. Si tenés activado "Guardar la foto en el día", queda guardada en tu teléfono junto a esa comida. Para reconocer mejor tus comidas, la app guarda en el teléfono un resumen numérico de las fotos que anotás (no la imagen).</li>
+      <li><strong>Voz:</strong> si anotás con la voz, el audio se pasa a texto con el reconocimiento de voz de Apple, dentro del teléfono cuando el iPhone lo permite. En algunos modelos, iOS puede enviar el audio a Apple para transcribirlo, según la <a href="https://www.apple.com/legal/privacy/">política de privacidad de Apple</a>. El audio no se guarda. Para entender mejor lo que decís, la app recuerda en el teléfono las palabras que corregiste.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Salud de Apple</h2>
+    <p>Si activás la conexión, la app <strong>lee</strong> tu peso, tus entrenamientos, tus pasos y la energía activa, y <strong>guarda</strong> en Salud el peso que cargás en CherryPlate. Elegís qué compartir en el aviso de iOS y podés cambiarlo cuando quieras en Ajustes → Salud.</p>
+    <p><strong>Ciclo menstrual:</strong> solo si activás esa función, la app lee los días de período que guardan en Salud otras apps (por ejemplo Flo) para estimar tus fases y sugerirte comidas. También podés marcar los días a mano. Estos datos quedan en tu teléfono.</p>
+    <p>Los datos de Salud se usan solo para mostrarte tu progreso dentro de la app. No se usan para publicidad, no se venden y no se comparten con nadie.</p>
+  </section>
+
+  <section class="section">
+    <h2>Cámara, fotos y notificaciones</h2>
+    <ul>
+      <li><strong>Cámara:</strong> para escanear alimentos, sacar la foto del plato y escanear el plan de tu nutricionista.</li>
+      <li><strong>Micrófono y reconocimiento de voz:</strong> solo mientras usás "Anotar con la voz".</li>
+      <li><strong>Ubicación:</strong> solo si activás "Usar mi ubicación aproximada", y solo mientras usás la app, para el clima. Pedimos la ubicación aproximada, no la exacta.</li>
+      <li><strong>Fotos:</strong> solo las que elegís o sacás vos, para tu perfil, tus recetas, tus comidas o para leer un plan. Las fotos de tus comidas y tus fotos de progreso se guardan en tu teléfono y viajan solo dentro de una copia de seguridad que decidas compartir. Las de progreso pueden protegerse con Face ID.</li>
+      <li><strong>Notificaciones:</strong> los recordatorios de medicación y del día de compras se programan en tu teléfono. No pasan por ningún servidor.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Widgets, Siri y copias de seguridad</h2>
+    <p>El widget y Siri leen tus números de hoy desde el mismo teléfono. Las copias de seguridad son un archivo que creás vos y que solo viaja si decidís compartirlo.</p>
+  </section>
+
+  <section class="section">
+    <h2>Lo que no hacemos</h2>
+    <ul>
+      <li>No pedimos cuenta ni contraseña.</li>
+      <li>No usamos herramientas de análisis ni de seguimiento, ni mostramos publicidad.</li>
+      <li>No vendemos ni compartimos tus datos.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Tus decisiones</h2>
+    <p>Podés ocultar las calorías y el peso, borrar comidas o recetas, desconectar Salud y apagar las notificaciones. En Perfil → «Borrar todos mis datos» se elimina todo lo que guardó la app. Si desinstalás la app, iOS borra sus datos.</p>
+  </section>
+
+  <section class="section">
+    <h2>Importante sobre la salud</h2>
+    <p>CherryPlate ofrece estimaciones generales y no reemplaza a un profesional de la salud. Si tenés una condición médica, un trastorno alimentario, estás embarazada o en lactancia, seguí las indicaciones de tu profesional.</p>
+  </section>
+
+  <section class="section">
+    <h2>Cambios y contacto</h2>
+    <p>Si cambiamos esta política, vas a ver la fecha nueva arriba. Para consultas, escribinos desde <strong><a href="https://auralixstudio.com/?lang=es#contacto">auralixstudio.com</a></strong>.</p>
+  </section>
+
+  <div class="lang section">
+    <span class="kicker">English</span>
+    <h1>Privacy policy</h1>
+    <p class="date">Last updated: December 22, 2026</p>
+    <div class="summary">
+      <p><strong>In short:</strong> your data lives on your iPhone. We have no servers, no accounts, no ads and no tracking.</p>
+      <p>The app only goes online in two cases: when you scan a barcode (it sends <em>just the barcode number</em> to Open Food Facts) and to show you the temperature, when it asks Open-Meteo for the weather using <em>your city's coordinates, or your approximate location rounded to about 10 km</em> if you allow it. Your address is never sent.</p>
+    </div>
+    <h3>What the app stores</h3>
+    <p>What you enter to use it: name or nickname, date of birth, height, weight, goal, activity, the health conditions and eating choices you decide to share, meals, water, workouts, medication, mood, hunger before and after meals, fasting, your menstrual cycle days if you turn that feature on, your recipes, shopping list, prices and the photos you add (profile, recipes, meals and gym progress photos). Everything is stored <strong>only on your phone</strong>, protected by iOS encryption.</p>
+    <h3>Food scanner</h3>
+    <p>Barcode: the number is sent to <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, nothing else. Weather: to show the temperature in Today and add water on hot days, the app asks <a href="https://open-meteo.com/en/terms">Open-Meteo</a> at most every 30 minutes, using the coordinates of the city given by the phone's time zone or, if you turn on "Use my approximate location" and allow it, the phone's approximate location <em>rounded to about 10 km</em>. No address or personal data is sent and the location is not stored. You can turn it off in Profile → Weather. Nutrition label photos and plate photos are read on your device (Apple's on-device tools, Apple Intelligence and the app's own food recognizer) and are never sent. With "Save the photo to the day" on, the plate photo is kept on your phone with that meal; to recognize your food better the app keeps a numeric summary of logged photos (not the image) on your phone. Voice: when you log by voice, Apple's speech recognition turns it into text, on the device when the iPhone supports it; on some models iOS may send the audio to Apple under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. The audio is not stored.</p>
+    <h3>Apple Health</h3>
+    <p>If you connect it, the app reads your weight, workouts, steps and active energy and saves the weight you log. Menstrual cycle: only if you turn that feature on, the app reads the period days other apps (such as Flo) save in Health to estimate your phases and suggest food; you can also mark days by hand. This data stays on your phone. Health data is only used to show your progress in the app; it is never used for advertising, sold or shared. You control access in Settings → Health.</p>
+    <h3>Camera, photos and notifications</h3>
+    <p>Camera to scan food and plans and to photograph your meals; only the photos you pick or take, stored on your phone; microphone and speech recognition only while you use "Log by voice"; approximate location only if you turn it on, while using the app, for the weather; medication and shopping reminders are scheduled on your phone.</p>
+    <h3>What we don't do</h3>
+    <p>No accounts, no analytics or tracking, no ads, no selling or sharing of data.</p>
+    <h3>Your choices</h3>
+    <p>Hide calories and weight, delete entries, disconnect Health, turn off notifications, or erase everything in Profile → “Delete all my data”.</p>
+    <h3>Health notice</h3>
+    <p>CherryPlate gives general estimates and does not replace a health professional.</p>
+    <h3>Changes and contact</h3>
+    <p>Changes will show a new date above. Contact us at <strong><a href="https://auralixstudio.com/?lang=en#contacto">auralixstudio.com</a></strong>.</p>
+  </div>
+</main>
+
+</body>
+</html>
