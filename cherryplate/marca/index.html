@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Manual de marca de CherryPlate: logo, color, tipografía, ícono, interfaz y voz.">
+<title>CherryPlate · Manual de marca</title>
+<link rel="icon" href="descargas/icon-principal.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cereza: #8C1C2C; --cereza-viva: #C23A4E; --cereza-honda: #5E1220;
+  --tinta: #151313; --marfil: #F6F2EC; --rubor: #F3DEE0; --rosa: #E36A7C;
+  --gris: #66675A; --linea: #E4DED4;
+  --display: "Avenir Next", "Manrope", system-ui, sans-serif;
+  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Manrope", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth }
+body { background: var(--marfil); color: var(--tinta); font: 17px/1.6 var(--text); -webkit-font-smoothing: antialiased }
+img, svg { display: block; max-width: 100% }
+a { color: var(--cereza) }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px }
+.caps { font-family: var(--display); font-weight: 600; letter-spacing: .2em; text-transform: uppercase }
+.kicker { font: 700 .74rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--cereza) }
+h2 { font: 600 clamp(2rem, 4vw, 3rem)/1.1 var(--display); letter-spacing: -.01em; margin: 14px 0 18px }
+h3 { font: 700 1.05rem/1.3 var(--display); margin-bottom: 8px }
+p.lead { font-size: 1.15rem; color: var(--gris); max-width: 640px }
+section { padding: 110px 0; border-top: 1px solid var(--linea) }
+.grid { display: grid; gap: 20px }
+.g2 { grid-template-columns: repeat(2, 1fr) } .g3 { grid-template-columns: repeat(3, 1fr) } .g4 { grid-template-columns: repeat(4, 1fr) }
+@media (max-width: 860px) { .g2, .g3, .g4 { grid-template-columns: 1fr 1fr } section { padding: 76px 0 } }
+@media (max-width: 560px) { .g2, .g3, .g4 { grid-template-columns: 1fr } }
+.card { background: #fff; border: 1px solid var(--linea); border-radius: 22px; padding: 28px }
+.card.dark { background: var(--tinta); border-color: var(--tinta); color: var(--marfil) }
+.card.cherry { background: var(--cereza); border-color: var(--cereza); color: var(--marfil) }
+.label { font-size: .82rem; color: var(--gris); margin-top: 14px }
+.dark .label, .cherry .label { color: rgba(246,242,236,.65) }
+
+/* nav */
+nav { position: sticky; top: 0; z-index: 10; background: rgba(246,242,236,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--linea) }
+nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px }
+nav img { height: 28px; width: auto }
+nav ul { list-style: none; display: flex; gap: 22px; padding: 0; margin-left: auto; overflow-x: auto }
+nav a { font: 600 .8rem var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta); text-decoration: none; white-space: nowrap }
+nav a:hover { color: var(--cereza) }
+@media (max-width: 860px) { nav ul { display: none } }
+
+/* hero */
+.hero { min-height: 88vh; display: grid; place-items: center; text-align: center; padding: 80px 0; position: relative; overflow: hidden }
+.hero .seal { width: min(300px, 62vw); margin: 0 auto 40px }
+.hero .seal .plate1, .hero .seal .plate2 { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1.4s cubic-bezier(.6,0,.2,1) forwards }
+.hero .seal .plate2 { animation-delay: .25s }
+.hero .seal .fruit { opacity: 0; transform: translateY(-18px); transform-box: fill-box; animation: drop .8s .9s cubic-bezier(.2,.9,.3,1.2) forwards }
+.hero h1 { font: 600 clamp(2rem, 6vw, 4.2rem)/1 var(--display); letter-spacing: .2em; text-transform: uppercase; margin-right: -.2em; opacity: 0; filter: blur(8px); animation: unblur 1s 1.3s forwards }
+.hero p { margin-top: 22px; color: var(--gris); font-size: 1.1rem; opacity: 0; animation: unblur 1s 1.6s forwards }
+.hero .meta { margin-top: 48px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: unblur 1s 1.9s forwards }
+.pill { font: 600 .75rem var(--display); letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--linea); border-radius: 99px; padding: 8px 14px; background: #fff }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+@keyframes drop { to { opacity: 1; transform: none } }
+@keyframes unblur { to { opacity: 1; filter: none } }
+@media (prefers-reduced-motion: reduce) { .hero * { animation: none !important; opacity: 1 !important; filter: none !important; stroke-dashoffset: 0 !important; transform: none !important } }
+
+/* essence */
+.values .card { padding: 30px }
+.values .n { font: 600 .8rem var(--display); color: var(--cereza); letter-spacing: .16em }
+.values h3 { font-size: 1.35rem; margin: 10px 0 8px }
+.values p { color: var(--gris); font-size: .98rem }
+
+/* logo */
+.logo-stage { display: grid; place-items: center; min-height: 240px; border-radius: 22px }
+.logo-stage img { max-height: 120px; width: auto }
+.logo-stage.tall img { max-height: 170px }
+.clear { position: relative; display: grid; place-items: center; padding: 60px; background: #fff; border-radius: 22px; border: 1px solid var(--linea) }
+.clear .box { position: relative; padding: 34px; outline: 1.5px dashed var(--cereza-viva); outline-offset: 0 }
+.clear .box img { height: 92px; width: auto }
+.clear .x { position: absolute; font: 700 .8rem var(--display); color: var(--cereza-viva) }
+.rules li { margin: 0 0 8px 18px; color: var(--gris) }
+.dont { position: relative; display: grid; place-items: center; height: 170px; border-radius: 18px; background: #fff; border: 1px solid var(--linea); overflow: hidden }
+.dont img { height: 56px; width: auto }
+.dont::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--cereza-viva) 50%, transparent calc(50% + 1px)); opacity: .7 }
+.dont + p { font-size: .9rem; color: var(--gris); margin-top: 10px }
+
+/* color */
+.swatch { border-radius: 22px; overflow: hidden; border: 1px solid var(--linea); background: #fff }
+.swatch .chip { height: 170px; display: flex; align-items: flex-end; padding: 18px; font: 700 .8rem var(--display); letter-spacing: .12em; text-transform: uppercase }
+.swatch.big .chip { height: 260px }
+.swatch .info { padding: 18px }
+.swatch .info strong { font-family: var(--display); display: block }
+.swatch code { font: 500 .85rem ui-monospace, "SF Mono", Menlo, monospace; color: var(--gris); cursor: pointer }
+.swatch code:hover { color: var(--cereza) }
+.swatch p { font-size: .88rem; color: var(--gris); margin-top: 6px }
+.ratio { display: flex; height: 64px; border-radius: 16px; overflow: hidden; margin-top: 26px; border: 1px solid var(--linea) }
+.mini { display: flex; gap: 10px; align-items: center; padding: 14px 16px; border: 1px solid var(--linea); border-radius: 14px; background: #fff; font-size: .92rem }
+.mini i { width: 26px; height: 26px; border-radius: 50%; flex: none }
+.mini code { margin-left: auto; font: 500 .8rem ui-monospace, Menlo, monospace; color: var(--gris) }
+
+/* type */
+.specimen { font: 600 clamp(3rem, 10vw, 7.5rem)/1 var(--display); letter-spacing: .2em; text-transform: uppercase }
+.type-row { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--linea); align-items: baseline }
+.type-row .meta { font-size: .82rem; color: var(--gris) }
+@media (max-width: 560px) { .type-row { grid-template-columns: 1fr; gap: 6px } }
+
+/* icon */
+.icons { display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-end }
+.icons figure { text-align: center }
+.icons img { width: 168px; border-radius: 38px; box-shadow: 0 18px 40px -18px rgba(21,19,19,.45) }
+.icons .sm img { width: 84px; border-radius: 19px }
+.icons .xs img { width: 44px; border-radius: 10px }
+.icons figcaption { font-size: .82rem; color: var(--gris); margin-top: 12px }
+
+/* ui */
+.phone { width: 300px; margin: 0 auto; border-radius: 46px; background: #fff; border: 10px solid var(--tinta); padding: 26px 18px 22px; box-shadow: 0 30px 60px -30px rgba(21,19,19,.5) }
+.phone.dark { background: #000; color: #fff }
+.phone .date { font: 700 .7rem var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--gris) }
+.phone .date b { color: #5E7A1C }
+.phone.dark .date { color: #A6A79B }
+.phone h4 { font: 700 1.5rem var(--text); margin: 4px 0 16px }
+.glass { border-radius: 24px; padding: 16px; background: rgba(246,242,236,.75); border: 1px solid rgba(21,19,19,.06); position: relative; overflow: hidden }
+.phone.dark .glass { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.08) }
+.kcal { display: flex; align-items: center; gap: 14px }
+.ring { width: 74px; height: 74px; flex: none }
+.kcal strong { font: 700 1.6rem var(--text); display: block; line-height: 1 }
+.kcal span { font-size: .78rem; color: var(--gris) }
+.phone.dark .kcal span { color: #A6A79B }
+.macros { display: flex; gap: 6px; margin-top: 12px }
+.macros div { flex: 1; font-size: .68rem; color: var(--gris) }
+.macros i { display: block; height: 5px; border-radius: 9px; margin-bottom: 5px }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px }
+.tile { border-radius: 18px; padding: 12px; font: 600 .8rem var(--text); min-height: 84px; display: flex; flex-direction: column; justify-content: space-between }
+.tile img { width: 32px; height: 32px }
+.btn { margin-top: 12px; border-radius: 99px; background: var(--cereza); color: #fff; text-align: center; font: 600 .85rem var(--text); padding: 12px }
+.phone.dark .btn { background: var(--cereza-viva) }
+.foods { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px }
+.foods div { background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 14px; aspect-ratio: 1; display: grid; place-items: center }
+@media (max-width: 560px) { .foods { grid-template-columns: repeat(3, 1fr) } }
+
+/* voice */
+.say { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px }
+.say div { border-radius: 16px; padding: 16px 18px; font-size: .95rem }
+.say .yes { background: #fff; border: 1px solid var(--linea) }
+.say .no { background: transparent; border: 1px dashed #C9C1B5; color: var(--gris); text-decoration: line-through; text-decoration-color: rgba(194,58,78,.6) }
+.say small { display: block; font: 700 .68rem var(--display); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; text-decoration: none; color: var(--cereza) }
+.say .no small { color: var(--gris) }
+@media (max-width: 560px) { .say { grid-template-columns: 1fr } }
+
+/* downloads */
+.dl a { display: flex; align-items: center; gap: 16px; padding: 16px; background: #fff; border: 1px solid var(--linea); border-radius: 18px; text-decoration: none; color: var(--tinta); transition: border-color .2s, transform .2s }
+.dl a:hover { border-color: var(--cereza); transform: translateY(-2px) }
+.dl .th { width: 64px; height: 64px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--marfil) }
+.dl .th.d { background: var(--tinta) }
+.dl .th img { max-width: 52px; max-height: 44px }
+.dl strong { font-family: var(--display); display: block; font-size: .95rem }
+.dl span { font-size: .8rem; color: var(--gris) }
+footer { padding: 60px 0 80px; border-top: 1px solid var(--linea); color: var(--gris); font-size: .88rem }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 30px); opacity: 0; background: var(--tinta); color: var(--marfil); padding: 10px 18px; border-radius: 99px; font-size: .85rem; transition: .25s }
+.toast.on { opacity: 1; transform: translate(-50%, 0) }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="seal" viewBox="6 4 112 112">
+      <circle class="plate1" cx="54" cy="66" r="42" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle class="plate2" cx="54" cy="66" r="29" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g class="fruit"><g transform="translate(70 24) scale(0.95)">
+        <path d="M20 12 C 20.5 4, 24 -4, 31 -10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M26 -5 C 30 -13, 41 -15, 46 -11 C 41 -4, 32 -1, 26 -5 Z" fill="currentColor"/>
+        <path d="M20 12 C 25 7, 36 9, 38 21 C 40 33, 31 42, 20 42 C 9 42, 0 33, 2 21 C 4 9, 15 7, 20 12 Z" fill="var(--fruit, #8C1C2C)" stroke="var(--gap, none)" stroke-width="4"/>
+        <path d="M8 34 C 13 39, 27 39, 32 34" fill="none" stroke="#5E1220" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M8.5 19 C 10 15, 13 13.5, 16 13.5" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.65"/>
+      </g></g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <img src="descargas/logo-light.png" alt="CherryPlate">
+    <ul>
+      <li><a href="#esencia">Esencia</a></li>
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#color">Color</a></li>
+      <li><a href="#tipografia">Tipografía</a></li>
+      <li><a href="#icono">Ícono</a></li>
+      <li><a href="#interfaz">Interfaz</a></li>
+      <li><a href="#voz">Voz</a></li>
+      <li><a href="#descargas">Descargas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="seal" viewBox="6 4 112 112" style="color: var(--tinta)" role="img" aria-label="Sello de CherryPlate">
+      <circle class="plate1" cx="54" cy="66" r="42" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle class="plate2" cx="54" cy="66" r="29" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g class="fruit"><g transform="translate(70 24) scale(0.95)">
+        <path d="M20 12 C 20.5 4, 24 -4, 31 -10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M26 -5 C 30 -13, 41 -15, 46 -11 C 41 -4, 32 -1, 26 -5 Z" fill="currentColor"/>
+        <path d="M20 12 C 25 7, 36 9, 38 21 C 40 33, 31 42, 20 42 C 9 42, 0 33, 2 21 C 4 9, 15 7, 20 12 Z" fill="var(--fruit, #8C1C2C)" stroke="var(--gap, none)" stroke-width="4"/>
+        <path d="M8 34 C 13 39, 27 39, 32 34" fill="none" stroke="#5E1220" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M8.5 19 C 10 15, 13 13.5, 16 13.5" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.65"/>
+      </g></g>
+    </svg>
+    <h1>CherryPlate</h1>
+    <p>Manual de marca · versión 1.0 · diciembre 2026</p>
+    <div class="meta"><span class="pill">App para iPhone</span><span class="pill">Español · English</span><span class="pill">Auralix Studio</span></div>
+  </div>
+</header>
+
+<section id="esencia">
+  <div class="wrap">
+    <span class="kicker">01 · Esencia</span>
+    <h2>Comer mejor, sin culpa<br>y sin complicarse.</h2>
+    <p class="lead">CherryPlate arma tu semana de comidas y te deja anotar lo que comés con una foto, la voz o porciones caseras. Tus datos quedan en tu iPhone: sin cuentas, sin publicidad, sin rachas que retan.</p>
+    <div class="grid g4 values" style="margin-top: 44px">
+      <div class="card"><span class="n">01</span><h3>Premium</h3><p>Pocos elementos, mucho aire, detalles cuidados. Se ve como algo que vale la pena pagar, aunque sea gratis.</p></div>
+      <div class="card"><span class="n">02</span><h3>Honesta</h3><p>Precio claro, datos en el teléfono, estimaciones que dicen que son estimaciones.</p></div>
+      <div class="card"><span class="n">03</span><h3>Cálida</h3><p>Habla como una amiga que sabe de nutrición. Nunca reta ni hace sentir culpa.</p></div>
+      <div class="card"><span class="n">04</span><h3>De acá</h3><p>Mate, empanadas, merienda y vianda. Pensada en español y para Latinoamérica primero.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="wrap">
+    <span class="kicker">02 · Logo</span>
+    <h2>El sello: un plato y una cereza.</h2>
+    <p class="lead">Dos aros de trazo firme forman el plato; la cereza se apoya en el borde, como si recién la hubieran servido. El nombre va en mayúsculas espaciadas, siempre en una sola palabra.</p>
+
+    <div class="grid g2" style="margin-top: 44px">
+      <div><div class="logo-stage card"><img src="descargas/logo-light.png" alt="Logo horizontal sobre claro"></div><p class="label">Logo horizontal · versión principal</p></div>
+      <div><div class="logo-stage card dark"><img src="descargas/logo-dark.png" alt="Logo horizontal sobre oscuro"></div><p class="label">Logo horizontal · sobre oscuro</p></div>
+    </div>
+    <div class="grid g3" style="margin-top: 20px">
+      <div><div class="logo-stage tall card"><img src="descargas/sello-light.png" alt="Sello"></div><p class="label">Sello · cuando el espacio es cuadrado</p></div>
+      <div><div class="logo-stage card cherry"><svg style="width: 150px; color: var(--marfil); --fruit: #F6F2EC; --gap: #8C1C2C" viewBox="6 4 112 112" aria-label="Sello sobre cereza"><use href="#seal"/></svg></div><p class="label">Sello en marfil sobre cereza</p></div>
+      <div><div class="logo-stage card"><img src="descargas/word-light.png" alt="Nombre" style="max-height: 34px"></div><p class="label">Solo el nombre · textos y pies de página</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top: 60px; align-items: center">
+      <div class="clear">
+        <div class="box">
+          <img src="descargas/logo-light.png" alt="Área de respeto">
+          <span class="x" style="top: 8px; left: 50%">x</span><span class="x" style="bottom: 8px; left: 50%">x</span>
+          <span class="x" style="left: 10px; top: 45%">x</span><span class="x" style="right: 10px; top: 45%">x</span>
+        </div>
+      </div>
+      <div>
+        <h3>Área de respeto y tamaño mínimo</h3>
+        <ul class="rules">
+          <li>Alrededor del logo dejá libre al menos <strong>x</strong>, la altura de la cereza.</li>
+          <li>Logo horizontal: mínimo 120 px de ancho en pantalla, 30 mm impreso.</li>
+          <li>Sello solo: mínimo 24 px; por debajo, usá el ícono de la app.</li>
+          <li>Sobre fotos, poné el logo en marfil sobre una zona oscura y tranquila.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 60px">Lo que no hacemos</h3>
+    <div class="grid g4" style="margin-top: 16px">
+      <div><div class="dont"><img src="descargas/logo-light.png" alt="" style="transform: scaleX(1.5)"></div><p>No deformar ni estirar.</p></div>
+      <div><div class="dont"><img src="descargas/logo-light.png" alt="" style="filter: hue-rotate(110deg) saturate(3)"></div><p>No cambiar los colores.</p></div>
+      <div><div class="dont"><img src="descargas/logo-light.png" alt="" style="transform: rotate(-12deg)"></div><p>No rotar ni inclinar.</p></div>
+      <div><div class="dont" style="background: linear-gradient(135deg, #E2AE2A, #C23A4E)"><img src="descargas/logo-light.png" alt=""></div><p>No usar sobre fondos con poco contraste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="color">
+  <div class="wrap">
+    <span class="kicker">03 · Color</span>
+    <h2>Tinta, marfil y cereza.</h2>
+    <p class="lead">Una paleta corta: mucho marfil o blanco, texto en tinta y la cereza solo donde hay que mirar. Tocá un código para copiarlo.</p>
+
+    <div class="grid g3" style="margin-top: 44px">
+      <div class="swatch big"><div class="chip" style="background: var(--cereza); color: var(--marfil)">Principal</div><div class="info"><strong>Cereza</strong><code>#8C1C2C</code><p>Botones, acentos, el ícono. Nunca para bloques grandes de texto.</p></div></div>
+      <div class="swatch big"><div class="chip" style="background: var(--tinta); color: var(--marfil)">Texto</div><div class="info"><strong>Tinta</strong><code>#151313</code><p>Texto, aros del sello y fondos oscuros de marca.</p></div></div>
+      <div class="swatch big"><div class="chip" style="background: var(--marfil); color: var(--tinta)">Fondo</div><div class="info"><strong>Marfil</strong><code>#F6F2EC</code><p>Fondo de piezas de marca, el sello en el ícono y el logo sobre oscuro.</p></div></div>
+    </div>
+    <div class="grid g4" style="margin-top: 20px">
+      <div class="swatch"><div class="chip" style="background: var(--cereza-viva); color: #fff"></div><div class="info"><strong>Cereza viva</strong><code>#C23A4E</code><p>La cereza sobre fondos oscuros.</p></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--cereza-honda); color: #fff"></div><div class="info"><strong>Cereza honda</strong><code>#5E1220</code><p>Sombra de la fruta. Solo en ilustración.</p></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--rubor)"></div><div class="info"><strong>Rubor</strong><code>#F3DEE0</code><p>Fondos suaves y chips elegidos.</p></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--rosa)"></div><div class="info"><strong>Rosa</strong><code>#E36A7C</code><p>Acento en modo oscuro de la app.</p></div></div>
+    </div>
+
+    <h3 style="margin-top: 50px">Proporción</h3>
+    <div class="ratio" aria-label="60% marfil o blanco, 30% tinta, 10% cereza">
+      <div style="flex: 6; background: var(--marfil)"></div><div style="flex: 3; background: var(--tinta)"></div><div style="flex: 1; background: var(--cereza)"></div>
+    </div>
+    <p class="label">60 % marfil o blanco · 30 % tinta · 10 % cereza</p>
+
+    <h3 style="margin-top: 50px">Colores de función (solo dentro de la app)</h3>
+    <p style="color: var(--gris); font-size: .95rem; margin-bottom: 16px">Dan información, no marca: cada uno significa siempre lo mismo.</p>
+    <div class="grid g4">
+      <div class="mini"><i style="background: #5E7A1C"></i>Proteínas<code>#5E7A1C</code></div>
+      <div class="mini"><i style="background: #D0930F"></i>Carbohidratos<code>#D0930F</code></div>
+      <div class="mini"><i style="background: #B0487A"></i>Grasas<code>#B0487A</code></div>
+      <div class="mini"><i style="background: #2A72B5"></i>Agua<code>#2A72B5</code></div>
+      <div class="mini"><i style="background: #E2832A"></i>Comidas<code>#E2832A</code></div>
+      <div class="mini"><i style="background: #7F9140"></i>Movimiento<code>#7F9140</code></div>
+      <div class="mini"><i style="background: #C46A8A"></i>Medicación<code>#C46A8A</code></div>
+      <div class="mini"><i style="background: #6F7FB8"></i>Peso<code>#6F7FB8</code></div>
+    </div>
+  </div>
+</section>
+
+<section id="tipografia">
+  <div class="wrap">
+    <span class="kicker">04 · Tipografía</span>
+    <h2>Dos voces: la marca y la app.</h2>
+    <div class="specimen" style="margin: 40px 0 10px">Aa Cp</div>
+    <div class="type-row"><div class="meta"><strong>Avenir Next Demi Bold</strong><br>Marca</div><div><span class="caps" style="font-size: 1.6rem">CherryPlate</span><p style="color: var(--gris); font-size: .9rem; margin-top: 6px">Nombre, títulos de piezas de marca y etiquetas. Mayúsculas con espaciado del 20 %. En la web, si no está, Manrope 600.</p></div></div>
+    <div class="type-row"><div class="meta"><strong>SF Pro</strong><br>App, títulos</div><div style="font: 700 2rem/1.15 var(--text)">Hola, Aldi 👋</div></div>
+    <div class="type-row"><div class="meta"><strong>SF Pro</strong><br>App, texto</div><div style="font: 400 1.05rem/1.55 var(--text)">Te quedan 640 kcal para hoy. Una merienda con fruta y yogur te deja bien para la cena.</div></div>
+    <div class="type-row"><div class="meta"><strong>SF Pro</strong><br>Etiquetas</div><div style="font: 700 .78rem var(--text); letter-spacing: .08em; text-transform: uppercase"><span style="color: #5E7A1C">Hoy</span> · Martes 22 de diciembre</div></div>
+    <p class="label" style="margin-top: 20px">En la app usamos siempre la letra del sistema (SF Pro) para que respete el tamaño de texto que elija cada persona.</p>
+  </div>
+</section>
+
+<section id="icono">
+  <div class="wrap">
+    <span class="kicker">05 · Ícono de la app</span>
+    <h2>Un sello marfil sobre cereza.</h2>
+    <p class="lead">Fondo lleno, sin transparencias ni texto. iOS usa la versión que corresponde según el modo del teléfono.</p>
+    <div class="icons" style="margin-top: 44px">
+      <figure><img src="descargas/icon-principal.png" alt="Ícono principal"><figcaption>Principal</figcaption></figure>
+      <figure><img src="descargas/icon-oscuro.png" alt="Ícono oscuro"><figcaption>Modo oscuro</figcaption></figure>
+      <figure><img src="descargas/icon-tinte.png" alt="Ícono teñido"><figcaption>Teñido</figcaption></figure>
+      <figure class="sm"><img src="descargas/icon-principal.png" alt=""><figcaption>Pantalla de inicio</figcaption></figure>
+      <figure class="xs"><img src="descargas/icon-principal.png" alt=""><figcaption>Ajustes</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="interfaz">
+  <div class="wrap">
+    <span class="kicker">06 · Interfaz</span>
+    <h2>Vidrio, aire y comida de verdad.</h2>
+    <p class="lead">Fondo blanco o negro puro, tarjetas de vidrio (Liquid Glass) y el color solo en los detalles. La cereza marca la acción principal de cada pantalla.</p>
+    <div class="grid g2" style="margin-top: 44px">
+      <div class="phone">
+        <div class="date"><b>Hoy</b> · Martes 22 de diciembre</div>
+        <h4>Hola, Aldi 👋</h4>
+        <div class="glass">
+          <div class="kcal">
+            <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#EEEDE4" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#8C1C2C" stroke-width="4" stroke-linecap="round" stroke-dasharray="62 95" transform="rotate(-90 18 18)"/></svg>
+            <div><strong>640</strong><span>kcal para hoy</span></div>
+          </div>
+          <div class="macros"><div><i style="background: #5E7A1C"></i>Prot.</div><div><i style="background: #D0930F"></i>Carb.</div><div><i style="background: #B0487A"></i>Grasas</div></div>
+        </div>
+        <div class="tiles">
+          <div class="tile" style="background: #F7E2A4"><img src="comidas/bread.svg" alt="">Desayuno</div>
+          <div class="tile" style="background: #DDE5BF"><img src="comidas/salad.svg" alt="">Almuerzo</div>
+          <div class="tile" style="background: #F3F1E7"><img src="comidas/mate.svg" alt="">Merienda</div>
+          <div class="tile" style="background: #F5D5C6"><img src="comidas/empanada.svg" alt="">Cena</div>
+        </div>
+        <div class="btn">📷 Foto del plato</div>
+      </div>
+      <div class="phone dark">
+        <div class="date"><b style="color: #7FA03A">Hoy</b> · Martes 22 de diciembre</div>
+        <h4>Hola, Aldi 👋</h4>
+        <div class="glass">
+          <div class="kcal">
+            <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#2A2A28" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#E36A7C" stroke-width="4" stroke-linecap="round" stroke-dasharray="62 95" transform="rotate(-90 18 18)"/></svg>
+            <div><strong>640</strong><span>kcal para hoy</span></div>
+          </div>
+          <div class="macros"><div><i style="background: #557520"></i>Prot.</div><div><i style="background: #C08A12"></i>Carb.</div><div><i style="background: #C4568C"></i>Grasas</div></div>
+        </div>
+        <div class="tiles">
+          <div class="tile" style="background: #3A2E0E"><img src="comidas/bread.svg" alt="">Desayuno</div>
+          <div class="tile" style="background: #2A3018"><img src="comidas/salad.svg" alt="">Almuerzo</div>
+          <div class="tile" style="background: #1A1A18"><img src="comidas/mate.svg" alt="">Merienda</div>
+          <div class="tile" style="background: #3A231A"><img src="comidas/empanada.svg" alt="">Cena</div>
+        </div>
+        <div class="btn">📷 Foto del plato</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 70px">Dibujos de comida</h3>
+    <p style="color: var(--gris); font-size: .95rem; margin-bottom: 18px">Más de 400 dibujos propios: formas simples, colores planos y un toque de brillo. Se usan dentro de la app, nunca como logo.</p>
+    <div class="foods">
+      <div><img src="comidas/cherry.svg" alt="Cereza"></div><div><img src="comidas/apple.svg" alt="Manzana"></div><div><img src="comidas/avocado.svg" alt="Palta"></div>
+      <div><img src="comidas/broccoli.svg" alt="Brócoli"></div><div><img src="comidas/empanada.svg" alt="Empanada"></div><div><img src="comidas/mate.svg" alt="Mate"></div>
+      <div><img src="comidas/banana.svg" alt="Banana"></div><div><img src="comidas/carrot.svg" alt="Zanahoria"></div><div><img src="comidas/egg.svg" alt="Huevo"></div>
+      <div><img src="comidas/fish.svg" alt="Pescado"></div><div><img src="comidas/salad.svg" alt="Ensalada"></div><div><img src="comidas/bread.svg" alt="Pan"></div>
+    </div>
+  </div>
+</section>
+
+<section id="voz">
+  <div class="wrap">
+    <span class="kicker">07 · Voz y tono</span>
+    <h2>Como una amiga que sabe de nutrición.</h2>
+    <p class="lead">Hablamos de vos, con frases cortas y palabras de todos los días. Celebramos lo que salió bien y nunca retamos por lo que no.</p>
+    <div class="grid g2" style="margin-top: 40px; gap: 34px">
+      <div><h3>Sin culpa</h3><div class="say"><div class="yes"><small>Sí</small>Hoy comiste más de lo planeado. Mañana es otro día 🍒</div><div class="no"><small>No</small>¡Te pasaste 450 kcal! Perdiste tu racha.</div></div></div>
+      <div><h3>Claro y concreto</h3><div class="say"><div class="yes"><small>Sí</small>Te quedan 640 kcal: alcanza para una cena completa.</div><div class="no"><small>No</small>Déficit calórico restante: 640 kcal.</div></div></div>
+      <div><h3>Porciones de verdad</h3><div class="say"><div class="yes"><small>Sí</small>Una taza de arroz y media palta.</div><div class="no"><small>No</small>158 g de arroz y 68 g de palta.</div></div></div>
+      <div><h3>Honesto con la salud</h3><div class="say"><div class="yes"><small>Sí</small>Es una estimación. Si tenés dudas, consultalo con tu nutricionista.</div><div class="no"><small>No</small>Con este plan vas a bajar 5 kg seguro.</div></div></div>
+    </div>
+    <div class="card" style="margin-top: 40px">
+      <h3>Palabras nuestras</h3>
+      <p style="color: var(--gris)">merienda · vianda · porción · tu semana · armar · anotar · comé rico · a tu manera</p>
+      <h3 style="margin-top: 18px">Palabras que evitamos</h3>
+      <p style="color: var(--gris)">dieta estricta · prohibido · trampa · fallaste · cheat day · quemar</p>
+    </div>
+  </div>
+</section>
+
+<section id="descargas">
+  <div class="wrap">
+    <span class="kicker">08 · Descargas</span>
+    <h2>Archivos listos para usar.</h2>
+    <p class="lead">PNG con fondo transparente, salvo los íconos, que van con fondo lleno.</p>
+    <div class="grid g3 dl" style="margin-top: 40px">
+      <a href="descargas/logo-light.png" download><span class="th"><img src="descargas/logo-light.png" alt=""></span><span><strong>Logo horizontal claro</strong><span>1200 × 240</span></span></a>
+      <a href="descargas/logo-dark.png" download><span class="th d"><img src="descargas/logo-dark.png" alt=""></span><span><strong>Logo horizontal oscuro</strong><span>1200 × 240</span></span></a>
+      <a href="descargas/sello-light.png" download><span class="th"><img src="descargas/sello-light.png" alt=""></span><span><strong>Sello claro</strong><span>600 × 600</span></span></a>
+      <a href="descargas/sello-dark.png" download><span class="th d"><img src="descargas/sello-dark.png" alt=""></span><span><strong>Sello oscuro</strong><span>600 × 600</span></span></a>
+      <a href="descargas/word-light.png" download><span class="th"><img src="descargas/word-light.png" alt=""></span><span><strong>Nombre claro</strong><span>1500 × 170</span></span></a>
+      <a href="descargas/word-dark.png" download><span class="th d"><img src="descargas/word-dark.png" alt=""></span><span><strong>Nombre oscuro</strong><span>1500 × 170</span></span></a>
+      <a href="descargas/cereza-light.png" download><span class="th"><img src="descargas/cereza-light.png" alt=""></span><span><strong>Cereza sola</strong><span>600 × 600</span></span></a>
+      <a href="descargas/icon-principal.png" download><span class="th"><img src="descargas/icon-principal.png" alt="" style="border-radius: 10px"></span><span><strong>Ícono principal</strong><span>1024 × 1024</span></span></a>
+      <a href="descargas/icon-oscuro.png" download><span class="th d"><img src="descargas/icon-oscuro.png" alt="" style="border-radius: 10px"></span><span><strong>Ícono oscuro</strong><span>1024 × 1024</span></span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>CherryPlate · Manual de marca 1.0 · Diciembre 2026</span>
+    <span>Un producto de <a href="https://auralixstudio.com">Auralix Studio</a></span>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+  const toast = document.querySelector('.toast');
+  document.querySelectorAll('.swatch code, .mini code').forEach(el => {
+    el.title = 'Copiar';
+    el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(el.textContent.trim()); toast.textContent = 'Copiado ' + el.textContent.trim(); }
+      catch { toast.textContent = el.textContent.trim(); }
+      toast.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => toast.classList.remove('on'), 1400);
+    });
+  });
+</script>
+</body>
+</html>
