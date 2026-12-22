@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CherryPlate · Calorías con foto y con voz</title>
+<meta name="description" content="CherryPlate: anotá tus comidas con una foto o con la voz, armá tu semana y comé mejor sin culpa. Sin cuentas ni publicidad: tus datos quedan en tu iPhone.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://auralixstudio.com/cherryplate/">
+<meta property="og:title" content="CherryPlate · Calorías con foto y con voz">
+<meta property="og:description" content="Anotá tus comidas con una foto o con la voz. Sin cuentas ni publicidad.">
+<meta property="og:image" content="https://auralixstudio.com/cherryplate/og.jpg">
+<meta property="og:url" content="https://auralixstudio.com/cherryplate/">
+<link rel="icon" href="marca/descargas/icon-principal.png">
+<link rel="apple-touch-icon" href="marca/descargas/icon-principal.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --cereza: #8C1C2C; --viva: #C23A4E; --tinta: #151313; --marfil: #F6F2EC; --rubor: #F3DEE0; --gris: #66675A; --linea: #E4DED4;
+  --display: "Avenir Next", "Manrope", system-ui, sans-serif; --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Manrope", system-ui, sans-serif }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth }
+body { background: var(--marfil); color: var(--tinta); font: 17px/1.6 var(--text); -webkit-font-smoothing: antialiased }
+img { display: block; max-width: 100% }
+a { color: var(--cereza) }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 26px }
+.kicker { font: 700 .74rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--cereza) }
+h2 { font: 600 clamp(1.9rem, 4vw, 2.8rem)/1.12 var(--display); margin: 14px 0 16px }
+.lead { font-size: 1.12rem; color: var(--gris); max-width: 620px }
+header.top { display: flex; align-items: center; justify-content: space-between; height: 72px }
+header.top img { height: 30px; width: auto }
+.lang { font: 600 .8rem var(--display); letter-spacing: .1em; color: var(--tinta); text-decoration: none; border: 1px solid var(--linea); padding: 7px 12px; border-radius: 99px; background: #fff; cursor: pointer }
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 50px 0 90px }
+.hero h1 { font: 600 clamp(2.4rem, 5.4vw, 4rem)/1.05 var(--display); letter-spacing: -.01em }
+.hero h1 em { font-style: normal; color: var(--cereza) }
+.hero p { margin: 22px 0 30px; color: var(--gris); font-size: 1.15rem; max-width: 520px }
+.badge { display: inline-flex; align-items: center; gap: 10px; background: var(--tinta); color: #fff; padding: 12px 20px; border-radius: 14px; text-decoration: none; font: 600 .95rem var(--text) }
+.badge small { display: block; font-size: .7rem; opacity: .7; font-weight: 500 }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px }
+.chips span { font-size: .85rem; border: 1px solid var(--linea); background: #fff; border-radius: 99px; padding: 6px 12px; color: var(--gris) }
+.shots { position: relative; height: 560px }
+.shots img { position: absolute; width: 250px; border-radius: 34px; box-shadow: 0 30px 60px -28px rgba(21,19,19,.5) }
+.shots img:nth-child(1) { left: 0; top: 50px; transform: rotate(-5deg) }
+.shots img:nth-child(2) { right: 0; top: 0; transform: rotate(4deg) }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr } .shots { height: 440px } .shots img { width: 190px } }
+section { padding: 90px 0; border-top: 1px solid var(--linea) }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr } }
+.card { background: #fff; border: 1px solid var(--linea); border-radius: 22px; padding: 26px }
+.card .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--rubor); display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 14px }
+.card h3 { font: 700 1.08rem var(--display); margin-bottom: 6px }
+.card p { color: var(--gris); font-size: .95rem }
+.gallery { display: flex; gap: 18px; overflow-x: auto; padding: 36px 0 10px; scroll-snap-type: x mandatory }
+.gallery img { width: 240px; flex: none; border-radius: 28px; scroll-snap-align: start; box-shadow: 0 20px 40px -26px rgba(21,19,19,.45) }
+.privacy { background: var(--tinta); color: var(--marfil); border-radius: 28px; padding: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center }
+.privacy .kicker { color: #E36A7C }
+.privacy p { color: rgba(246,242,236,.72) }
+.privacy ul { list-style: none; padding: 0; display: grid; gap: 12px }
+.privacy li { padding-left: 30px; position: relative }
+.privacy li::before { content: "✓"; position: absolute; left: 0; color: #E36A7C; font-weight: 700 }
+@media (max-width: 860px) { .privacy { grid-template-columns: 1fr; padding: 32px } }
+details { background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 18px 22px; margin-top: 12px }
+summary { cursor: pointer; font: 700 1rem var(--display); list-style: none; display: flex; justify-content: space-between; gap: 16px }
+summary::after { content: "+"; color: var(--cereza); font-size: 1.3rem; line-height: 1 }
+details[open] summary::after { content: "–" }
+details p { color: var(--gris); margin-top: 10px; font-size: .96rem }
+.contact { text-align: center }
+.contact .btn { display: inline-block; margin-top: 24px; background: var(--cereza); color: #fff; text-decoration: none; padding: 14px 26px; border-radius: 99px; font: 600 1rem var(--text) }
+footer { padding: 40px 0 70px; color: var(--gris); font-size: .88rem; border-top: 1px solid var(--linea) }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px }
+html:not([lang=en]) [data-en] { display: none !important }
+html[lang=en] [data-es] { display: none !important }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="marca/descargas/logo-light.png" alt="CherryPlate">
+    <button class="lang" onclick="toggleLang()"><span data-es>EN</span><span data-en>ES</span></button>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1 data-es>Sacale una foto.<br><em>Listo, anotado.</em></h1>
+      <h1 data-en>Snap your plate.<br><em>Done, logged.</em></h1>
+      <p data-es>CherryPlate calcula las calorías de tu comida con una foto o con tu voz, arma tu semana y te acompaña sin culpa. Sin cuentas ni publicidad: tus datos quedan en tu iPhone.</p>
+      <p data-en>CherryPlate counts your calories from a photo or your voice, plans your week and supports you without guilt. No accounts, no ads: your data stays on your iPhone.</p>
+      <span class="badge"><span>🍒</span><span><small data-es>Muy pronto en el</small><small data-en>Coming soon to the</small>App Store</span></span>
+      <div class="chips">
+        <span data-es>Gratis</span><span data-en>Free</span>
+        <span data-es>Español e inglés</span><span data-en>English &amp; Spanish</span>
+        <span>iPhone · iOS 17+</span>
+      </div>
+    </div>
+    <div class="shots" data-es><img src="shots/es-1.jpg" alt="Hoy"><img src="shots/es-2.jpg" alt="Plan"></div>
+    <div class="shots" data-en><img src="shots/en-1.jpg" alt="Today"><img src="shots/en-2.jpg" alt="Plan"></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="kicker" data-es>Qué hace</span><span class="kicker" data-en>What it does</span>
+    <h2 data-es>Comer mejor, sin complicarte.</h2><h2 data-en>Eat better, without the hassle.</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">📷</div><h3 data-es>Foto del plato</h3><h3 data-en>Plate photo</h3><p data-es>Reconoce la comida dentro de tu iPhone y te pregunta lo que la foto no ve: aceite, fritura, salsas.</p><p data-en>Recognizes your food on your iPhone and asks what the photo can't see: oil, frying, sauces.</p></div>
+      <div class="card"><div class="ic">🎙️</div><h3 data-es>Con la voz</h3><h3 data-en>By voice</h3><p data-es>"Dos empanadas y una ensalada." Lo decís y queda anotado, con cantidades que podés ajustar.</p><p data-en>"Two tacos and a salad." Say it and it's logged, with amounts you can adjust.</p></div>
+      <div class="card"><div class="ic">🗓️</div><h3 data-es>Tu semana armada</h3><h3 data-en>Your week, planned</h3><p data-es>Plan según tu objetivo y tus gustos, vianda, lista de compras por sector y el plan de tu nutricionista.</p><p data-en>A plan for your goal and tastes, meal prep, a shopping list by aisle and your dietitian's plan.</p></div>
+      <div class="card"><div class="ic">🥟</div><h3 data-es>Recetas de verdad</h3><h3 data-en>Real recipes</h3><p data-es>Más de 330 recetas, con mucha comida argentina, y "Con lo que hay" para cocinar con lo que tenés.</p><p data-en>330+ recipes with plenty of Latin American food, and "With what you have" to cook from your fridge.</p></div>
+      <div class="card"><div class="ic">🌱</div><h3 data-es>Progreso sin culpa</h3><h3 data-en>Progress, no guilt</h3><p data-es>Peso, agua, ánimo y hambre; rachas y logros que celebran. Si preferís, ocultás las calorías y el peso.</p><p data-en>Weight, water, mood and hunger; streaks that celebrate. Prefer no numbers? Hide calories and weight.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3 data-es>Ayuno y ciclo</h3><h3 data-en>Fasting &amp; cycle</h3><p data-es>Ayuno intermitente con límites personales y fases del ciclo con ideas de comida, desde Salud de Apple.</p><p data-en>Intermittent fasting with personal limits and cycle phases with food ideas, from Apple Health.</p></div>
+    </div>
+    <div class="gallery" data-es>
+      <img src="shots/es-1.jpg" alt="Hoy"><img src="shots/es-2.jpg" alt="Plan"><img src="shots/es-3.jpg" alt="Progreso"><img src="shots/es-4.jpg" alt="Recetas"><img src="shots/es-5.jpg" alt="Compras">
+    </div>
+    <div class="gallery" data-en>
+      <img src="shots/en-1.jpg" alt="Today"><img src="shots/en-2.jpg" alt="Plan"><img src="shots/en-3.jpg" alt="Progress"><img src="shots/en-4.jpg" alt="Recipes"><img src="shots/en-5.jpg" alt="Shopping">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="privacy">
+      <div>
+        <span class="kicker" data-es>Privacidad</span><span class="kicker" data-en>Privacy</span>
+        <h2 data-es>Tus datos son tuyos.</h2><h2 data-en>Your data is yours.</h2>
+        <p data-es>No tenemos servidores con tu información. Todo lo que anotás queda en tu iPhone.</p>
+        <p data-en>We have no servers with your information. Everything you log stays on your iPhone.</p>
+        <p style="margin-top: 14px"><a href="privacidad/" style="color: #E36A7C" data-es>Leer la política de privacidad →</a><a href="privacidad/" style="color: #E36A7C" data-en>Read the privacy policy →</a></p>
+      </div>
+      <ul data-es><li>Sin cuenta ni contraseña</li><li>Sin publicidad ni rastreo</li><li>Las fotos y la voz se procesan en tu teléfono</li><li>Salud de Apple, solo si la conectás</li></ul>
+      <ul data-en><li>No account, no password</li><li>No ads, no tracking</li><li>Photos and voice are processed on your phone</li><li>Apple Health, only if you connect it</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="soporte">
+  <div class="wrap">
+    <span class="kicker" data-es>Ayuda</span><span class="kicker" data-en>Support</span>
+    <h2 data-es>Preguntas frecuentes</h2><h2 data-en>Frequently asked questions</h2>
+    <div data-es>
+      <details><summary>¿CherryPlate es gratis?</summary><p>Sí. La versión 1.0 es gratis, sin compras dentro de la app y sin publicidad.</p></details>
+      <details><summary>¿Necesito crear una cuenta?</summary><p>No. Abrís la app y empezás. Tus datos se guardan solo en tu iPhone.</p></details>
+      <details><summary>¿Qué tan precisa es la foto del plato?</summary><p>Da una estimación, como haría una persona mirando el plato. Siempre podés corregir el alimento y los gramos antes de guardar, y la app aprende de tus correcciones. Las preguntas de aceite y salsas ayudan a acercar el número.</p></details>
+      <details><summary>¿Cómo paso mis datos a un iPhone nuevo?</summary><p>En Perfil → Copia de seguridad creás un archivo con todo. Lo guardás donde quieras (Archivos, iCloud Drive, mail) y en el iPhone nuevo lo abrís desde la app. Las copias de iCloud del iPhone también incluyen los datos de la app.</p></details>
+      <details><summary>¿Cómo conecto Salud de Apple?</summary><p>En Perfil → Salud de Apple. Elegís qué compartir en el aviso de iOS y lo podés cambiar en Ajustes → Salud → Apps.</p></details>
+      <details><summary>¿Cómo borro mis datos?</summary><p>En Perfil → Borrar todos mis datos. Si desinstalás la app, iOS también borra todo lo que guardó.</p></details>
+      <details><summary>¿Reemplaza a mi nutricionista?</summary><p>No. CherryPlate da estimaciones generales. Si tenés una condición médica, un trastorno alimentario o estás embarazada o en lactancia, seguí las indicaciones de tu profesional. Podés cargar su plan en la app.</p></details>
+    </div>
+    <div data-en>
+      <details><summary>Is CherryPlate free?</summary><p>Yes. Version 1.0 is free, with no in-app purchases and no ads.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. Open the app and start. Your data is stored only on your iPhone.</p></details>
+      <details><summary>How accurate is the plate photo?</summary><p>It gives an estimate, like a person looking at the plate would. You can always fix the food and grams before saving, and the app learns from your corrections. The oil and sauce questions help get closer.</p></details>
+      <details><summary>How do I move my data to a new iPhone?</summary><p>In Profile → Backup you create a file with everything. Save it anywhere (Files, iCloud Drive, email) and open it from the app on your new iPhone. iCloud backups of your iPhone also include the app's data.</p></details>
+      <details><summary>How do I connect Apple Health?</summary><p>In Profile → Apple Health. Choose what to share in the iOS prompt; you can change it in Settings → Health → Apps.</p></details>
+      <details><summary>How do I delete my data?</summary><p>In Profile → Delete all my data. If you uninstall the app, iOS also deletes everything it stored.</p></details>
+      <details><summary>Does it replace my dietitian?</summary><p>No. CherryPlate gives general estimates. If you have a medical condition or an eating disorder, or you are pregnant or breastfeeding, follow your professional's advice. You can load their plan into the app.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2 data-es>¿Algo no funciona o tenés una idea?</h2><h2 data-en>Something not working, or have an idea?</h2>
+    <p class="lead" style="margin: 0 auto" data-es>Escribinos y te respondemos lo antes posible.</p>
+    <p class="lead" style="margin: 0 auto" data-en>Write to us and we'll get back to you as soon as we can.</p>
+    <a class="btn" href="mailto:auralixusa@gmail.com?subject=CherryPlate">auralixusa@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 CherryPlate · <a href="privacidad/" data-es>Privacidad</a><a href="privacidad/" data-en>Privacy</a></span>
+    <span data-es>Hecha por <a href="https://auralixstudio.com">Auralix Studio</a></span><span data-en>Made by <a href="https://auralixstudio.com">Auralix Studio</a></span>
+  </div>
+</footer>
+<script>
+  const set = l => { document.documentElement.lang = l; try { localStorage.cpLang = l } catch {} };
+  function toggleLang() { set(document.documentElement.lang === 'en' ? 'es' : 'en') }
+  const q = new URLSearchParams(location.search).get('lang');
+  set(q || (() => { try { return localStorage.cpLang } catch {} })() || (navigator.language.startsWith('es') ? 'es' : 'en'));
+</script>
+</body>
+</html>
