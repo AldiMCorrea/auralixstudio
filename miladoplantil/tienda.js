@@ -39,8 +39,8 @@ const filtrar = () => {
   const f = $('#filtros'), tipo = $('[name=tipo]:checked').value, luz = f.luz.value; let n = 0;
   $$('[data-de]', f).forEach(x => x.hidden = x.dataset.de !== tipo);
   $$('.grilla .card').forEach(c => { const d = c.dataset, va = (d.tipo === tipo || (tipo === 'mascota' && d.mascota === '1')) && (tipo !== 'planta' || ((luz === '0' || d.luz === luz) && (!f.mascota.checked || d.mascota === '1') && (!f.facil.checked || d.facil === '1'))) && (tipo !== 'semilla' || !f.ahora.checked || d.meses.split(',').includes(String(HOY))); c.hidden = !va; n += va; });
-  const [u, v] = { planta: ['planta', 'plantas'], maceta: ['producto', 'productos'], semilla: ['sobre', 'sobres'], mascota: ['producto', 'productos'] }[tipo];
-  $('#cuantas').textContent = `${n} ${n === 1 ? u : v}`; $('#nada').hidden = n > 0; f.hidden = tipo === 'maceta';
+  const [u, v] = { planta: ['planta', 'plantas'], maceta: ['producto', 'productos'], lista: ['planta lista', 'plantas listas'], semilla: ['sobre', 'sobres'], mascota: ['producto', 'productos'] }[tipo];
+  $('#cuantas').textContent = `${n} ${n === 1 ? u : v}`; $('#nada').hidden = n > 0; f.hidden = tipo === 'maceta' || tipo === 'lista';
 };
 $('#filtros').onchange = filtrar; $$('[name=tipo]').forEach(r => r.onchange = filtrar); $('#limpiar').onclick = () => { $('#filtros').reset(); filtrar(); }; filtrar();
 
@@ -49,7 +49,7 @@ const ficha = $('#ficha'), dcarro = $('#carro');
 $$('dialog').forEach(d => { $('.x', d).onclick = () => d.close(); d.addEventListener('click', e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }); });
 function ver(id) {
   const p = PL[id];
-  const filas = p.t === 'planta' ? [['Luz', p.luz], ['Agua', p.riego], ['Mascotas', p.mascota ? 'No es tóxica para perros ni gatos' : id === 'cactus' ? 'Dejalo fuera de su alcance, por las espinas' : 'Le puede hacer mal si la come: ponela fuera de su alcance']] : p.t === 'semilla' ? [['Siembra', p.sie], ['Cosecha', p.cos]] : p.para ? [['Para', p.para], ['Detalle', p.med]] : [['Medida', p.med]];
+  const filas = p.filas ? p.filas : p.t === 'planta' ? [['Luz', p.luz], ['Agua', p.riego], ['Mascotas', p.mascota ? 'No es tóxica para perros ni gatos' : id === 'cactus' ? 'Dejalo fuera de su alcance, por las espinas' : 'Le puede hacer mal si la come: ponela fuera de su alcance']] : p.t === 'semilla' ? [['Siembra', p.sie], ['Cosecha', p.cos]] : p.para ? [['Para', p.para], ['Detalle', p.med]] : [['Medida', p.med]];
   $('#fcont').innerHTML = `${p.foto ? `<figure class="real"><img src="fotos/${id}.webp" alt="${p.n}"><figcaption>Foto: ${p.foto}</figcaption></figure>` : `<div class="tile">${dibujo(id)}</div>`}<div><h2 id="fn">${p.n}</h2>${p.lat ? `<p class="lat">${p.lat}</p>` : ''}<dl>${filas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${p.d}</p><p class="total" style="border:0"><strong>${plata(p.p)}</strong></p><div class="fila"><button type="button" class="b" data-sumar="${id}">Agregar al carrito</button>${p.t === 'planta' ? `<button type="button" class="b linea" data-riego="${id}">Recordarme el riego</button>` : ''}</div></div>`;
   ficha.showModal(); ficha.scrollTop = 0;
 }
