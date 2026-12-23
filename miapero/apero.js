@@ -46,23 +46,41 @@ cv.addEventListener('pointermove', e => { // peinar el pelo
 });
 cv.addEventListener('pointerleave', () => ant = null);
 // catálogo y pedido
-const elegidos = new Set(), norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), limpio = t => t.replace(/^[*~]/, '');
+const T = CATALOGO.flatMap(c => c.l.map(p => ({ ...p, c: c.id }))), FUNDA = 0, ped = new Map(), norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), plata = n => '$ ' + n.toLocaleString('es-AR');
+T.forEach((p, i) => p.i = i);
+const forma = d => { const [k, ...v] = d.split(' '), n = v.map(Number); if (k === 'r') { const [x, y, w, h, r] = n; return `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`; } if (k === 'o') { const [x, y, a, b] = n; return `M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0z`; } return d; };
+const dib = p => `<svg class="dib" viewBox="0 0 200 150" aria-hidden="true">${p.g.split(';').map(x => { const k = x.indexOf(':'); return `<path class="${x.slice(0, k)}" d="${forma(x.slice(k + 1))}"/>`; }).join('')}</svg>`;
+// texturas: el mismo pelo de la funda, en chico
+{ const c2 = document.createElement('canvas'); c2.width = 420; c2.height = 315; const x2 = c2.getContext('2d'), gu = pelaje; let defs = '';
+  for (const k in PEL) { pelaje = k; semilla = 11; for (let i = 0; i < 9000; i++) { const x = azar() * 420, y = azar() * 315, q = PEL[k](x * 2.6 + 200, y * 2.6 + 150, false), z = .78 + azar() * .44, a = 1.4 + (azar() - .5) * .9, l = 5 + azar() * 7; if (!i) { x2.fillStyle = `rgb(${q})`; x2.fillRect(0, 0, 420, 315); } x2.strokeStyle = `rgb(${q.map(v => Math.min(255, v * z) | 0)})`; x2.lineWidth = 2.4; x2.beginPath(); x2.moveTo(x, y); x2.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); x2.stroke(); } defs += `<pattern id="k${k}" width="200" height="150" patternUnits="userSpaceOnUse"><image href="${c2.toDataURL('image/jpeg', .82)}" width="200" height="150" preserveAspectRatio="none"/></pattern>`; }
+  pelaje = gu; document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${defs}</defs></svg>`); }
+const card = p => `<li class="card" data-i="${p.i}">${p.rec ? '<small>Recomendado</small>' : p.sel ? '<small>Selección</small>' : ''}${dib(p)}<h4>${p.n}</h4><p>${p.d}</p><div class="pie"><strong>${plata(p.p)}</strong><button type="button" class="b" data-sumar="${p.i}" aria-label="Agregar ${p.n.replace(/"/g, '&quot;')}">Agregar</button></div></li>`;
+$('#portada').innerHTML = CATALOGO.map(c => `<a href="#${c.id}" data-f="${c.id}">${dib(c.l.find(p => p.rec) || c.l[0])}<strong>${c.n}</strong><span>${c.l.length} opciones</span></a>`).join('');
+$('#rubros').innerHTML = [{ n: 'Todo', id: '' }, ...CATALOGO].map(c => `<button type="button" aria-pressed="${!c.id}" data-f="${c.id}">${c.n}</button>`).join('');
+$('#lista').innerHTML = CATALOGO.map(c => { const l = T.filter(p => p.c === c.id).sort((a, b) => b.rec - a.rec); return `<section class="rub" id="${c.id}" aria-label="${c.n}"><div><h3>${c.n}</h3><button type="button" class="vt" data-f="${c.id}">Ver los ${l.length}</button></div><ul>${l.map(card).join('')}</ul></section>`; }).join('');
 let rubro = '';
-const mensaje = () => {
-  const l = [...elegidos], f = l.includes('Funda para notebook de 13"');
-  $('#msj').value = !l.length || (f && l.length === 1) ? `Hola May, quiero encargar una funda de cuero para notebook de 13", pelaje ${pelaje}. Vi que sale $ 89.000. ¿Cuánto tarda y cómo es la entrega?` : `Hola May, me interesan estas cosas de MI APERO:\n${l.map(t => '- ' + t + (t === 'Funda para notebook de 13"' ? `, pelaje ${pelaje}, $ 89.000` : '')).join('\n')}\n¿Me pasás precio y tiempo de entrega?`;
-  const b = $('.barra'); b.hidden = !l.length; b.textContent = l.length === 1 ? 'Ver pedido, 1 elegido' : `Ver pedido, ${l.length} elegidos`;
-};
-$('#lista').innerHTML = CATALOGO.map(([n, d, l]) => `<div class="rub" data-r="${n}"><div><svg viewBox="0 0 200 150" aria-hidden="true">${d}</svg><h3>${n}</h3></div><ul>${l.map(t => `<li><button type="button" aria-pressed="false" data-n="${limpio(t).replace(/"/g, '&quot;')}"><span>${limpio(t)}${t[0] === '*' ? '<small>Recomendado</small>' : t[0] === '~' ? '<small>Selección</small>' : ''}</span><i></i></button></li>`).join('')}</ul></div>`).join('');
-$('#rubros').innerHTML = ['Todo', ...CATALOGO.map(c => c[0])].map((n, i) => `<button type="button" aria-pressed="${!i}" data-f="${i ? n : ''}">${n}</button>`).join('');
-const filtrar = () => {
+function filtrar() {
   const q = norm($('#q').value.trim()); let hay = 0;
-  document.querySelectorAll('.rub').forEach(r => { let n = 0; const en = norm(r.dataset.r).includes(q); r.querySelectorAll('li').forEach(li => { li.hidden = !(en || norm(li.firstChild.dataset.n).includes(q)); n += li.hidden ? 0 : 1; }); r.hidden = (rubro && r.dataset.r !== rubro) || !n; hay += r.hidden ? 0 : n; });
-  $('#nada').hidden = hay > 0;
-};
-$('#q').oninput = () => { if ($('#q').value && rubro) { rubro = ''; document.querySelectorAll('#rubros button').forEach((b, i) => b.setAttribute('aria-pressed', !i)); } filtrar(); };
-$('#rubros').onclick = e => { const b = e.target.closest('button'); if (!b) return; rubro = b.dataset.f; $('#q').value = ''; document.querySelectorAll('#rubros button').forEach(x => x.setAttribute('aria-pressed', x === b)); filtrar(); };
-$('#lista').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = b.dataset.n, si = !elegidos.has(n); si ? elegidos.add(n) : elegidos.delete(n); b.setAttribute('aria-pressed', si); mensaje(); };
-document.querySelectorAll('[name=p]').forEach(i => i.onchange = () => { pelaje = i.value; dibujar(); mensaje(); });
+  document.querySelectorAll('.rub').forEach(r => { let n = 0; const en = q && norm(r.getAttribute('aria-label')).includes(q); r.querySelectorAll('.card').forEach((li, k) => { const p = T[li.dataset.i], ok = q ? en || norm(p.n + ' ' + p.d).includes(q) : rubro ? r.id === rubro : k < 4; li.hidden = !ok; n += ok ? 1 : 0; }); r.hidden = !n; r.querySelector('.vt').hidden = !!(q || rubro) || r.querySelectorAll('.card').length <= 4; hay += n; });
+  $('#nada').hidden = hay > 0; document.querySelectorAll('#rubros button').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.f === rubro));
+}
+function ir(f) { rubro = f; $('#q').value = ''; filtrar(); const b = [...document.querySelectorAll('#rubros button')].find(x => x.dataset.f === f), n = $('#rubros'); n.scrollLeft = b.offsetLeft - n.offsetLeft - 40; const r = $('.riel'); scrollTo({ top: $('#lista').getBoundingClientRect().top + scrollY - r.offsetHeight }); history.replaceState(null, '', f ? '#' + f : '#tienda'); }
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-f]'); if (f) { e.preventDefault(); return ir(f.dataset.f); }
+  const s = e.target.closest('[data-sumar]'); if (s) { const i = +s.dataset.sumar; ped.set(i, (ped.get(i) || 0) + 1); return pintar(); }
+  const c = e.target.closest('[data-c]'); if (c) { const i = +c.dataset.c, d = +c.dataset.d, n = (ped.get(i) || 0) + d; n > 0 ? ped.set(i, n) : ped.delete(i); pintar(); ($(`[data-c="${i}"][data-d="${d}"]`) || $('#msj')).focus(); }
+});
+$('#q').oninput = () => { rubro = ''; filtrar(); };
+$('#sumafunda').onclick = () => { ped.set(FUNDA, (ped.get(FUNDA) || 0) + 1); pintar(); };
+function pintar() {
+  const l = [...ped], n = l.reduce((a, [, c]) => a + c, 0), tot = l.reduce((a, [i, c]) => a + T[i].p * c, 0), ex = i => i === FUNDA ? `, pelaje ${pelaje}` : '';
+  $('#cta').textContent = n; $('#vacio').hidden = n > 0; $('#total').textContent = n ? `Total de ejemplo: ${plata(tot)}` : '';
+  $('#items').innerHTML = l.map(([i, c]) => `<li><b>${T[i].n}${ex(i)}</b><span class="can"><button type="button" data-c="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${c}</span><button type="button" data-c="${i}" data-d="1" aria-label="Sumar uno">+</button></span><span>${plata(T[i].p * c)}</span></li>`).join('');
+  $('#msj').value = n ? `Hola May, quiero encargar en MI APERO:\n${l.map(([i, c]) => `- ${c} x ${T[i].n}${ex(i)}: ${plata(T[i].p * c)}`).join('\n')}\nTotal: ${plata(tot)}\n¿Me confirmás precio y tiempo de entrega?` : 'Hola May, vi MI APERO y quería consultarte por: ';
+  const b = $('.barra'); b.hidden = !n; b.textContent = `Ver pedido, ${plata(tot)}`;
+  document.querySelectorAll('[data-sumar]').forEach(x => { const c = ped.get(+x.dataset.sumar); x.classList.toggle('si', !!c); x.textContent = c ? `Agregado, ${c}` : 'Agregar'; });
+}
+document.querySelectorAll('[name=p]').forEach(i => i.onchange = () => { pelaje = i.value; dibujar(); pintar(); });
 $('form').onsubmit = async e => { e.preventDefault(); try { await navigator.clipboard.writeText($('#msj').value); $('#ok').textContent = 'Copiado. Pegalo en el chat de May.'; } catch { $('#msj').select(); $('#ok').textContent = 'No se pudo copiar solo. Ya está seleccionado: copialo a mano.'; } };
-pelaje = $('[name=p]:checked').value; dibujar(); mensaje();
+pelaje = $('[name=p]:checked').value; dibujar(); pintar(); filtrar();
+if (CATALOGO.some(c => '#' + c.id === location.hash)) ir(location.hash.slice(1));
