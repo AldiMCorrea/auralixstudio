@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cómo CherryPlate para Android cuida tus datos.">
+<title>Privacidad de CherryPlate para Android</title>
+<meta name="robots" content="index,follow">
+<style>
+/* Layout: one readable column, Spanish first, English below; a short summary card on top */
+:root {
+  --bg: #F6F2EC; --fg: #2A2A1F; --muted: #5F5E4C; --card: #FFFFFF; --line: #E3DDC8; --accent: #8C1C2C; --mustard: #8C1C2C;
+  --font-text: "Inter", -apple-system, system-ui, sans-serif; --font-head: "Nunito", "Inter", -apple-system, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #151313; --fg: #EEF0E2; --muted: #A9AB95; --card: #201C1C; --line: #3A2A28; --accent: #E36A7C; --mustard: #E36A7C; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #151313; --fg: #EEF0E2; --muted: #A9AB95; --card: #201C1C; --line: #3A2A28; --accent: #E36A7C; --mustard: #E36A7C; color-scheme: dark }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--font-text) }
+main { max-width: 720px; margin: auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; margin: 0 }
+h1 { font-size: 2rem } h2 { font-size: 1.35rem; margin-top: 8px } h3 { font-size: 1.05rem; margin-top: 4px }
+p, ul { margin: 0 } ul { padding-left: 1.2em; display: grid; gap: 6px }
+.date { color: var(--muted); font-size: .9rem }
+.summary { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; display: grid; gap: 10px }
+.summary strong { color: var(--accent) }
+.section { display: grid; gap: 10px }
+.lang { border-top: 1px solid var(--line); padding-top: 28px }
+.kicker { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mustard) }
+a { color: var(--accent) }
+code { font-size: .9em }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@700;800&display=swap">
+</head>
+<body>
+<main>
+  <header class="section">
+    <span class="kicker">CherryPlate para Android · Auralix Studio</span>
+    <h1>Política de privacidad para Android</h1>
+    <p class="date">Última actualización: 23 de diciembre de 2026 · <a href="#english">English below</a></p>
+  </header>
+  <div class="summary"><p><strong>En pocas palabras:</strong> tus datos viven en tu teléfono. No tenemos servidores, no pedimos cuenta y no mostramos publicidad.</p></div>
+  <section class="section">
+    <h2>Qué datos guarda la app</h2>
+    <p>Lo que cargás para usarla: nombre o apodo, fecha de nacimiento, altura, peso, objetivo, actividad, condiciones de salud y alimentación que elijas indicar, comidas, agua, gimnasio, medicación, ánimo, recetas propias, lista de compras y las fotos que agregues (perfil, recetas, comidas y progreso).</p>
+    <p>Todo se guarda <strong>solo en tu teléfono</strong>, en el espacio privado de la app. No lo enviamos a ningún servidor nuestro ni lo vemos.</p>
+  </section>
+  <section class="section">
+    <h2>Qué sale del teléfono</h2>
+    <ul>
+      <li><strong>Código de barras:</strong> cuando escaneás un producto, la app consulta su número en <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, una base abierta. Como en cualquier conexión a internet, ese servicio recibe también tu dirección IP. No se envían tu nombre, tus comidas ni imágenes.</li>
+      <li><strong>Herramientas de escaneo de Google:</strong> el lector de códigos (Servicios de Google Play) y el lector de tablas nutricionales (ML Kit) analizan la imagen <strong>dentro de tu teléfono</strong>. Google puede recibir datos técnicos de diagnóstico y uso: modelo y versión del teléfono, versión de la app, un identificador de la instalación, rendimiento y errores. Viajan cifrados y no incluyen las fotos ni el texto leído. Más información: <a href="https://developers.google.com/ml-kit/android-data-disclosure">datos de ML Kit</a> y <a href="https://policies.google.com/privacy">política de privacidad de Google</a>.</li>
+    </ul>
+  </section>
+  <section class="section">
+    <h2>Health Connect</h2>
+    <p>Es opcional. Si lo activás, la app <strong>lee</strong> tu peso, tus pasos, tus entrenamientos y, si lo permitís, las calorías activas, y <strong>guarda</strong> el peso que cargás en CherryPlate. Se usa solo para mostrarte tu progreso dentro de la app. Estos datos no salen de tu teléfono, no se usan para publicidad, no se venden y no se comparten con nadie. Podés quitar el permiso cuando quieras desde Health Connect.</p>
+    <p>El uso de la información recibida de Health Connect cumple con la política de permisos de Health Connect, incluidos los requisitos de uso limitado.</p>
+  </section>
+  <section class="section">
+    <h2>Permisos</h2>
+    <ul>
+      <li><strong>Cámara y fotos:</strong> solo las imágenes que sacás o elegís vos. Las fotos de progreso se pueden proteger con tu huella o tu cara: esa verificación la hace Android y la app nunca recibe tus datos biométricos.</li>
+      <li><strong>Notificaciones y alarmas:</strong> para los recordatorios de medicación, que se programan en tu teléfono.</li>
+      <li><strong>Internet:</strong> para buscar códigos de barras y para las herramientas de Google descriptas arriba.</li>
+    </ul>
+  </section>
+  <section class="section">
+    <h2>Conservación, copias y borrado</h2>
+    <p>Los datos quedan en tu teléfono hasta que los borres. En Perfil → Ayuda → «Borrar todos mis datos» se elimina todo, y al desinstalar la app Android también los borra. Las copias de seguridad son un archivo que creás vos: solo viaja si lo compartís, y si lo guardaste fuera de la app tenés que borrarlo vos.</p>
+  </section>
+  <section class="section">
+    <h2>Lo que no hacemos</h2>
+    <ul>
+      <li>No pedimos cuenta ni contraseña.</li>
+      <li>No mostramos publicidad ni te seguimos entre apps.</li>
+      <li>No vendemos tus datos.</li>
+    </ul>
+  </section>
+  <section class="section">
+    <h2>Edad y salud</h2>
+    <p>La app es para mayores de 18 años. CherryPlate no es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna enfermedad. Consultá a un profesional de la salud para cualquier consejo, diagnóstico o tratamiento.</p>
+  </section>
+  <section class="section">
+    <h2>Cambios y contacto</h2>
+    <p>Si cambiamos esta política, vas a ver la fecha nueva arriba. Responsable: Auralix Studio. Consultas de privacidad: <a href="mailto:auralixusa@gmail.com">auralixusa@gmail.com</a>.</p>
+  </section>
+  <div class="lang section" id="english" lang="en">
+    <span class="kicker">CherryPlate for Android · Auralix Studio</span>
+    <h1>Privacy policy for Android</h1>
+    <p class="date">Last updated: December 23, 2026</p>
+    <div class="summary"><p><strong>In short:</strong> your data lives on your phone. We have no servers, no accounts and no ads.</p></div>
+  <section class="section">
+    <h2>What the app stores</h2>
+    <p>What you enter to use it: name or nickname, date of birth, height, weight, goal, activity, the health conditions and eating choices you decide to share, meals, water, workouts, medication, mood, your recipes, shopping list and the photos you add (profile, recipes, meals and progress).</p>
+    <p>Everything is stored <strong>only on your phone</strong>, in the app's private storage. We do not send it to any server of ours and we never see it.</p>
+  </section>
+  <section class="section">
+    <h2>What leaves the phone</h2>
+    <ul>
+      <li><strong>Barcodes:</strong> when you scan a product, the app looks up its number in <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, an open database. As with any internet connection, that service also receives your IP address. Your name, meals and images are not sent.</li>
+      <li><strong>Google scanning tools:</strong> the barcode reader (Google Play services) and the nutrition label reader (ML Kit) analyze the image <strong>on your phone</strong>. Google may receive technical diagnostics and usage data: phone model and version, app version, a per-installation identifier, performance and errors. It is encrypted in transit and does not include photos or the text read. More: <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> and <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
+    </ul>
+  </section>
+  <section class="section">
+    <h2>Health Connect</h2>
+    <p>Optional. If you turn it on, the app <strong>reads</strong> your weight, steps, workouts and, if you allow it, active calories, and <strong>writes</strong> the weight you log in CherryPlate. It is only used to show your progress in the app. This data does not leave your phone, is not used for advertising, sold or shared. You can remove access at any time in Health Connect.</p>
+    <p>The use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.</p>
+  </section>
+  <section class="section">
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Camera and photos:</strong> only the images you take or pick. Progress photos can be locked with your fingerprint or face: Android does that check and the app never receives biometric data.</li>
+      <li><strong>Notifications and alarms:</strong> for medication reminders, scheduled on your phone.</li>
+      <li><strong>Internet:</strong> to look up barcodes and for the Google tools described above.</li>
+    </ul>
+  </section>
+  <section class="section">
+    <h2>Retention, backups and deletion</h2>
+    <p>Data stays on your phone until you delete it. Profile → Help → “Delete all my data” erases everything, and Android also deletes it when you uninstall the app. Backups are a file you create: it only travels if you share it, and if you saved it outside the app you need to delete it yourself.</p>
+  </section>
+  <section class="section">
+    <h2>What we don't do</h2>
+    <p>No accounts, no ads, no tracking across apps, no selling of your data.</p>
+  </section>
+  <section class="section">
+    <h2>Age and health</h2>
+    <p>The app is for people over 18. CherryPlate is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Consult a healthcare professional for medical advice, diagnosis, or treatment.</p>
+  </section>
+  <section class="section">
+    <h2>Changes and contact</h2>
+    <p>Changes will show a new date above. Responsible: Auralix Studio. Privacy inquiries: <a href="mailto:auralixusa@gmail.com">auralixusa@gmail.com</a>.</p>
+  </section>
+  </div>
+</main>
+</body>
+</html>
