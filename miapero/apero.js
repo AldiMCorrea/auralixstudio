@@ -211,7 +211,8 @@ pintarVistos(); pelaje = $('[name=p]:checked').value; dibujar(); pintar(); filtr
 if (CATALOGO.some(c => '#' + c.id === location.hash)) ir(location.hash.slice(1));
 { const h = location.hash, x = POR[h.slice(3)]; if (h.startsWith('#p-') && x || h === '#mis-pedidos') { history.replaceState(null, '', location.pathname + location.search); x ? ficha(x.i) : misPedidos(); } }
 $('#pierub').innerHTML = CATALOGO.map(c => `<li><a href="#${c.id}" data-f="${c.id}">${c.n}</a></li>`).join('');
-$('#cred').innerHTML = '<li>Portada: <a href="https://commons.wikimedia.org/wiki/File:Atardecer_(29315160055).jpg" target="_blank" rel="noopener">emiliokuffer</a>, CC BY-SA 2.0</li>' + Object.entries(FOTOS).map(([n, f]) => `<li>${n}: <a href="${f[3]}" target="_blank" rel="noopener">${f[1]}</a>, ${f[2]}</li>`).join('');
+$('#prendas').innerHTML = ['boina', 'panuelo-de-cuello', 'camisa', 'chaleco-de-lana', 'cinto-con-hebilla-de-alpaca', 'bombacha-de-campo', 'alpargatas', 'poncho'].map(k => POR[k]).filter(p => p && !p.ago).map(p => `<li><button type="button" data-ver="${p.i}">${p.n}<span>${plata(p.p)}</span></button></li>`).join('');
+$('#cred').innerHTML = Object.entries(FOTOS).map(([n, f]) => `<li>${n}: <a href="${f[3]}" target="_blank" rel="noopener">${f[1]}</a>, ${f[2]}</li>`).join('');
 
 // Vidrio líquido: el borde dobla lo que hay detrás, como una lente. Solo Chromium lo dibuja; en el resto queda el vidrio esmerilado.
 if (navigator.userAgentData?.brands?.some(b => b.brand === 'Chromium')) document.querySelectorAll('[data-lente]').forEach((el, n) => {
