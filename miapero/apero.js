@@ -118,18 +118,20 @@ $('#sumafunda').onclick = () => { sumar(FUNDA, pelaje, '', 1); $('#carro').showM
 document.querySelectorAll('[name=p]').forEach(i => i.onchange = () => { pelaje = i.value; dibujar(); });
 // Pedido: se guarda en Supabase; en modo de prueba, solo en este navegador para verlo en el panel
 const AZ = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', copiar = async () => { try { await navigator.clipboard.writeText($('#msj').value); $('#ok').textContent = 'Copiado. Pegalo en el chat de May.'; } catch { $('#msj').select(); $('#ok').textContent = 'No se pudo copiar solo. Ya está seleccionado: copialo a mano.'; } };
-$('#entrega').onchange = () => { $('#clocal').hidden = $('#entrega').value !== 'envio'; };
+const ENT = { retiro: ['Coordinás el día con May.', '', 'Retiro en Duarte Quirós 609'], uber: ['El viaje lo pagás vos, según la distancia.', 'Dirección en Córdoba', 'Uber Moto a '], andreani: ['May te pasa el costo del envío al confirmar.', 'Localidad y provincia', 'Andreani a '], encomienda: ['May te pasa el costo del envío al confirmar.', 'Localidad y provincia', 'Encomienda a '] };
+const entrega = () => { const [t, l] = ENT[$('#entrega').value]; $('#centrega').textContent = t; $('#clocal').hidden = !l; $('#tlocal').textContent = l; $('[name=localidad]').required = !!l; };
+$('#entrega').onchange = entrega; entrega();
 $('#envio').onsubmit = async e => {
   e.preventDefault(); const f = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()])), wa = f.whatsapp.replace(/\D/g, ''), b = $('#manda');
   if (f.cliente.length < 2 || wa.length < 8 || wa.length > 15) { $('#mal').textContent = 'Revisá tu nombre y tu WhatsApp, con código de área.'; return; }
   const codigo = 'AP-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), n => AZ[n % 32]).join('');
-  const p = { codigo, cliente: f.cliente, whatsapp: wa, entrega: f.entrega, localidad: f.entrega === 'envio' ? f.localidad : '', nota: f.nota, items: LIN.map(x => ({ id: x.p.id, pelaje: x.pel, iniciales: x.ini, cantidad: x.c })) };
+  const p = { codigo, cliente: f.cliente, whatsapp: wa, entrega: f.entrega, localidad: f.entrega === 'retiro' ? '' : f.localidad, nota: f.nota, items: LIN.map(x => ({ id: x.p.id, pelaje: x.pel, iniciales: x.ini, cantidad: x.c })) };
   b.disabled = true; $('#mal').textContent = ''; let ok = false, total = TOT;
   if (SB) { try { const r = await fetch(`${SB}/rest/v1/rpc/crear_pedido`, { method: 'POST', headers: { apikey: SBKEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p }), signal: AbortSignal.timeout(12000) }); ok = r.ok; if (ok) total = (await r.json()).total; } catch {} }
   else guarda('apero-demo', [{ ...p, creado: new Date().toISOString(), total, items: LIN.map(x => ({ nombre: x.p.n, detalle: x.ex, precio: x.u, cantidad: x.c, artesano: !x.p.sel })) }, ...lee('apero-demo')].slice(0, 20));
   b.disabled = false;
-  $('#msj').value = `Hola May, soy ${p.cliente}. Pedido ${codigo} en MI APERO:\n${LIN.map(x => `- ${x.c} x ${x.p.n}${x.ex ? ', ' + x.ex : ''}: ${plata(x.u * x.c)}`).join('\n')}\nTotal: ${plata(total)}\n${p.entrega === 'envio' ? `Envío a ${p.localidad || 'coordinar'}` : 'Retiro en persona'}${p.nota ? `\nNota: ${p.nota}` : ''}\n¿Me confirmás precio y tiempo de entrega?`;
-  $('#cod').textContent = !SB || ok ? `Pedido ${codigo}` : 'Falta un paso'; $('#que').textContent = !SB ? 'Es una prueba: no le llegó a nadie. Podés verlo en el panel, desde este mismo navegador.' : ok ? 'Ya le llegó a May. Te va a escribir por WhatsApp para confirmar precio y tiempo.' : 'No pudimos guardar el pedido. Mandale este mensaje a May y lo toma igual.';
+  $('#msj').value = `Hola May, soy ${p.cliente}. Pedido ${codigo} en MI APERO:\n${LIN.map(x => `- ${x.c} x ${x.p.n}${x.ex ? ', ' + x.ex : ''}: ${plata(x.u * x.c)}`).join('\n')}\nTotal: ${plata(total)}\n${ENT[p.entrega][2]}${p.localidad}${p.nota ? `\nNota: ${p.nota}` : ''}\n¿Me confirmás precio y tiempo de entrega?`;
+  $('#cod').textContent = !SB || ok ? `Pedido ${codigo}` : 'Falta un paso'; $('#que').textContent = !SB ? 'Es una prueba: no le llegó a nadie. Podés verlo en el panel, desde este mismo navegador.' : ok ? 'Ya quedó registrado. May te escribe por WhatsApp para confirmar precio y tiempo.' : 'No pudimos guardar el pedido. Mandale este mensaje a May y lo toma igual.';
   $('#alpanel').hidden = !!SB; const w = $('#porwa'); w.hidden = !TEL; if (TEL) w.href = `https://wa.me/${TEL}?text=${encodeURIComponent($('#msj').value)}`;
   $('#ok').textContent = ''; if (!SB || ok) { ped.clear(); pintar(); } $('#lleno').hidden = true; $('#hecho').hidden = false; $('#cod').focus();
 };

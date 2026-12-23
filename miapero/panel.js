@@ -21,13 +21,13 @@ const datos = DEMO ? {
     let mios = []; try { mios = JSON.parse(localStorage.getItem('apero-demo')) || []; } catch {}
     return [...mios.map((m, k) => p(900 + k, m.cliente, 'nuevo', 0, m.items.map((i, n) => ({ ...i, id: 9000 + k * 50 + n })), { codigo: m.codigo, creado: m.creado, whatsapp: m.whatsapp, entrega: m.entrega, localidad: m.localidad, nota: m.nota })),
       p(1, 'Clienta de ejemplo', 'nuevo', 2, [it(1, 'Funda para notebook de 13"', 95000, 1, 'pelaje overo, iniciales MC'), it(2, 'Llavero con iniciales', 9500, 2)], { nota: 'Es para un regalo, ¿llega antes del 20?' }),
-      p(2, 'Cliente de prueba', 'nuevo', 7, [it(3, 'Poncho', 175000, 1, '', false)], { entrega: 'envio', localidad: 'Rosario, Santa Fe' }),
+      p(2, 'Cliente de prueba', 'nuevo', 7, [it(3, 'Poncho', 175000, 1, '', false)], { entrega: 'andreani', localidad: 'Rosario, Santa Fe' }),
       p(3, 'Ejemplo tres', 'confirmado', 30, [it(4, 'Matera', 128000, 1, 'pelaje rosillo')], { para_el: mas(18) }),
-      p(4, 'Ejemplo cuatro', 'en_taller', 120, [it(5, 'Riendas', 78000), it(6, 'Cabezada', 92000)], { para_el: mas(5), cobrado: 85000, entrega: 'envio', localidad: 'Tandil, Buenos Aires', costo_envio: 9000 }),
+      p(4, 'Ejemplo cuatro', 'en_taller', 120, [it(5, 'Riendas', 78000), it(6, 'Cabezada', 92000)], { para_el: mas(5), cobrado: 85000, entrega: 'encomienda', localidad: 'Tandil, Buenos Aires', costo_envio: 9000 }),
       p(5, 'Ejemplo cinco', 'en_taller', 200, [it(7, 'Cinto trenzado', 68000, 2)], { para_el: mas(-1), cobrado: 68000 }),
       p(6, 'Ejemplo seis', 'entregado', 400, [it(8, 'Billetera', 46000)], { cobrado: 46000 })];
   },
-  async pedido() {}, async quitar() {}, async producto() {}, async crear() {}, async foto(b) { return URL.createObjectURL(b); }, async ajustes() { return { sena: '50' }; }, async guardarAjustes() {},
+  async pedido() {}, async quitar() {}, async producto() {}, async crear() {}, async foto(b) { return URL.createObjectURL(b); }, async ajustes() { return { sena: '50', retiro: 'Duarte Quirós 609, zona centro, Córdoba' }; }, async guardarAjustes() {},
   async productos() { return CATALOGO.flatMap(c => c.l.map(p => ({ id: p.id, rubro: c.id, nombre: p.n, descripcion: p.d, precio: p.p, estado: 'disponible', foto: null, recomendado: p.rec, seleccion: p.sel, con_pelo: /P\d/.test(p.g) }))); }
 } : {
   pedidos: () => real(db.from('pedidos').select('*, pedido_items(id,nombre,detalle,precio,cantidad,artesano)').order('creado', { ascending: false }).limit(1000)),
@@ -82,6 +82,7 @@ $('#tabs').onclick = async e => {
 
 // Pedidos
 async function traer() { try { PED = await datos.pedidos(); pintar(); return true; } catch { avisar('No se pudieron cargar los pedidos.'); } }
+const correo = p => ['andreani', 'encomienda'].includes(p.entrega), MEDIO = { uber: 'Uber Moto', andreani: 'Andreani', encomienda: 'encomienda' }; // correo: lleva costo de envío y seguimiento
 const total = p => p.total_productos + p.ajuste + (p.costo_envio || 0), saldo = p => total(p) - p.cobrado;
 function pintar() {
   const q = llano($('#pbus').value.trim()), n = {}; PED.forEach(p => n[p.estado] = (n[p.estado] || 0) + 1);
@@ -95,10 +96,10 @@ function tarjeta(p) {
   const acc = { nuevo: b('confirmar', 'Confirmar y escribirle'), confirmado: b('taller', 'Pasar al taller') + b('hablar', 'Escribirle', 'linea'), en_taller: b('listo', 'Está listo, avisarle'), listo: b('entregado', 'Marcar entregado') + b('hablar', 'Escribirle', 'linea') }[p.estado] || b('hablar', 'Escribirle', 'linea');
   return `<article class="ped" data-id="${p.id}"><div class="cab"><h3>${esc(p.codigo)}</h3><time>${dia(p.creado)}</time><span class="est ${p.estado}">${EST[p.estado][0]}</span></div>
   <p><strong>${esc(p.cliente)}</strong><br><a href="https://wa.me/${tel(p.whatsapp)}" target="_blank" rel="noopener">${esc(p.whatsapp)}</a></p>
-  <div class="dato">${p.entrega === 'retiro' ? 'Lo retira' : `Envío a ${esc(p.localidad || 'confirmar localidad')}`}${p.nota ? `<br>Nota: ${esc(p.nota)}` : ''}</div>
+  <div class="dato">${p.entrega === 'retiro' ? 'Retira en el centro' : `Por ${MEDIO[p.entrega]}${p.entrega === 'uber' ? ' (lo paga el cliente)' : ''} a ${esc(p.localidad || 'confirmar dirección')}`}${p.nota ? `<br>Nota: ${esc(p.nota)}` : ''}</div>
   <ul class="items">${p.pedido_items.map(i => `<li><span>${i.cantidad} x ${esc(i.nombre)}${i.detalle ? `<small>${esc(i.detalle)}</small>` : ''}</span><span class="num">${plata(i.precio * i.cantidad)}</span>${nuevo && p.pedido_items.length > 1 ? `<button type="button" class="txt" data-quitar="${i.id}" aria-label="Quitar ${esc(i.nombre)}">Quitar</button>` : ''}</li>`).join('')}</ul>
-  <div class="tot"><span>Productos</span><span class="num">${plata(p.total_productos)}</span>${num('ajuste', 'Ajuste, más o menos', p.ajuste || (vivo ? '' : 0), 'placeholder="0"')}${p.entrega === 'envio' ? num('costo_envio', 'Envío', p.costo_envio, 'min="0" placeholder="A definir"') : ''}<span class="fin">Total</span><span class="fin num">${plata(total(p))}</span>${num('cobrado', 'Ya cobrado', p.cobrado || (vivo ? '' : 0), 'min="0" placeholder="0"')}${p.cobrado && saldo(p) ? `<span>${saldo(p) > 0 ? 'Falta cobrar' : 'Cobrado de más'}</span><span class="num">${plata(Math.abs(saldo(p)))}</span>` : ''}</div>
-  ${vivo ? `<label>Fecha prometida<input type="date" data-k="para_el" value="${p.para_el || ''}"></label>` : ''}${p.entrega === 'envio' && ['en_taller', 'listo'].includes(p.estado) ? `<label>Número de seguimiento<input data-k="seguimiento" maxlength="80" value="${esc(p.seguimiento)}"></label>` : ''}
+  <div class="tot"><span>Productos</span><span class="num">${plata(p.total_productos)}</span>${num('ajuste', 'Ajuste, más o menos', p.ajuste || (vivo ? '' : 0), 'placeholder="0"')}${correo(p) ? num('costo_envio', 'Envío', p.costo_envio, 'min="0" placeholder="A definir"') : ''}<span class="fin">Total</span><span class="fin num">${plata(total(p))}</span>${num('cobrado', 'Ya cobrado', p.cobrado || (vivo ? '' : 0), 'min="0" placeholder="0"')}${p.cobrado && saldo(p) ? `<span>${saldo(p) > 0 ? 'Falta cobrar' : 'Cobrado de más'}</span><span class="num">${plata(Math.abs(saldo(p)))}</span>` : ''}</div>
+  ${vivo ? `<label>Fecha prometida<input type="date" data-k="para_el" value="${p.para_el || ''}"></label>` : ''}${correo(p) && ['en_taller', 'listo'].includes(p.estado) ? `<label>Número de seguimiento<input data-k="seguimiento" maxlength="80" value="${esc(p.seguimiento)}"></label>` : ''}
   <div class="acc">${acc}</div><details${p.nota_interna ? ' open' : ''}><summary>Nota interna</summary><textarea data-k="nota_interna" maxlength="1000" aria-label="Nota interna" placeholder="Solo se ve en el panel">${esc(p.nota_interna)}</textarea></details>
   ${vivo ? '<button type="button" class="txt" data-a="cancelar">Cancelar pedido</button>' : p.estado === 'cancelado' ? '<button type="button" class="txt" data-a="reabrir">Reabrir pedido</button>' : ''}</article>`;
 }
@@ -121,16 +122,16 @@ $('#lista').onclick = async e => {
     p.pedido_items = p.pedido_items.filter(x => x !== i); await cambiar(p, { total_productos: p.pedido_items.reduce((s, x) => s + x.precio * x.cantidad, 0) });
   }
   if (a === 'confirmar') {
-    const falta = [!p.para_el && 'No pusiste la fecha prometida.', p.entrega === 'envio' && p.costo_envio == null && 'No cargaste el costo de envío.', !pago() && 'Todavía no cargaste el alias en Ajustes.'].filter(Boolean);
+    const falta = [!p.para_el && 'No pusiste la fecha prometida.', correo(p) && p.costo_envio == null && 'No cargaste el costo de envío.', !pago() && 'Todavía no cargaste el alias en Ajustes.'].filter(Boolean);
     if (falta.length && !await preguntar(falta.join('\n') + '\n¿Seguir igual?')) return;
     const s = Math.min(100, +AJ.sena || 0);
     if (!await cambiar(p, { estado: 'confirmado' })) return;
-    wa(p, `¡Hola ${nom}! Tu pedido ${p.codigo} de MI APERO está confirmado:\n\n${p.pedido_items.map(i => `• ${i.cantidad} x ${i.nombre}${i.detalle ? ` (${i.detalle})` : ''}`).join('\n')}\n\n${p.costo_envio ? `Envío: ${plata(p.costo_envio)}\n` : ''}Total: ${plata(total(p))}${p.entrega === 'envio' && p.costo_envio == null ? '\nEl costo de envío te lo paso aparte.' : ''}${p.para_el ? `\nEstaría para el ${dia(p.para_el, { day: 'numeric', month: 'long' })}.` : ''}${s ? `\n\n${s < 100 ? `Para empezar pedimos una seña de ${plata(total(p) * s / 100)}.` : `Para empezar pedimos el pago completo.`}` : ''}${pago() ? `\n${pago()}` : ''}\n\n¿Lo hacemos?`);
+    wa(p, `¡Hola ${nom}! Tu pedido ${p.codigo} de MI APERO está confirmado:\n\n${p.pedido_items.map(i => `• ${i.cantidad} x ${i.nombre}${i.detalle ? ` (${i.detalle})` : ''}`).join('\n')}\n\n${p.entrega === 'retiro' ? (AJ.retiro ? `Lo retirás en ${AJ.retiro}.\n` : '') : `Va por ${MEDIO[p.entrega]} a ${p.localidad || 'la dirección que nos pases'}.${p.entrega === 'uber' ? ' El viaje lo pagás vos.' : ''}\n`}${p.costo_envio ? `Envío: ${plata(p.costo_envio)}\n` : ''}Total: ${plata(total(p))}${correo(p) && p.costo_envio == null ? '\nEl costo de envío te lo paso aparte.' : ''}${p.para_el ? `\nEstaría para el ${dia(p.para_el, { day: 'numeric', month: 'long' })}.` : ''}${s ? `\n\n${s < 100 ? `Para empezar pedimos una seña de ${plata(total(p) * s / 100)}.` : `Para empezar pedimos el pago completo.`}` : ''}${pago() ? `\n${pago()}` : ''}\n\n¿Lo hacemos?`);
   }
   if (a === 'taller') { if (!p.cobrado && +AJ.sena && !await preguntar('No hay ninguna seña cargada en este pedido.\n¿Pasarlo al taller igual?')) return; await cambiar(p, { estado: 'en_taller' }); }
   if (a === 'listo') {
     if (!await cambiar(p, { estado: 'listo' })) return;
-    wa(p, `¡${nom}, tu pedido ${p.codigo} está listo!${p.entrega === 'retiro' ? `${AJ.retiro ? ` Lo retirás en ${AJ.retiro}.` : ''} ¿Qué día te queda bien?` : ` Va a ${p.localidad || 'la dirección que nos pases'}.${p.seguimiento ? `\nNúmero de seguimiento: ${p.seguimiento}` : ''}`}${saldo(p) > 0 ? `\n\nQueda un saldo de ${plata(saldo(p))}.${pago() ? `\n${pago()}` : ''}` : ''}`);
+    wa(p, `¡${nom}, tu pedido ${p.codigo} está listo!${p.entrega === 'retiro' ? `${AJ.retiro ? ` Lo retirás en ${AJ.retiro}.` : ''} ¿Qué día te queda bien?` : ` Va por ${MEDIO[p.entrega]} a ${p.localidad || 'la dirección que nos pases'}.${p.entrega === 'uber' ? ' El viaje lo pagás vos.' : ''}${p.seguimiento ? `\nNúmero de seguimiento: ${p.seguimiento}` : ''}`}${saldo(p) > 0 ? `\n\nQueda un saldo de ${plata(saldo(p))}.${pago() ? `\n${pago()}` : ''}` : ''}`);
   }
   if (a === 'entregado') { if (saldo(p) > 0 && !await preguntar(`Todavía figuran ${plata(saldo(p))} sin cobrar.\n¿Marcarlo entregado igual?`)) return; await cambiar(p, { estado: 'entregado' }); }
   if (a === 'hablar') wa(p, `¡Hola ${nom}! `);
