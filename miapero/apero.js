@@ -45,7 +45,24 @@ cv.addEventListener('pointermove', e => { // peinar el pelo
   ant = [x, y];
 });
 cv.addEventListener('pointerleave', () => ant = null);
-const mensaje = () => $('#msj').value = `Hola May, quiero encargar una funda de cuero para notebook de 13", pelaje ${pelaje}. Vi que sale $ 89.000. ¿Cuánto tarda y cómo es la entrega?`;
+// catálogo y pedido
+const elegidos = new Set(), norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), limpio = t => t.replace(/^[*~]/, '');
+let rubro = '';
+const mensaje = () => {
+  const l = [...elegidos], f = l.includes('Funda para notebook de 13"');
+  $('#msj').value = !l.length || (f && l.length === 1) ? `Hola May, quiero encargar una funda de cuero para notebook de 13", pelaje ${pelaje}. Vi que sale $ 89.000. ¿Cuánto tarda y cómo es la entrega?` : `Hola May, me interesan estas cosas de MI APERO:\n${l.map(t => '- ' + t + (t === 'Funda para notebook de 13"' ? `, pelaje ${pelaje}, $ 89.000` : '')).join('\n')}\n¿Me pasás precio y tiempo de entrega?`;
+  const b = $('.barra'); b.hidden = !l.length; b.textContent = l.length === 1 ? 'Ver pedido, 1 elegido' : `Ver pedido, ${l.length} elegidos`;
+};
+$('#lista').innerHTML = CATALOGO.map(([n, d, l]) => `<div class="rub" data-r="${n}"><div><svg viewBox="0 0 200 150" aria-hidden="true">${d}</svg><h3>${n}</h3></div><ul>${l.map(t => `<li><button type="button" aria-pressed="false" data-n="${limpio(t).replace(/"/g, '&quot;')}"><span>${limpio(t)}${t[0] === '*' ? '<small>Recomendado</small>' : t[0] === '~' ? '<small>Selección</small>' : ''}</span><i></i></button></li>`).join('')}</ul></div>`).join('');
+$('#rubros').innerHTML = ['Todo', ...CATALOGO.map(c => c[0])].map((n, i) => `<button type="button" aria-pressed="${!i}" data-f="${i ? n : ''}">${n}</button>`).join('');
+const filtrar = () => {
+  const q = norm($('#q').value.trim()); let hay = 0;
+  document.querySelectorAll('.rub').forEach(r => { let n = 0; const en = norm(r.dataset.r).includes(q); r.querySelectorAll('li').forEach(li => { li.hidden = !(en || norm(li.firstChild.dataset.n).includes(q)); n += li.hidden ? 0 : 1; }); r.hidden = (rubro && r.dataset.r !== rubro) || !n; hay += r.hidden ? 0 : n; });
+  $('#nada').hidden = hay > 0;
+};
+$('#q').oninput = () => { if ($('#q').value && rubro) { rubro = ''; document.querySelectorAll('#rubros button').forEach((b, i) => b.setAttribute('aria-pressed', !i)); } filtrar(); };
+$('#rubros').onclick = e => { const b = e.target.closest('button'); if (!b) return; rubro = b.dataset.f; $('#q').value = ''; document.querySelectorAll('#rubros button').forEach(x => x.setAttribute('aria-pressed', x === b)); filtrar(); };
+$('#lista').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = b.dataset.n, si = !elegidos.has(n); si ? elegidos.add(n) : elegidos.delete(n); b.setAttribute('aria-pressed', si); mensaje(); };
 document.querySelectorAll('[name=p]').forEach(i => i.onchange = () => { pelaje = i.value; dibujar(); mensaje(); });
 $('form').onsubmit = async e => { e.preventDefault(); try { await navigator.clipboard.writeText($('#msj').value); $('#ok').textContent = 'Copiado. Pegalo en el chat de May.'; } catch { $('#msj').select(); $('#ok').textContent = 'No se pudo copiar solo. Ya está seleccionado: copialo a mano.'; } };
 pelaje = $('[name=p]:checked').value; dibujar(); mensaje();
