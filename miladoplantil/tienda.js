@@ -50,7 +50,7 @@ $$('dialog').forEach(d => { $('.x', d).onclick = () => d.close(); d.addEventList
 function ver(id) {
   const p = PL[id];
   const filas = p.t === 'planta' ? [['Luz', p.luz], ['Agua', p.riego], ['Mascotas', p.mascota ? 'No es tóxica para perros ni gatos' : id === 'cactus' ? 'Dejalo fuera de su alcance, por las espinas' : 'Le puede hacer mal si la come: ponela fuera de su alcance']] : p.t === 'semilla' ? [['Siembra', p.sie], ['Cosecha', p.cos]] : p.para ? [['Para', p.para], ['Detalle', p.med]] : [['Medida', p.med]];
-  $('#fcont').innerHTML = `<div class="tile">${dibujo(id)}</div><div><h2 id="fn">${p.n}</h2>${p.lat ? `<p class="lat">${p.lat}</p>` : ''}<dl>${filas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${p.d}</p><p class="total" style="border:0"><strong>${plata(p.p)}</strong></p><div class="fila"><button type="button" class="b" data-sumar="${id}">Agregar al carrito</button>${p.t === 'planta' ? `<button type="button" class="b linea" data-riego="${id}">Recordarme el riego</button>` : ''}</div></div>`;
+  $('#fcont').innerHTML = `${p.foto ? `<figure class="real"><img src="fotos/${id}.webp" alt="${p.n}"><figcaption>Foto: ${p.foto}</figcaption></figure>` : `<div class="tile">${dibujo(id)}</div>`}<div><h2 id="fn">${p.n}</h2>${p.lat ? `<p class="lat">${p.lat}</p>` : ''}<dl>${filas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${p.d}</p><p class="total" style="border:0"><strong>${plata(p.p)}</strong></p><div class="fila"><button type="button" class="b" data-sumar="${id}">Agregar al carrito</button>${p.t === 'planta' ? `<button type="button" class="b linea" data-riego="${id}">Recordarme el riego</button>` : ''}</div></div>`;
   ficha.showModal(); ficha.scrollTop = 0;
 }
 
