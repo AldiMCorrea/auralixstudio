@@ -46,41 +46,74 @@ cv.addEventListener('pointermove', e => { // peinar el pelo
 });
 cv.addEventListener('pointerleave', () => ant = null);
 // catálogo y pedido
-const T = CATALOGO.flatMap(c => c.l.map(p => ({ ...p, c: c.id }))), FUNDA = 0, ped = new Map(), norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), plata = n => '$ ' + n.toLocaleString('es-AR');
+const T = CATALOGO.flatMap(c => c.l.map(p => ({ ...p, c: c.id }))), FUNDA = 0, norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), plata = n => '$ ' + n.toLocaleString('es-AR');
 T.forEach((p, i) => p.i = i);
 const forma = d => { const [k, ...v] = d.split(' '), n = v.map(Number); if (k === 'r') { const [x, y, w, h, r] = n; return `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`; } if (k === 'o') { const [x, y, a, b] = n; return `M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0z`; } return d; };
-const dib = p => `<svg class="dib" viewBox="0 0 200 150" aria-hidden="true">${p.g.split(';').map(x => { const k = x.indexOf(':'); return `<path class="${x.slice(0, k)}" d="${forma(x.slice(k + 1))}"/>`; }).join('')}</svg>`;
+const dib = (p, pel) => `<svg class="dib" viewBox="0 0 200 150" aria-hidden="true">${(pel ? p.g.replace(/P\d/g, 'P' + (1 + Object.keys(PEL).indexOf(pel))) : p.g).split(';').map(x => { const k = x.indexOf(':'); return `<path class="${x.slice(0, k)}" d="${forma(x.slice(k + 1))}"/>`; }).join('')}</svg>`;
 // texturas: el mismo pelo de la funda, en chico
 { const c2 = document.createElement('canvas'); c2.width = 420; c2.height = 315; const x2 = c2.getContext('2d'), gu = pelaje; let defs = '';
   for (const k in PEL) { pelaje = k; semilla = 11; for (let i = 0; i < 9000; i++) { const x = azar() * 420, y = azar() * 315, q = PEL[k](x * 2.6 + 200, y * 2.6 + 150, false), z = .78 + azar() * .44, a = 1.4 + (azar() - .5) * .9, l = 5 + azar() * 7; if (!i) { x2.fillStyle = `rgb(${q})`; x2.fillRect(0, 0, 420, 315); } x2.strokeStyle = `rgb(${q.map(v => Math.min(255, v * z) | 0)})`; x2.lineWidth = 2.4; x2.beginPath(); x2.moveTo(x, y); x2.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); x2.stroke(); } defs += `<pattern id="k${k}" width="200" height="150" patternUnits="userSpaceOnUse"><image href="${c2.toDataURL('image/jpeg', .82)}" width="200" height="150" preserveAspectRatio="none"/></pattern>`; }
   pelaje = gu; document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${defs}</defs></svg>`); }
-const card = p => `<li class="card" data-i="${p.i}">${p.rec ? '<small>Recomendado</small>' : p.sel ? '<small>Selección</small>' : ''}${dib(p)}<h4>${p.n}</h4><p>${p.d}</p><div class="pie"><strong>${plata(p.p)}</strong><button type="button" class="b" data-sumar="${p.i}" aria-label="Agregar ${p.n.replace(/"/g, '&quot;')}">Agregar</button></div></li>`;
+const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, lee = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+const fav = new Set(lee('apero-fav')), COR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4 14 3 10 3 8a4.600 4.600 0 0 1 9-1.500a4.600 4.600 0 0 1 9 1.500c0 2-1 6-9 12z"/></svg>';
+const card = p => `<li class="card" data-i="${p.i}">${p.rec ? '<small>Recomendado</small>' : p.sel ? '<small>Selección</small>' : ''}<button type="button" class="cor" data-fav="${p.i}" aria-pressed="${fav.has(p.i)}" aria-label="Guardar ${p.n.replace(/"/g, '&quot;')} en favoritos">${COR}</button><button type="button" class="abre" data-ver="${p.i}">${dib(p)}<h4>${p.n}</h4></button><p>${p.d}</p><div class="pie"><strong>${plata(p.p)}</strong><button type="button" class="b" data-sumar="${p.i}" aria-label="Agregar ${p.n.replace(/"/g, '&quot;')}">Agregar</button></div></li>`;
 $('#portada').innerHTML = CATALOGO.map(c => `<a href="#${c.id}" data-f="${c.id}">${dib(c.l.find(p => p.rec) || c.l[0])}<strong>${c.n}</strong><span>${c.l.length} opciones</span></a>`).join('');
 $('#rubros').innerHTML = [{ n: 'Todo', id: '' }, ...CATALOGO].map(c => `<button type="button" aria-pressed="${!c.id}" data-f="${c.id}">${c.n}</button>`).join('');
 $('#lista').innerHTML = CATALOGO.map(c => { const l = T.filter(p => p.c === c.id).sort((a, b) => b.rec - a.rec); return `<section class="rub" id="${c.id}" aria-label="${c.n}"><div><h3>${c.n}</h3><button type="button" class="vt" data-f="${c.id}">Ver los ${l.length}</button></div><ul>${l.map(card).join('')}</ul></section>`; }).join('');
-let rubro = '';
+let rubro = '', solofav = false;
 function filtrar() {
-  const q = norm($('#q').value.trim()); let hay = 0;
-  document.querySelectorAll('.rub').forEach(r => { let n = 0; const en = q && norm(r.getAttribute('aria-label')).includes(q); r.querySelectorAll('.card').forEach((li, k) => { const p = T[li.dataset.i], ok = q ? en || norm(p.n + ' ' + p.d).includes(q) : rubro ? r.id === rubro : k < 4; li.hidden = !ok; n += ok ? 1 : 0; }); r.hidden = !n; r.querySelector('.vt').hidden = !!(q || rubro) || r.querySelectorAll('.card').length <= 4; hay += n; });
-  $('#nada').hidden = hay > 0; document.querySelectorAll('#rubros button').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.f === rubro));
+  const q = norm($('#q').value.trim()), [mi, ma] = ($('#tope').value || '0-99999999').split('-').map(Number), or = +$('#orden').value, corto = !q && !rubro && !solofav && !$('#tope').value && !or; let hay = 0;
+  document.querySelectorAll('.rub').forEach(r => {
+    const en = q && norm(r.getAttribute('aria-label')).includes(q), ul = r.querySelector('ul'), l = [...ul.children].sort((a, b) => { const x = T[a.dataset.i], y = T[b.dataset.i]; return or ? (x.p - y.p) * or : y.rec - x.rec || x.i - y.i; }); let n = 0;
+    l.forEach((li, k) => { const p = T[li.dataset.i], ok = (!q || en || norm(p.n + ' ' + p.d).includes(q)) && (!rubro || r.id === rubro) && (!solofav || fav.has(p.i)) && p.p >= mi && p.p <= ma && (!corto || k < 4); li.hidden = !ok; n += ok ? 1 : 0; ul.append(li); });
+    r.hidden = !n; r.querySelector('.vt').hidden = !corto || l.length <= 4; hay += n;
+  });
+  $('#nada').hidden = hay > 0; $('#nada').textContent = solofav && !fav.size ? 'Todavía no guardaste favoritos. Tocá el corazón de un producto.' : 'No hay productos con esa búsqueda. Probá con otro precio o rubro.';
+  $('#cuantos').textContent = corto ? `${T.length} productos en ${CATALOGO.length} rubros` : hay === 1 ? '1 producto' : `${hay} productos`;
+  document.querySelectorAll('#rubros button').forEach(b => b.setAttribute('aria-pressed', !q && !solofav && b.dataset.f === rubro)); $('#verfav').setAttribute('aria-pressed', solofav);
 }
-function ir(f) { rubro = f; $('#q').value = ''; filtrar(); const b = [...document.querySelectorAll('#rubros button')].find(x => x.dataset.f === f), n = $('#rubros'); n.scrollLeft = b.offsetLeft - n.offsetLeft - 40; const r = $('.riel'); scrollTo({ top: $('#lista').getBoundingClientRect().top + scrollY - r.offsetHeight }); history.replaceState(null, '', f ? '#' + f : '#tienda'); }
-document.addEventListener('click', e => {
-  const f = e.target.closest('[data-f]'); if (f) { e.preventDefault(); return ir(f.dataset.f); }
-  const s = e.target.closest('[data-sumar]'); if (s) { const i = +s.dataset.sumar; ped.set(i, (ped.get(i) || 0) + 1); return pintar(); }
-  const c = e.target.closest('[data-c]'); if (c) { const i = +c.dataset.c, d = +c.dataset.d, n = (ped.get(i) || 0) + d; n > 0 ? ped.set(i, n) : ped.delete(i); pintar(); ($(`[data-c="${i}"][data-d="${d}"]`) || $('#msj')).focus(); }
-});
-$('#q').oninput = () => { rubro = ''; filtrar(); };
-$('#sumafunda').onclick = () => { ped.set(FUNDA, (ped.get(FUNDA) || 0) + 1); pintar(); };
+const subir = () => scrollTo({ top: $('.orden').getBoundingClientRect().top + scrollY - $('.riel').offsetHeight });
+function ir(f) { rubro = f; solofav = false; $('#q').value = ''; $('#tope').value = ''; filtrar(); const b = [...document.querySelectorAll('#rubros button')].find(x => x.dataset.f === f), n = $('#rubros'); n.scrollLeft = b.offsetLeft - n.offsetLeft - 40; subir(); history.replaceState(null, '', f ? '#' + f : '#tienda'); }
+// ficha de producto
+let ver = null;
+function ficha(i) {
+  const p = T[i], c = CATALOGO.find(x => x.id === p.c), pel = /P\d/.test(p.g) ? Object.keys(PEL)[(p.g.match(/P(\d)/)[1]) - 1] : '', ini = !p.sel && !['servicios', 'regalos'].includes(p.c); ver = { i, pel, n: 1 };
+  const rel = T.filter(x => x.c === p.c && x.i !== i).sort((a, b) => Math.abs(a.p - p.p) - Math.abs(b.p - p.p)).slice(0, 4);
+  $('#fcont').innerHTML = `<div class="fic"><div id="fdib">${dib(p, pel)}</div><div class="fdat"><p class="miga">${c.n}</p><h2 id="fn">${p.n}</h2><p class="precio" id="fp"></p><p>${p.d}</p>${pel ? `<fieldset><legend>Pelaje</legend><div class="pel">${Object.keys(PEL).map(k => `<label><input type="radio" name="fpel" value="${k}"${k === pel ? ' checked' : ''}><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="url(#k${k})"/></svg>${k[0].toUpperCase() + k.slice(1)}</label>`).join('')}</div></fieldset>` : ''}${ini ? `<label class="ini">Iniciales a fuego, + ${plata(6000)}<input id="fini" maxlength="3" autocomplete="off" placeholder="Hasta 3 letras"></label>` : ''}<div class="fila"><span class="can"><button type="button" data-fn="-1" aria-label="Quitar uno">−</button><span id="fc">1</span><button type="button" data-fn="1" aria-label="Sumar uno">+</button></span><button type="button" class="b" id="fsuma">Agregar al carrito</button></div><p class="nota">${p.sel ? 'Producto elegido por MI APERO, no lo hace el artesano.' : 'Hecho por el artesano, a pedido.'} Precio de ejemplo.</p></div></div><h3 class="reltit">También en ${c.n}</h3><ul class="rel">${rel.map(x => `<li><button type="button" data-ver="${x.i}">${dib(x)}<b>${x.n}</b><span>${plata(x.p)}</span></button></li>`).join('')}</ul>`;
+  fprecio(); const d = $('#ficha'); if (!d.open) d.showModal(); d.scrollTop = 0;
+}
+const inic = () => ($('#fini')?.value || '').toUpperCase().replace(/[^A-ZÑ]/g, '');
+const fprecio = () => { $('#fp').textContent = plata((T[ver.i].p + (inic() ? 6000 : 0)) * ver.n); $('#fc').textContent = ver.n; };
+$('#ficha').addEventListener('input', e => { if (e.target.name === 'fpel') { ver.pel = e.target.value; $('#fdib').innerHTML = dib(T[ver.i], ver.pel); } fprecio(); });
+// carrito: clave = producto|pelaje|iniciales
+const ped = new Map(lee('apero-carro').filter(([k, n]) => T[parseInt(k)] && n > 0));
+const sumar = (i, pel, ini, n) => { const k = [i, pel, ini].join('|'); ped.set(k, (ped.get(k) || 0) + n); pintar(); $('#aviso').textContent = `${T[i].n}: agregado al carrito`; $('#aviso').classList.add('va'); clearTimeout(sumar.t); sumar.t = setTimeout(() => $('#aviso').classList.remove('va'), 2200); };
+const defpel = p => /P\d/.test(p.g) ? Object.keys(PEL)[p.g.match(/P(\d)/)[1] - 1] : '';
 function pintar() {
-  const l = [...ped], n = l.reduce((a, [, c]) => a + c, 0), tot = l.reduce((a, [i, c]) => a + T[i].p * c, 0), ex = i => i === FUNDA ? `, pelaje ${pelaje}` : '';
-  $('#cta').textContent = n; $('#vacio').hidden = n > 0; $('#total').textContent = n ? `Total de ejemplo: ${plata(tot)}` : '';
-  $('#items').innerHTML = l.map(([i, c]) => `<li><b>${T[i].n}${ex(i)}</b><span class="can"><button type="button" data-c="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${c}</span><button type="button" data-c="${i}" data-d="1" aria-label="Sumar uno">+</button></span><span>${plata(T[i].p * c)}</span></li>`).join('');
-  $('#msj').value = n ? `Hola May, quiero encargar en MI APERO:\n${l.map(([i, c]) => `- ${c} x ${T[i].n}${ex(i)}: ${plata(T[i].p * c)}`).join('\n')}\nTotal: ${plata(tot)}\n¿Me confirmás precio y tiempo de entrega?` : 'Hola May, vi MI APERO y quería consultarte por: ';
-  const b = $('.barra'); b.hidden = !n; b.textContent = `Ver pedido, ${plata(tot)}`;
-  document.querySelectorAll('[data-sumar]').forEach(x => { const c = ped.get(+x.dataset.sumar); x.classList.toggle('si', !!c); x.textContent = c ? `Agregado, ${c}` : 'Agregar'; });
+  guarda('apero-carro', [...ped]); const l = [...ped].map(([k, c]) => { const [i, pel, ini] = k.split('|'), p = T[i], u = p.p + (ini ? 6000 : 0); return { k, c, p, pel, u, ex: [pel && 'pelaje ' + pel, ini && 'iniciales ' + ini].filter(Boolean).join(', ') }; }), n = l.reduce((a, x) => a + x.c, 0), tot = l.reduce((a, x) => a + x.u * x.c, 0);
+  $('#cta').textContent = n; $('#vacio').hidden = n > 0; $('#cierre').hidden = !n; $('#total').textContent = `Total de ejemplo: ${plata(tot)}`;
+  $('#items').innerHTML = l.map(x => `<li>${dib(x.p, x.pel)}<div><b>${x.p.n}</b>${x.ex ? `<small>${x.ex}</small>` : ''}<span class="can"><button type="button" data-c="${x.k}" data-d="-1" aria-label="Quitar uno">−</button><span>${x.c}</span><button type="button" data-c="${x.k}" data-d="1" aria-label="Sumar uno">+</button></span></div><strong>${plata(x.u * x.c)}</strong></li>`).join('');
+  $('#msj').value = `Hola May, quiero encargar en MI APERO:\n${l.map(x => `- ${x.c} x ${x.p.n}${x.ex ? ', ' + x.ex : ''}: ${plata(x.u * x.c)}`).join('\n')}\nTotal: ${plata(tot)}\n¿Me confirmás precio y tiempo de entrega?`;
+  document.querySelectorAll('.card [data-sumar]').forEach(b => { const c = l.filter(x => x.p.i === +b.dataset.sumar).reduce((a, x) => a + x.c, 0); b.classList.toggle('si', !!c); b.textContent = c ? `Agregado, ${c}` : 'Agregar'; });
+  $('#nfav').textContent = fav.size || '';
 }
-document.querySelectorAll('[name=p]').forEach(i => i.onchange = () => { pelaje = i.value; dibujar(); pintar(); });
-$('form').onsubmit = async e => { e.preventDefault(); try { await navigator.clipboard.writeText($('#msj').value); $('#ok').textContent = 'Copiado. Pegalo en el chat de May.'; } catch { $('#msj').select(); $('#ok').textContent = 'No se pudo copiar solo. Ya está seleccionado: copialo a mano.'; } };
+document.addEventListener('click', e => {
+  const t = x => e.target.closest(x); let b;
+  if (b = t('[data-f]')) { e.preventDefault(); return ir(b.dataset.f); }
+  if (b = t('[data-ver]')) return ficha(+b.dataset.ver);
+  if (b = t('[data-fav]')) { const i = +b.dataset.fav; fav.has(i) ? fav.delete(i) : fav.add(i); b.setAttribute('aria-pressed', fav.has(i)); guarda('apero-fav', [...fav]); $('#nfav').textContent = fav.size || ''; if (solofav) filtrar(); return; }
+  if (b = t('[data-sumar]')) { const p = T[b.dataset.sumar]; return sumar(p.i, defpel(p), '', 1); }
+  if (b = t('[data-fn]')) { ver.n = Math.max(1, ver.n + +b.dataset.fn); return fprecio(); }
+  if (t('#fsuma')) { sumar(ver.i, ver.pel, inic(), ver.n); $('#ficha').close(); return $('#carro').showModal(); }
+  if (t('[data-abre]')) return $('#carro').showModal();
+  if (b = t('[data-cierra]')) return b.closest('dialog').close();
+  if (b = t('[data-c]')) { const k = b.dataset.c, d = b.dataset.d, n = ped.get(k) + +d; n > 0 ? ped.set(k, n) : ped.delete(k); pintar(); ([...document.querySelectorAll('[data-c]')].find(x => x.dataset.c === k && x.dataset.d === d) || $('#carro .cerrar')).focus(); return; }
+  if (e.target.matches('dialog')) e.target.close();
+});
+$('#q').oninput = () => { rubro = ''; solofav = false; filtrar(); }; $('#tope').onchange = $('#orden').onchange = filtrar;
+$('#verfav').onclick = () => { solofav = !solofav; rubro = ''; $('#q').value = ''; $('#tope').value = ''; filtrar(); if (solofav) subir(); };
+$('#sumafunda').onclick = () => { sumar(FUNDA, pelaje, '', 1); $('#carro').showModal(); };
+document.querySelectorAll('[name=p]').forEach(i => i.onchange = () => { pelaje = i.value; dibujar(); });
+$('#envio').onsubmit = async e => { e.preventDefault(); try { await navigator.clipboard.writeText($('#msj').value); $('#ok').textContent = 'Copiado. Pegalo en el chat de May.'; } catch { $('#msj').select(); $('#ok').textContent = 'No se pudo copiar solo. Ya está seleccionado: copialo a mano.'; } };
 pelaje = $('[name=p]:checked').value; dibujar(); pintar(); filtrar();
 if (CATALOGO.some(c => '#' + c.id === location.hash)) ir(location.hash.slice(1));
