@@ -144,3 +144,8 @@ body::before{background:radial-gradient(70vw 60vh at 95% 0,#f3e3cf,#f3e3cf00),ra
 #puesto h2{font-size:clamp(36px,4.2vw,64px);line-height:1.02}
 @media(max-width:860px){#portal{min-height:max(700px,calc(100svh - 84px))}#portal>div{padding-top:100px}#portal h1{font-size:clamp(33px,11vw,56px)}#portal .bajada>p:not(.arg){display:none}#portal .bajada .arg{margin-bottom:10px}#portal .bajada{padding:12px 14px 6px}#suena{margin-top:4px!important}}
 @media(max-width:860px){#portal h1{font-size:clamp(30px,10.4vw,56px)}#portal .bot .b{padding-inline:12px}}
+/* v27 */
+@media(min-width:861px){#portal h1{font-size:clamp(42px,4.9vw,88px)}#prendas button{min-height:48px;padding-block:9px}}
+@media(max-width:860px){#portal img{object-position:60% 0}}
+@media(max-width:860px){#portal .bajada{padding:10px 12px 4px}#portal .bajada .arg{margin-bottom:8px}#portal>div{padding-bottom:calc(84px + env(safe-area-inset-bottom))}#portal .bot .b{white-space:nowrap;padding-inline:8px}}
+@media(max-width:860px){#portal{min-height:max(610px,calc(100svh - 84px))}}
