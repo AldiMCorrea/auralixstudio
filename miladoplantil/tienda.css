@@ -80,3 +80,4 @@ dialog{background:rgb(var(--gl)/.86);-webkit-backdrop-filter:blur(26px) saturate
 .grilla{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1080px){.grilla{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:820px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}.grilla [data-tipo=lista] .pl{translate:0 -13%}}.card .ver{width:100%}
 
 [data-id=caracol] .foto{translate:-34% 0}
+[data-id=conimac] .foto,[data-id=cipres] .foto{translate:-50% 0}[data-id=ficvmac] .foto,[data-id=palomac] .foto,[data-id=palodeagua] .foto{translate:-30% 0}[data-id=mon25] .foto,[data-id=ciruelo] .foto,[data-id=misimac] .foto,[data-id=sue25] .foto,[data-id=limonero] .foto,[data-id=alomac] .foto,[data-id=stremac] .foto,[data-id=stregmac] .foto,[data-id=benjmac] .foto,[data-id=pindomac] .foto{translate:-22% 0}[data-id=duraznero] .foto{translate:-38% 0}
