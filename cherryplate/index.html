@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="es" data-os="ios">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CherryPlate · Calorías con foto y con voz</title>
-<meta name="description" content="CherryPlate: anotá tus comidas con una foto o con la voz, armá tu semana y comé mejor sin culpa. Sin cuentas ni publicidad: tus datos quedan en tu teléfono.">
+<title>CherryPlate · App de comidas para iPhone y Android</title>
+<meta name="description" content="CherryPlate, próximamente en App Store y Google Play: contá calorías, armá tu semana y comé mejor sin culpa. Sin cuentas ni publicidad.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://auralixstudio.com/cherryplate/">
-<meta property="og:title" content="CherryPlate · Calorías con foto y con voz">
-<meta property="og:description" content="Anotá tus comidas con una foto o con la voz. Sin cuentas ni publicidad.">
+<meta property="og:title" content="CherryPlate · App de comidas para iPhone y Android">
+<meta property="og:description" content="Próximamente en App Store y Google Play. Sin cuentas ni publicidad.">
 <meta property="og:image" content="https://auralixstudio.com/cherryplate/og.jpg">
 <meta property="og:url" content="https://auralixstudio.com/cherryplate/">
 <link rel="icon" href="marca/descargas/icon-principal.png">
@@ -71,125 +71,94 @@ footer { padding: 40px 0 70px; color: var(--gris); font-size: .88rem; border-top
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px }
 html:not([lang=en]) [data-en] { display: none !important }
 html[lang=en] [data-es] { display: none !important }
-html:not([data-os=android]) [data-android] { display: none !important }
-html[data-os=android] [data-ios] { display: none !important }
-.os { display: flex; width: max-content; margin: 26px auto 0; padding: 5px; gap: 4px; background: #fff; border: 1px solid var(--linea); border-radius: 99px }
-.os button { font: 600 1rem var(--display); color: var(--gris); background: none; border: 0; border-radius: 99px; padding: 10px 26px; cursor: pointer }
-.os button[aria-pressed=true] { background: var(--cereza); color: #fff }
-.os button:focus-visible, .lang:focus-visible { outline: 3px solid var(--viva); outline-offset: 2px }
 .badge[href]:hover { background: var(--cereza) }
 .phone { position: relative; flex: none; background: var(--tinta); padding: 7px; border-radius: 30px; box-shadow: 0 20px 40px -26px rgba(21,19,19,.45) }
 .phone img { width: 226px; border-radius: 24px; box-shadow: none }
 .phone::after { content: ""; position: absolute; top: 16px; left: 50%; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; background: #000 }
 .gallery .phone { scroll-snap-align: start }
 .gallery .phone img { width: 226px; border-radius: 24px; box-shadow: none }
-.shots .phone { position: absolute; box-shadow: 0 30px 60px -28px rgba(21,19,19,.5) }
-.shots .phone img, .shots .phone:nth-child(n) img { position: static; transform: none; width: 236px; border-radius: 24px; box-shadow: none }
-.shots .phone:nth-child(1) { left: 0; top: 50px; transform: rotate(-5deg) }
-.shots .phone:nth-child(2) { right: 0; top: 0; transform: rotate(4deg) }
-@media (max-width: 860px) { .shots .phone img, .shots .phone:nth-child(n) img { width: 176px } }
+
+.badges { display: flex; gap: 12px; flex-wrap: wrap }
+.badge svg { width: 24px; height: 24px; flex: none }
+.badge span { line-height: 1.25 }
+.duo { position: relative; height: 560px }
+.duo figure { position: absolute; margin: 0; text-align: center }
+.duo figure:nth-child(1) { left: 0; top: 0 } .duo figure:nth-child(2) { right: 0; top: 50px }
+.duo figcaption { font: 700 .74rem var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--cereza); margin-top: 14px }
+.duo .phone img { width: 206px }
+.phone { display: block }
+.phone.ios { border-radius: 38px } .phone.ios img, .phone.ios video { border-radius: 31px }
+.phone.ios::after { display: none }
+.phone video { display: block; width: 286px; height: auto; border-radius: 24px; background: #000 }
+.platform { scroll-margin-top: 0 }
+.platform h2 { font-size: clamp(2.2rem, 5vw, 3.6rem) }
+.platform h3.sub { font: 600 1.5rem var(--display); margin-top: 64px }
+.intro { display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center }
+.intro .badge { margin-top: 28px }
+.stage { justify-self: center }
+.more { margin-top: 26px }
+#android { background: var(--tinta); color: var(--marfil); border-top: 0 }
+#android .kicker, #android .more a { color: #E36A7C }
+#android .lead { color: rgba(246,242,236,.72) }
+#android .badge { background: var(--marfil); color: var(--tinta) }
+#android .chips span { background: none; border-color: #3A3535; color: rgba(246,242,236,.8) }
+#android .card, #android details { background: #211E1E; border-color: #3A3535 }
+#android .card p, #android details p { color: rgba(246,242,236,.72) }
+#android .card .ic { background: #3A1A1F }
+#android summary::after { color: #E36A7C }
+#android .phone { background: #000; box-shadow: 0 0 0 1px #4A4444 }
+nav.jump { display: flex; gap: 22px; font: 600 .95rem var(--display) } nav.jump a { text-decoration: none; color: var(--tinta) } nav.jump a:hover { color: var(--cereza) }
+@media (max-width: 860px) { .intro { grid-template-columns: 1fr; gap: 40px } .duo { height: 470px; max-width: 380px } .duo .phone img { width: 158px } }
+@media (max-width: 520px) { nav.jump { gap: 14px } header.top img { height: 24px } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <img src="marca/descargas/logo-light.png" alt="CherryPlate">
+    <nav class="jump"><a href="#iphone">iPhone</a><a href="#android">Android</a></nav>
     <button class="lang" onclick="toggleLang()"><span data-es>EN</span><span data-en>ES</span></button>
   </header>
-  <div class="os" role="group" aria-label="iPhone / Android">
-    <button type="button" data-set="ios" aria-pressed="true">iPhone</button>
-    <button type="button" data-set="android" aria-pressed="false">Android</button>
-  </div>
 
   <div class="hero">
     <div>
-      <div data-ios>
-      <h1 data-es>Sacale una foto.<br><em>Listo, anotado.</em></h1>
-      <h1 data-en>Snap your plate.<br><em>Done, logged.</em></h1>
-      <p data-es>CherryPlate calcula las calorías de tu comida con una foto o con tu voz, arma tu semana y te acompaña sin culpa. Sin cuentas ni publicidad: tus datos quedan en tu iPhone.</p>
-      <p data-en>CherryPlate counts your calories from a photo or your voice, plans your week and supports you without guilt. No accounts, no ads: your data stays on your iPhone.</p>
-      <a class="badge" id="appstore"><span>🍒</span><span><small data-es>Muy pronto en el</small><small data-en>Coming soon to the</small>App Store</span></a>
-      <div class="chips">
-        <span data-es>Gratis</span><span data-en>Free</span>
-        <span data-es>Español e inglés</span><span data-en>English &amp; Spanish</span>
-        <span>iPhone · iOS 17+</span>
-      </div>
-      </div>
-      <div data-android>
-      <h1 data-es>Tu semana de comidas.<br><em>Rica y resuelta.</em></h1>
-      <h1 data-en>Your week of meals.<br><em>Tasty and sorted.</em></h1>
-      <p data-es>CherryPlate para Android calcula las calorías de lo que comés, arma tu semana y tu lista de compras, y te acompaña sin culpa. Sin cuentas ni publicidad: tus datos quedan en tu teléfono.</p>
-      <p data-en>CherryPlate for Android counts the calories in what you eat, plans your week and your shopping list, and supports you without guilt. No accounts, no ads: your data stays on your phone.</p>
-      <span class="badge"><span>🍒</span><span><small data-es>Muy pronto en</small><small data-en>Coming soon to</small>Google Play</span></span>
-      <div class="chips">
-        <span data-es>Gratis</span><span data-en>Free</span>
-        <span data-es>Español e inglés</span><span data-en>English &amp; Spanish</span>
-        <span>Android 8+</span>
-      </div>
-      </div>
+      <h1 data-es>Comé rico.<br><em>Tu semana, resuelta.</em></h1>
+      <h1 data-en>Eat well.<br><em>Your week, sorted.</em></h1>
+      <p data-es>CherryPlate cuenta las calorías de lo que comés, arma tu semana y te acompaña sin culpa. Sin cuentas ni publicidad: tus datos quedan en tu teléfono.</p>
+      <p data-en>CherryPlate counts the calories in what you eat, plans your week and supports you without guilt. No accounts, no ads: your data stays on your phone.</p>
+      <div class="badges"><a class="badge appstore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 5h3"/></svg><span><small data-es>Próximamente en el</small><small data-en>Coming soon to the</small>App Store</span></a><span class="badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.2v17.6c0 .7.8 1.1 1.4.7l14-8.8c.6-.3.6-1.1 0-1.4l-14-8.8C5.800 2.100 5 2.500 5 3.200z"/></svg><span><small data-es>Próximamente en</small><small data-en>Coming soon to</small>Google Play</span></span></div>
     </div>
-    <div class="shots" data-ios data-es><img src="shots/es-1.jpg" alt="Hoy"><img src="shots/es-2.jpg" alt="Plan"></div>
-    <div class="shots" data-android data-es><span class="phone"><img src="shots/android/es-1.jpg" alt="Hoy · Android" loading="lazy"></span><span class="phone"><img src="shots/android/es-2.jpg" alt="Plan · Android" loading="lazy"></span></div>
-    <div class="shots" data-ios data-en><img src="shots/en-1.jpg" alt="Today"><img src="shots/en-2.jpg" alt="Plan"></div>
-    <div class="shots" data-android data-en><span class="phone"><img src="shots/android/en-1.jpg" alt="Today · Android" loading="lazy"></span><span class="phone"><img src="shots/android/en-2.jpg" alt="Plan · Android" loading="lazy"></span></div>
+    <div class="duo" data-es><figure><span class="phone ios"><img src="shots/es-1.jpg" alt="iPhone"></span><figcaption>iPhone</figcaption></figure><figure><span class="phone android"><img src="shots/android/es-2.jpg" alt="Android"></span><figcaption>Android</figcaption></figure></div>
+    <div class="duo" data-en><figure><span class="phone ios"><img src="shots/en-1.jpg" alt="iPhone"></span><figcaption>iPhone</figcaption></figure><figure><span class="phone android"><img src="shots/android/en-2.jpg" alt="Android"></span><figcaption>Android</figcaption></figure></div>
   </div>
 </div>
 
-<section>
+<section class="platform" id="iphone">
   <div class="wrap">
-    <span class="kicker" data-es>Qué hace</span><span class="kicker" data-en>What it does</span>
-    <h2 data-es>Comer mejor, sin complicarte.</h2><h2 data-en>Eat better, without the hassle.</h2>
+    <div class="intro">
+      <div>
+        <span class="kicker">CherryPlate</span>
+        <h2 data-es>Para iPhone</h2><h2 data-en>For iPhone</h2>
+        <p class="lead" data-es>Sacale una foto al plato o decí lo que comiste: queda anotado, con las calorías calculadas dentro de tu iPhone.</p><p class="lead" data-en>Snap your plate or say what you ate: it’s logged, with the calories worked out on your iPhone.</p>
+        <a class="badge appstore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 5h3"/></svg><span><small data-es>Próximamente en el</small><small data-en>Coming soon to the</small>App Store</span></a>
+        <div class="chips"><span data-es>Gratis</span><span data-en>Free</span><span data-es>Español e inglés</span><span data-en>English &amp; Spanish</span><span>iPhone · iOS 17+</span></div>
+      </div>
+      <div class="stage"><span class="phone ios" data-es><video width="540" height="1174" src="video/ios-es.mp4" poster="video/ios-es.jpg" muted loop playsinline controls preload="none" aria-label="CherryPlate iPhone"></video></span><span class="phone ios" data-en><video width="540" height="1174" src="video/ios-en.mp4" poster="video/ios-en.jpg" muted loop playsinline controls preload="none" aria-label="CherryPlate iPhone"></video></span></div>
+    </div>
+    <h3 class="sub" data-es>Qué podés hacer en iPhone</h3><h3 class="sub" data-en>What you can do on iPhone</h3>
     <div class="grid">
-      <div class="card" data-android><div class="ic">▦</div><h3 data-es>Escáner</h3><h3 data-en>Scanner</h3><p data-es>Código de barras o foto de la tabla nutricional, y la app completa las calorías.</p><p data-en>Barcode or a photo of the nutrition label, and the app fills in the calories.</p></div>
-      <div class="card" data-android><div class="ic">🥗</div><h3 data-es>Armá tu plato</h3><h3 data-en>Build your meal</h3><p data-es>Ensalada, licuado o wrap: elegís los ingredientes y ves las calorías.</p><p data-en>Salad, smoothie or wrap: pick the ingredients and see the calories.</p></div>
-      <div class="card" data-ios><div class="ic">📷</div><h3 data-es>Foto del plato</h3><h3 data-en>Plate photo</h3><p data-es>Reconoce la comida dentro de tu iPhone y te pregunta lo que la foto no ve: aceite, fritura, salsas.</p><p data-en>Recognizes your food on your iPhone and asks what the photo can't see: oil, frying, sauces.</p></div>
-      <div class="card" data-ios><div class="ic">🎙️</div><h3 data-es>Con la voz</h3><h3 data-en>By voice</h3><p data-es>"Dos empanadas y una ensalada." Lo decís y queda anotado, con cantidades que podés ajustar.</p><p data-en>"Two tacos and a salad." Say it and it's logged, with amounts you can adjust.</p></div>
+      <div class="card"><div class="ic">📷</div><h3 data-es>Foto del plato</h3><h3 data-en>Plate photo</h3><p data-es>Reconoce la comida dentro de tu iPhone y te pregunta lo que la foto no ve: aceite, fritura, salsas.</p><p data-en>Recognizes your food on your iPhone and asks what the photo can't see: oil, frying, sauces.</p></div>
+      <div class="card"><div class="ic">🎙️</div><h3 data-es>Con la voz</h3><h3 data-en>By voice</h3><p data-es>"Dos empanadas y una ensalada." Lo decís y queda anotado, con cantidades que podés ajustar.</p><p data-en>"Two tacos and a salad." Say it and it's logged, with amounts you can adjust.</p></div>
       <div class="card"><div class="ic">🗓️</div><h3 data-es>Tu semana armada</h3><h3 data-en>Your week, planned</h3><p data-es>Plan según tu objetivo y tus gustos, vianda, lista de compras por sector y el plan de tu nutricionista.</p><p data-en>A plan for your goal and tastes, meal prep, a shopping list by aisle and your dietitian's plan.</p></div>
       <div class="card"><div class="ic">🥟</div><h3 data-es>Recetas de verdad</h3><h3 data-en>Real recipes</h3><p data-es>Más de 330 recetas, con mucha comida argentina, y "Con lo que hay" para cocinar con lo que tenés.</p><p data-en>330+ recipes with plenty of Latin American food, and "With what you have" to cook from your fridge.</p></div>
-      <div class="card" data-android><div class="ic">🌱</div><h3 data-es>Progreso sin culpa</h3><h3 data-en>Progress, no guilt</h3><p data-es>Peso, agua, entrenamientos y ánimo. Tu árbol crece cada día que anotás. Si preferís, ocultás las calorías y el peso.</p><p data-en>Weight, water, workouts and mood. Your tree grows every day you log. Prefer no numbers? Hide calories and weight.</p></div>
-      <div class="card" data-android><div class="ic">💊</div><h3 data-es>Medicación y widget</h3><h3 data-en>Medication &amp; widget</h3><p data-es>Recordatorios a la hora de cada toma y tu día en la pantalla de inicio.</p><p data-en>Reminders at the time of each dose and your day on the home screen.</p></div>
-      <div class="card" data-ios><div class="ic">🌱</div><h3 data-es>Progreso sin culpa</h3><h3 data-en>Progress, no guilt</h3><p data-es>Peso, agua, ánimo y hambre; rachas y logros que celebran. Si preferís, ocultás las calorías y el peso.</p><p data-en>Weight, water, mood and hunger; streaks that celebrate. Prefer no numbers? Hide calories and weight.</p></div>
-      <div class="card" data-ios><div class="ic">🌙</div><h3 data-es>Ayuno y ciclo</h3><h3 data-en>Fasting &amp; cycle</h3><p data-es>Ayuno intermitente con límites personales y fases del ciclo con ideas de comida, desde Salud de Apple.</p><p data-en>Intermittent fasting with personal limits and cycle phases with food ideas, from Apple Health.</p></div>
+      <div class="card"><div class="ic">🌱</div><h3 data-es>Progreso sin culpa</h3><h3 data-en>Progress, no guilt</h3><p data-es>Peso, agua, ánimo y hambre; rachas y logros que celebran. Si preferís, ocultás las calorías y el peso.</p><p data-en>Weight, water, mood and hunger; streaks that celebrate. Prefer no numbers? Hide calories and weight.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3 data-es>Ayuno y ciclo</h3><h3 data-en>Fasting &amp; cycle</h3><p data-es>Ayuno intermitente con límites personales y fases del ciclo con ideas de comida, desde Salud de Apple.</p><p data-en>Intermittent fasting with personal limits and cycle phases with food ideas, from Apple Health.</p></div>
     </div>
-    <div class="gallery" data-ios data-es>
-      <img src="shots/es-1.jpg" alt="Hoy"><img src="shots/es-2.jpg" alt="Plan"><img src="shots/es-3.jpg" alt="Progreso"><img src="shots/es-4.jpg" alt="Recetas"><img src="shots/es-5.jpg" alt="Compras">
-    </div>
-    <div class="gallery" data-android data-es>
-      <span class="phone"><img src="shots/android/es-1.jpg" alt="Hoy · Android" loading="lazy"></span><span class="phone"><img src="shots/android/es-2.jpg" alt="Plan · Android" loading="lazy"></span><span class="phone"><img src="shots/android/es-3.jpg" alt="Progreso · Android" loading="lazy"></span><span class="phone"><img src="shots/android/es-4.jpg" alt="Recetas · Android" loading="lazy"></span><span class="phone"><img src="shots/android/es-5.jpg" alt="Compras · Android" loading="lazy"></span>
-    </div>
-    <div class="gallery" data-ios data-en>
-      <img src="shots/en-1.jpg" alt="Today"><img src="shots/en-2.jpg" alt="Plan"><img src="shots/en-3.jpg" alt="Progress"><img src="shots/en-4.jpg" alt="Recipes"><img src="shots/en-5.jpg" alt="Shopping">
-    </div>
-    <div class="gallery" data-android data-en>
-      <span class="phone"><img src="shots/android/en-1.jpg" alt="Today · Android" loading="lazy"></span><span class="phone"><img src="shots/android/en-2.jpg" alt="Plan · Android" loading="lazy"></span><span class="phone"><img src="shots/android/en-3.jpg" alt="Progress · Android" loading="lazy"></span><span class="phone"><img src="shots/android/en-4.jpg" alt="Recipes · Android" loading="lazy"></span><span class="phone"><img src="shots/android/en-5.jpg" alt="Shopping · Android" loading="lazy"></span>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="privacy">
-      <div>
-        <span class="kicker" data-es>Privacidad</span><span class="kicker" data-en>Privacy</span>
-        <h2 data-es>Tus datos son tuyos.</h2><h2 data-en>Your data is yours.</h2>
-        <p data-es>No tenemos servidores con tu información. Todo lo que anotás queda en tu teléfono.</p>
-        <p data-en>We have no servers with your information. Everything you log stays on your phone.</p>
-        <p data-ios style="margin-top: 14px"><a href="privacidad/" style="color: #E36A7C" data-es>Leer la política de privacidad →</a><a href="privacidad/" style="color: #E36A7C" data-en>Read the privacy policy →</a></p>
-        <p data-android style="margin-top: 14px"><a href="privacidad-android/" style="color: #E36A7C" data-es>Leer la política de privacidad para Android →</a><a href="privacidad-android/#english" style="color: #E36A7C" data-en>Read the privacy policy for Android →</a></p>
-      </div>
-      <ul data-android data-es><li>Sin cuenta ni contraseña</li><li>Sin publicidad</li><li>Las fotos se analizan en tu teléfono</li><li>Health Connect, solo si lo conectás</li></ul>
-      <ul data-android data-en><li>No account, no password</li><li>No ads</li><li>Photos are analyzed on your phone</li><li>Health Connect, only if you turn it on</li></ul>
-      <ul data-ios data-es><li>Sin cuenta ni contraseña</li><li>Sin publicidad ni rastreo</li><li>Las fotos y la voz se procesan en tu teléfono</li><li>Salud de Apple, solo si la conectás</li></ul>
-      <ul data-ios data-en><li>No account, no password</li><li>No ads, no tracking</li><li>Photos and voice are processed on your phone</li><li>Apple Health, only if you connect it</li></ul>
-    </div>
-  </div>
-</section>
-
-<section id="soporte">
-  <div class="wrap">
-    <span class="kicker" data-es>Ayuda</span><span class="kicker" data-en>Support</span>
-    <h2 data-es>Preguntas frecuentes</h2><h2 data-en>Frequently asked questions</h2>
-    <div data-ios data-es>
+    <h3 class="sub" data-es>Así se ve en iPhone</h3><h3 class="sub" data-en>How it looks on iPhone</h3>
+    <div class="gallery" data-es><span class="phone ios"><img src="shots/es-1.jpg" alt="Hoy · iPhone" loading="lazy"></span><span class="phone ios"><img src="shots/es-2.jpg" alt="Plan · iPhone" loading="lazy"></span><span class="phone ios"><img src="shots/es-3.jpg" alt="Progreso · iPhone" loading="lazy"></span><span class="phone ios"><img src="shots/es-4.jpg" alt="Recetas · iPhone" loading="lazy"></span><span class="phone ios"><img src="shots/es-5.jpg" alt="Compras · iPhone" loading="lazy"></span></div>
+    <div class="gallery" data-en><span class="phone ios"><img src="shots/en-1.jpg" alt="Today · iPhone" loading="lazy"></span><span class="phone ios"><img src="shots/en-2.jpg" alt="Plan · iPhone" loading="lazy"></span><span class="phone ios"><img src="shots/en-3.jpg" alt="Progress · iPhone" loading="lazy"></span><span class="phone ios"><img src="shots/en-4.jpg" alt="Recipes · iPhone" loading="lazy"></span><span class="phone ios"><img src="shots/en-5.jpg" alt="Shopping · iPhone" loading="lazy"></span></div>
+    <h3 class="sub" data-es>Preguntas sobre iPhone</h3><h3 class="sub" data-en>Questions about iPhone</h3>
+    <div data-es>
       <details><summary>¿CherryPlate es gratis?</summary><p>Sí. La versión 1.0 es gratis, sin compras dentro de la app y sin publicidad.</p></details>
       <details><summary>¿Necesito crear una cuenta?</summary><p>No. Abrís la app y empezás. Tus datos se guardan solo en tu iPhone.</p></details>
       <details><summary>¿Qué tan precisa es la foto del plato?</summary><p>Da una estimación, como haría una persona mirando el plato. Siempre podés corregir el alimento y los gramos antes de guardar, y la app aprende de tus correcciones. Las preguntas de aceite y salsas ayudan a acercar el número.</p></details>
@@ -198,7 +167,7 @@ html[data-os=android] [data-ios] { display: none !important }
       <details><summary>¿Cómo borro mis datos?</summary><p>En Perfil → Borrar todos mis datos. Si desinstalás la app, iOS también borra todo lo que guardó.</p></details>
       <details><summary>¿Reemplaza a mi nutricionista?</summary><p>No. CherryPlate da estimaciones generales. Si tenés una condición médica, un trastorno alimentario o estás embarazada o en lactancia, seguí las indicaciones de tu profesional. Podés cargar su plan en la app.</p></details>
     </div>
-    <div data-ios data-en>
+    <div data-en>
       <details><summary>Is CherryPlate free?</summary><p>Yes. Version 1.0 is free, with no in-app purchases and no ads.</p></details>
       <details><summary>Do I need an account?</summary><p>No. Open the app and start. Your data is stored only on your iPhone.</p></details>
       <details><summary>How accurate is the plate photo?</summary><p>It gives an estimate, like a person looking at the plate would. You can always fix the food and grams before saving, and the app learns from your corrections. The oil and sauce questions help get closer.</p></details>
@@ -207,7 +176,36 @@ html[data-os=android] [data-ios] { display: none !important }
       <details><summary>How do I delete my data?</summary><p>In Profile → Delete all my data. If you uninstall the app, iOS also deletes everything it stored.</p></details>
       <details><summary>Does it replace my dietitian?</summary><p>No. CherryPlate gives general estimates. If you have a medical condition or an eating disorder, or you are pregnant or breastfeeding, follow your professional's advice. You can load their plan into the app.</p></details>
     </div>
-    <div data-android data-es>
+    <p class="more"><a href="privacidad/" data-es>Política de privacidad para iPhone →</a><a href="privacidad/" data-en>Privacy policy for iPhone →</a></p>
+  </div>
+</section>
+
+<section class="platform" id="android">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="kicker">CherryPlate</span>
+        <h2 data-es>Para Android</h2><h2 data-en>For Android</h2>
+        <p class="lead" data-es>Escaneá, armá tu plato y planificá la semana entera, con recordatorios y tu día en la pantalla de inicio.</p><p class="lead" data-en>Scan, build your meal and plan the whole week, with reminders and your day on the home screen.</p>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.2v17.6c0 .7.8 1.1 1.4.7l14-8.8c.6-.3.6-1.1 0-1.4l-14-8.8C5.800 2.100 5 2.500 5 3.200z"/></svg><span><small data-es>Próximamente en</small><small data-en>Coming soon to</small>Google Play</span></span>
+        <div class="chips"><span data-es>Gratis</span><span data-en>Free</span><span data-es>Español e inglés</span><span data-en>English &amp; Spanish</span><span>Android 8+</span></div>
+      </div>
+      <div class="stage"><span class="phone android" data-es><video width="540" height="1200" src="video/android-es.mp4" poster="video/android-es.jpg" muted loop playsinline controls preload="none" aria-label="CherryPlate Android"></video></span><span class="phone android" data-en><video width="540" height="1200" src="video/android-en.mp4" poster="video/android-en.jpg" muted loop playsinline controls preload="none" aria-label="CherryPlate Android"></video></span></div>
+    </div>
+    <h3 class="sub" data-es>Qué podés hacer en Android</h3><h3 class="sub" data-en>What you can do on Android</h3>
+    <div class="grid">
+      <div class="card"><div class="ic">▦</div><h3 data-es>Escáner</h3><h3 data-en>Scanner</h3><p data-es>Código de barras o foto de la tabla nutricional, y la app completa las calorías.</p><p data-en>Barcode or a photo of the nutrition label, and the app fills in the calories.</p></div>
+      <div class="card"><div class="ic">🥗</div><h3 data-es>Armá tu plato</h3><h3 data-en>Build your meal</h3><p data-es>Ensalada, licuado o wrap: elegís los ingredientes y ves las calorías.</p><p data-en>Salad, smoothie or wrap: pick the ingredients and see the calories.</p></div>
+      <div class="card"><div class="ic">🗓️</div><h3 data-es>Tu semana armada</h3><h3 data-en>Your week, planned</h3><p data-es>Plan según tu objetivo y tus gustos, vianda, lista de compras por sector y el plan de tu nutricionista.</p><p data-en>A plan for your goal and tastes, meal prep, a shopping list by aisle and your dietitian's plan.</p></div>
+      <div class="card"><div class="ic">🥟</div><h3 data-es>Recetas de verdad</h3><h3 data-en>Real recipes</h3><p data-es>Más de 330 recetas, con mucha comida argentina, y "Con lo que hay" para cocinar con lo que tenés.</p><p data-en>330+ recipes with plenty of Latin American food, and "With what you have" to cook from your fridge.</p></div>
+      <div class="card"><div class="ic">🌱</div><h3 data-es>Progreso sin culpa</h3><h3 data-en>Progress, no guilt</h3><p data-es>Peso, agua, entrenamientos y ánimo. Tu árbol crece cada día que anotás. Si preferís, ocultás las calorías y el peso.</p><p data-en>Weight, water, workouts and mood. Your tree grows every day you log. Prefer no numbers? Hide calories and weight.</p></div>
+      <div class="card"><div class="ic">💊</div><h3 data-es>Medicación y widget</h3><h3 data-en>Medication &amp; widget</h3><p data-es>Recordatorios a la hora de cada toma y tu día en la pantalla de inicio.</p><p data-en>Reminders at the time of each dose and your day on the home screen.</p></div>
+    </div>
+    <h3 class="sub" data-es>Así se ve en Android</h3><h3 class="sub" data-en>How it looks on Android</h3>
+    <div class="gallery" data-es><span class="phone android"><img src="shots/android/es-1.jpg" alt="Hoy · Android" loading="lazy"></span><span class="phone android"><img src="shots/android/es-2.jpg" alt="Plan · Android" loading="lazy"></span><span class="phone android"><img src="shots/android/es-3.jpg" alt="Progreso · Android" loading="lazy"></span><span class="phone android"><img src="shots/android/es-4.jpg" alt="Recetas · Android" loading="lazy"></span><span class="phone android"><img src="shots/android/es-5.jpg" alt="Compras · Android" loading="lazy"></span></div>
+    <div class="gallery" data-en><span class="phone android"><img src="shots/android/en-1.jpg" alt="Today · Android" loading="lazy"></span><span class="phone android"><img src="shots/android/en-2.jpg" alt="Plan · Android" loading="lazy"></span><span class="phone android"><img src="shots/android/en-3.jpg" alt="Progress · Android" loading="lazy"></span><span class="phone android"><img src="shots/android/en-4.jpg" alt="Recipes · Android" loading="lazy"></span><span class="phone android"><img src="shots/android/en-5.jpg" alt="Shopping · Android" loading="lazy"></span></div>
+    <h3 class="sub" data-es>Preguntas sobre Android</h3><h3 class="sub" data-en>Questions about Android</h3>
+    <div data-es>
       <details><summary>¿CherryPlate es gratis?</summary><p>Sí. La versión 1.0 es gratis, sin compras dentro de la app y sin publicidad.</p></details>
       <details><summary>¿Necesito crear una cuenta?</summary><p>No. Abrís la app y empezás. Tus datos se guardan en tu teléfono.</p></details>
       <details><summary>¿Tiene lo mismo que la versión de iPhone?</summary><p>Casi todo: plan semanal, recetas, compras, escáner, progreso y medicación. La foto del plato, la voz, el ayuno y el ciclo por ahora están solo en iPhone.</p></details>
@@ -216,7 +214,7 @@ html[data-os=android] [data-ios] { display: none !important }
       <details><summary>¿Cómo borro mis datos?</summary><p>En Perfil → Ayuda → Borrar todos mis datos. Si desinstalás la app, Android también borra lo que guardó.</p></details>
       <details><summary>¿Reemplaza a mi nutricionista?</summary><p>No. CherryPlate no es un dispositivo médico y da estimaciones generales. Consultá a un profesional de la salud para cualquier consejo, diagnóstico o tratamiento.</p></details>
     </div>
-    <div data-android data-en>
+    <div data-en>
       <details><summary>Is CherryPlate free?</summary><p>Yes. Version 1.0 is free, with no in-app purchases and no ads.</p></details>
       <details><summary>Do I need an account?</summary><p>No. Open the app and start. Your data is stored on your phone.</p></details>
       <details><summary>Is it the same as the iPhone version?</summary><p>Almost: weekly plan, recipes, shopping, scanner, progress and medication. Plate photo, voice, fasting and cycle are iPhone-only for now.</p></details>
@@ -225,10 +223,11 @@ html[data-os=android] [data-ios] { display: none !important }
       <details><summary>How do I delete my data?</summary><p>In Profile → Help → Delete all my data. If you uninstall the app, Android also deletes what it stored.</p></details>
       <details><summary>Does it replace my dietitian?</summary><p>No. CherryPlate is not a medical device and gives general estimates. Consult a healthcare professional for medical advice, diagnosis, or treatment.</p></details>
     </div>
+    <p class="more"><a href="privacidad-android/" data-es>Política de privacidad para Android →</a><a href="privacidad-android/#english" data-en>Privacy policy for Android →</a></p>
   </div>
 </section>
 
-<section class="contact">
+<section class="contact" id="soporte">
   <div class="wrap">
     <h2 data-es>¿Algo no funciona o tenés una idea?</h2><h2 data-en>Something not working, or have an idea?</h2>
     <p class="lead" style="margin: 0 auto" data-es>Escribinos y te respondemos lo antes posible.</p>
@@ -239,7 +238,7 @@ html[data-os=android] [data-ios] { display: none !important }
 
 <footer>
   <div class="wrap">
-    <span>© 2026 CherryPlate · <span data-ios><a href="privacidad/" data-es>Privacidad (iPhone)</a><a href="privacidad/" data-en>Privacy (iPhone)</a></span><span data-android><a href="privacidad-android/" data-es>Privacidad (Android)</a><a href="privacidad-android/#english" data-en>Privacy (Android)</a></span></span>
+    <span>© 2026 CherryPlate · <a href="privacidad/"><span data-es>Privacidad iPhone</span><span data-en>iPhone privacy</span></a> · <a href="privacidad-android/"><span data-es>Privacidad Android</span><span data-en>Android privacy</span></a></span>
     <span data-es>Hecha por <a href="https://auralixstudio.com">Auralix Studio</a></span><span data-en>Made by <a href="https://auralixstudio.com">Auralix Studio</a></span>
   </div>
 </footer>
@@ -249,20 +248,20 @@ html[data-os=android] [data-ios] { display: none !important }
   const q = new URLSearchParams(location.search).get('lang');
   set(q || (() => { try { return localStorage.cpLang } catch {} })() || (navigator.language.startsWith('es') ? 'es' : 'en'));
 
-  // iPhone / Android: #android and #ios can be linked; otherwise it follows the visitor's phone.
-  const setOS = os => { document.documentElement.dataset.os = os; document.querySelectorAll('.os button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === os)) };
-  const osFromHash = () => ({ '#android': 'android', '#ios': 'ios' })[location.hash];
-  setOS(osFromHash() || (/Android/i.test(navigator.userAgent) ? 'android' : 'ios'));
-  document.querySelectorAll('.os button').forEach(b => b.onclick = () => { setOS(b.dataset.set); history.replaceState(null, '', '#' + b.dataset.set) });
-  addEventListener('hashchange', () => osFromHash() && setOS(osFromHash()));
+  // Each video plays only while it's on screen, unless the visitor asked for less motion.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .4 });
+    document.querySelectorAll('video').forEach(v => seen.observe(v));
+  }
 
-  // The App Store button turns itself on: Apple's public lookup lists the app only once it's approved and on sale.
+  // The App Store buttons turn themselves on: Apple's public lookup lists the app only once it's approved and on sale.
   fetch('https://itunes.apple.com/lookup?id=6850889564').then(r => r.json()).then(d => {
     if (!d.resultCount) return;
-    const a = document.getElementById('appstore');
-    a.href = 'https://apps.apple.com/app/id6850889564';
-    a.querySelector('[data-es]').textContent = 'Disponible en el';
-    a.querySelector('[data-en]').textContent = 'Available on the';
+    document.querySelectorAll('.appstore').forEach(a => {
+      a.href = 'https://apps.apple.com/app/id6850889564';
+      a.querySelector('[data-es]').textContent = 'Disponible en el';
+      a.querySelector('[data-en]').textContent = 'Available on the';
+    });
   }).catch(() => {});
 </script>
 </body>
