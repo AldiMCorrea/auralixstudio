@@ -1,5 +1,5 @@
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const DEMO = !SB, db = DEMO ? null : supabase.createClient(SB, SBKEY);
+const DEMO = !SB || new URLSearchParams(location.search).has('prueba'), db = DEMO ? null : supabase.createClient(SB, SBKEY);
 const plata = n => '$ ' + Math.round(n || 0).toLocaleString('es-AR');
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const llano = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -11,6 +11,7 @@ const preguntar = t => new Promise(si => { const d = $('#dlg'); let r = false; $
 const dia = (s, o = { day: 'numeric', month: 'short' }) => new Date(s.length === 10 ? s + 'T12:00' : s).toLocaleDateString('es-AR', o);
 const mas = d => { const f = new Date(Date.now() + d * 864e5); return new Date(f - f.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 
+const local = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, guardar = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 // Datos: la base real o, sin conectar, ejemplos en memoria
 const real = q => q.then(({ data, error }) => { if (error) throw error; return data; });
 const una = async q => { if (!(await real(q)).length) throw Error('sin cambios'); }; // confirma que la fila realmente cambió
@@ -27,10 +28,17 @@ const datos = DEMO ? {
       p(5, 'Ejemplo cinco', 'en_taller', 200, [it(7, 'Cinto trenzado', 68000, 2)], { para_el: mas(-1), cobrado: 68000 }),
       p(6, 'Ejemplo seis', 'entregado', 400, [it(8, 'Billetera', 46000)], { cobrado: 46000 })];
   },
+  async precios() { return local('apero-precios', []); }, async precio(o) { const l = local('apero-precios', []), n = { id: Date.now() + l.length, creado: new Date().toISOString(), ...o }; guardar('apero-precios', [...l, n]); return n; }, async quitarPrecio(id) { guardar('apero-precios', local('apero-precios', []).filter(x => x.id !== id)); },
+  async stock() { return local('apero-stock', []); }, async guardarStock(s) { guardar('apero-stock', [...local('apero-stock', []).filter(x => x.producto_id !== s.producto_id), s]); },
   async arrep() { return []; }, async pedido() {}, async quitar() {}, async producto() {}, async crear() {}, async foto(b) { return URL.createObjectURL(b); }, async ajustes() { return { sena: '50', retiro: 'Duarte Quirós 609, zona centro, Córdoba' }; }, async guardarAjustes() {},
   async productos() { return CATALOGO.flatMap(c => c.l.map(p => ({ id: p.id, rubro: c.id, nombre: p.n, descripcion: p.d, precio: p.p, estado: 'disponible', foto: null, recomendado: p.rec, seleccion: p.sel, en_stock: false, con_pelo: /P\d/.test(p.g) }))); }
 } : {
   pedidos: () => real(db.from('pedidos').select('*, pedido_items(id,nombre,detalle,precio,cantidad,artesano)').order('creado', { ascending: false }).limit(1000)),
+  precios: () => real(db.from('insumo_precios').select('*').order('creado')),
+  precio: async o => (await real(db.from('insumo_precios').insert(o).select('*')))[0],
+  quitarPrecio: id => una(db.from('insumo_precios').delete().eq('id', id).select('id')),
+  stock: () => real(db.from('stock').select('*')),
+  guardarStock: s => una(db.from('stock').upsert(s).select('producto_id')),
   arrep: () => real(db.from('arrepentimientos').select('*').eq('resuelto', false).order('creado')),
   resolver: id => una(db.from('arrepentimientos').update({ resuelto: true }).eq('id', id).select('id')),
   pedido: (id, c) => una(db.from('pedidos').update(c).eq('id', id).select('id')),
@@ -78,8 +86,9 @@ $('#fMfa').onsubmit = async e => { e.preventDefault(); const m = $('#fMfa .msg')
 $('#salir').onclick = async () => { await db.auth.signOut(); location.reload(); };
 $('#tabs').onclick = async e => {
   const v = e.target.dataset.v; if (!v) return;
-  $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); ['pedidos', 'taller', 'productos', 'ajustes'].forEach(x => $('#' + x).hidden = x !== v);
+  $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); ['pedidos', 'taller', 'productos', 'stock', 'materia', 'ajustes'].forEach(x => $('#' + x).hidden = x !== v);
   if (v === 'productos' && !PROD.length) try { PROD = await datos.productos(); pintarProds(); } catch { avisar('No se pudieron cargar los productos.'); }
+  if (v === 'stock') abrirStock(); if (v === 'materia') abrirMateria();
 };
 
 // Pedidos
@@ -199,8 +208,53 @@ $('#fed').onsubmit = async e => {
   $('#edok').disabled = false;
 };
 
+// Stock: lo hecho, lo que hay que encargar al artesano y lo que se compra al por mayor
+let STK = {}, sfil = 'todos'; const DIB = new Set(CATALOGO.flatMap(c => c.l.map(p => p.id)));
+const ent = v => Math.max(0, Math.min(99999, Math.round(+v || 0))), sk = p => STK[p.id] || { producto_id: p.id, tengo: 0, quiero: 0, costo: null }, falta = p => Math.max(0, sk(p).quiero - sk(p).tengo);
+const SFIL = { todos: ['Todos', () => true], artesano: ['Lo hace el artesano', p => !p.seleccion], mayor: ['Se compra hecho', p => p.seleccion], falta: ['Falta', p => falta(p) > 0], hay: ['Hay', p => sk(p).tengo > 0] };
+const vendibles = () => PROD.filter(p => p.rubro !== 'servicios' && p.estado !== 'oculto');
+async function abrirStock() { try { if (!PROD.length) PROD = await datos.productos(); STK = Object.fromEntries((await datos.stock()).map(s => [s.producto_id, s])); pintarStock(); } catch { avisar('No se pudo cargar el stock.'); } }
+function cuentas() {
+  const l = vendibles(), con = l.filter(p => falta(p) && sk(p).costo);
+  $('#sres').innerHTML = [['Piezas en stock', l.reduce((s, p) => s + sk(p).tengo, 0)], ['Piezas que faltan', l.reduce((s, p) => s + falta(p), 0)], ['Reponer cuesta', con.length ? plata(con.reduce((s, p) => s + falta(p) * sk(p).costo, 0)) : 'Sin costos']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#schips').innerHTML = Object.entries(SFIL).map(([k, [t, f]]) => `<button type="button" data-f="${k}" aria-pressed="${k === sfil}">${t}<span>${l.filter(f).length}</span></button>`).join('');
+}
+const detalle = p => { const s = sk(p), f = falta(p); return `${f ? `<b>Faltan ${f}</b>` : s.quiero ? 'Completo' : ''}${s.costo ? `<span>Ganás ${plata(p.precio - s.costo)} por pieza</span>` : ''}`; };
+function pintarStock() {
+  cuentas(); const q = llano($('#qstock').value.trim()), l = vendibles().filter(p => SFIL[sfil][1](p) && (!q || llano(p.nombre + ' ' + p.descripcion).includes(q)));
+  $('#slista').innerHTML = CATALOGO.map(c => [c, l.filter(p => p.rubro === c.id)]).filter(x => x[1].length).map(([c, x]) => `<h2>${esc(c.n)}</h2>` + x.map(p => { const s = sk(p), n = esc(p.nombre); return `<article class="st" data-id="${p.id}"><div class="mini">${img(p) || DIB.has(p.id) ? `<img src="${esc(img(p) || `dibujos/${p.id}.webp`)}" alt="" loading="lazy">` : ''}</div><div><h3>${n}</h3><p>${esc(p.descripcion)}</p><p class="pv">Se vende a <strong>${plata(p.precio)}</strong>, ${p.seleccion ? 'se compra hecho' : 'lo hace el artesano'}</p></div><div class="nums"><label>Tengo<input type="number" min="0" inputmode="numeric" data-s="tengo" value="${s.tengo}"></label><label>Quiero tener<input type="number" min="0" inputmode="numeric" data-s="quiero" value="${s.quiero}"></label><label>Me cuesta<input type="number" min="0" step="100" inputmode="numeric" data-s="costo" value="${s.costo ?? ''}" placeholder="$"></label></div><div class="fal">${detalle(p)}</div></article>`; }).join('')).join('') || '<p>No hay productos acá.</p>';
+}
+$('#slista').onchange = async e => {
+  const k = e.target.dataset.s; if (!k) return; const a = e.target.closest('.st'), p = PROD.find(x => x.id === a.dataset.id), antes = sk(p), s = { ...antes, [k]: k === 'costo' ? (e.target.value.trim() === '' ? null : Math.max(0, Math.round(+e.target.value || 0))) : ent(e.target.value) };
+  try { await datos.guardarStock(s); STK[p.id] = s; if (!!s.tengo !== !!antes.tengo) { await datos.producto(p.id, { en_stock: !!s.tengo }); p.en_stock = !!s.tengo; } avisar(k === 'tengo' && !!s.tengo !== !!antes.tengo ? (s.tengo ? 'Guardado. En la tienda figura en stock.' : 'Guardado. En la tienda ya no figura en stock.') : 'Guardado.'); } catch { avisar('No se pudo guardar el cambio.'); }
+  e.target.value = sk(p)[k] ?? ''; $('.fal', a).innerHTML = detalle(p); cuentas();
+};
+$('#schips').onclick = e => { const b = e.target.closest('button'); if (b) { sfil = b.dataset.f; pintarStock(); } }; $('#qstock').oninput = pintarStock;
+$('#stock').addEventListener('click', e => {
+  const t = e.target.dataset.lista; if (!t) return; const l = vendibles().filter(p => falta(p) && (t === 'mayor') === !!p.seleccion);
+  if (!l.length) return avisar(`No falta nada ${t === 'mayor' ? 'para comprar' : 'para encargar'}. Cargá cuántos querés tener.`);
+  pasar(`${t === 'mayor' ? 'Hola, busco precio al por mayor de' : 'Hola, para hacer'}:\n\n${l.map(p => `• ${falta(p)} x ${p.nombre}. ${p.descripcion}`).join('\n')}\n\n${t === 'mayor' ? '¿Qué precio me hacés por esa cantidad y cuál es el mínimo?' : '¿Para cuándo podrían estar y cuánto me sale cada uno?'}\nMI APERO`);
+});
+const pasar = t => window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
+
+// Materia prima: lista fija en insumos.js, precios en la base
+let PRE = []; const TODOS = INSUMOS.flatMap(g => g.l);
+async function abrirMateria() { try { PRE = await datos.precios(); pintarMateria(); } catch { avisar('No se pudieron cargar los precios.'); } }
+function pintarMateria() {
+  $('#mlista').innerHTML = INSUMOS.map(g => `<h2>${g.g}</h2>` + g.l.map(m => { const l = PRE.filter(x => x.insumo === m.id).sort((a, b) => a.por.localeCompare(b.por) || a.precio - b.precio); return `<article class="mp" data-id="${m.id}"><img src="${FINS[m.id][0]}" alt="" loading="lazy" width="480" height="360"><div><h3>${m.n}</h3><p>${m.para}</p><p>${m.pedir}</p><p class="pv">Para probar: ${m.cant}</p>${l.length ? `<ul class="pre">${l.map(x => `<li><span><strong>${plata(x.precio)}</strong>${x.por ? ` por ${esc(x.por)}` : ''}<small>${[x.lugar, x.nota].filter(Boolean).map(esc).join('. ') || 'Sin datos del lugar'}, ${dia(x.creado)}</small></span><button type="button" class="txt" data-qp="${x.id}">Quitar</button></li>`).join('')}</ul>` : ''}<details><summary>Agregar un precio</summary><form class="fpre"><label>Precio<input name="precio" type="number" min="1" max="100000000" required></label><label>Por<select name="por">${m.por.map(u => `<option>${u}</option>`).join('')}</select></label><label>Dónde<input name="lugar" maxlength="120" placeholder="Negocio y teléfono"></label><label>Nota<input name="nota" maxlength="300" placeholder="Mínimo, envío, calidad"></label><button class="b">Guardar</button></form></details></div></article>`; }).join('')).join('') + `<details class="caja"><summary>Créditos de las fotos</summary><ul>${credInsumos()}</ul></details>`;
+}
+$('#mlista').onsubmit = async e => { e.preventDefault(); const f = e.target.elements; try { PRE.push(await datos.precio({ insumo: e.target.closest('.mp').dataset.id, precio: Math.round(+f.precio.value), por: f.por.value, lugar: f.lugar.value.trim(), nota: f.nota.value.trim() })); pintarMateria(); avisar('Precio guardado.'); } catch { avisar('No se pudo guardar el precio.'); } };
+$('#mlista').onclick = async e => { const id = +e.target.dataset.qp; if (!id || !await preguntar('¿Quitar este precio?')) return; try { await datos.quitarPrecio(id); PRE = PRE.filter(x => x.id !== id); pintarMateria(); } catch { avisar('No se pudo quitar.'); } };
+$('#mpasar').onclick = () => pasar(`Hola, te paso la lista de lo que necesitamos conseguir para MI APERO, con fotos. Podés anotar los precios ahí mismo y mandármelos:\n${new URL('compras.html', location.href).href.split('?')[0]}`);
+$('#fpegar').onsubmit = async e => {
+  e.preventDefault(); const m = $('#fpegar .msg'), l = leerPrecios($('#mtexto').value); if (!l.length) return m.textContent = 'No encontré precios en ese mensaje. Copialo completo, tal como llegó.';
+  const nuevos = l.filter(o => !PRE.some(x => ['insumo', 'precio', 'por', 'lugar', 'nota'].every(k => x[k] === o[k]))); let ok = 0;
+  try { for (const o of nuevos) { PRE.push(await datos.precio(o)); ok++; } $('#mtexto').value = ''; m.textContent = ok ? ok === 1 ? 'Se cargó 1 precio.' : `Se cargaron ${ok} precios.` : 'Esos precios ya estaban cargados.'; } catch { m.textContent = `Se cargaron ${ok} de ${nuevos.length}. Revisá la conexión y volvé a tocar el botón.`; }
+  pintarMateria();
+};
+
 // Ajustes
 $('#faj').onsubmit = async e => { e.preventDefault(); const o = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()])); try { await datos.guardarAjustes(o); Object.assign(AJ, o); $('#faj .msg').textContent = 'Guardado.'; } catch { $('#faj .msg').textContent = 'No se pudo guardar.'; } };
 $('#fpass').onsubmit = async e => { e.preventDefault(); const m = $('#fpass .msg'); if ($('#p1').value !== $('#p2').value) return m.textContent = 'Las contraseñas no coinciden.'; const { error } = await db.auth.updateUser({ password: $('#p1').value }); m.textContent = error ? 'No se pudo cambiar. Probá con otra.' : 'Contraseña cambiada.'; if (!error) e.target.reset(); };
-$('#copia').onclick = async () => { try { const o = { creado: new Date().toISOString(), pedidos: await datos.pedidos(), productos: await datos.productos(), ajustes: await datos.ajustes() }, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })); a.download = `mi-apero-copia-${o.creado.slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href); } catch { avisar('No se pudo preparar la copia.'); } };
+$('#copia').onclick = async () => { try { const o = { creado: new Date().toISOString(), pedidos: await datos.pedidos(), productos: await datos.productos(), stock: await datos.stock(), materia_prima: await datos.precios(), ajustes: await datos.ajustes() }, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })); a.download = `mi-apero-copia-${o.creado.slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href); } catch { avisar('No se pudo preparar la copia.'); } };
 arrancar();
