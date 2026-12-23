@@ -120,3 +120,6 @@ body::before{background:radial-gradient(70vw 60vh at 95% 0,#f3e3cf,#f3e3cf00),ra
 @media(max-width:860px){#portal{min-height:calc(100svh - 84px)}#portal>div{padding-bottom:calc(96px + env(safe-area-inset-bottom))}#portal h1 span{text-wrap:balance}.aviso{font-size:14px}}
 @media(max-width:860px){.card img.pieza{padding:15% 12% 21%}.cor{top:4px;right:4px;background:none}}
 .stock{font:600 15px/1 Chivo,sans-serif;color:#fff;background:#1f6647;border-radius:999px;padding:8px 13px;width:max-content}.card .stock{position:absolute;left:10px;top:12px}
+#suena,#calla{display:inline-flex;align-items:center;gap:9px;min-height:46px;font:600 17px Chivo,sans-serif;color:var(--t);cursor:pointer}#suena{margin-top:10px;padding:4px 2px;border:0;background:none}#suena:hover span{text-decoration:underline;text-underline-offset:4px}#suena svg,#calla svg{width:22px;height:22px;fill:currentColor;flex:none}#suena .pa,#suena.on .pl2{display:none}#suena.on .pa{display:block}#calla{position:fixed;left:20px;bottom:20px;z-index:5;padding:6px 18px 6px 14px;border-radius:999px}
+@media(max-width:860px){#calla{left:12px;bottom:calc(78px + env(safe-area-inset-bottom))}}
+#calla.vidrio{background:#f3f8fae6}
