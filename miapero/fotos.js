@@ -30,12 +30,6 @@ const FOTOS = {
   "CC BY-SA 2.5",
   "https://commons.wikimedia.org/wiki/File:Bombilla.jpg"
  ],
- "Set matero completo": [
-  "bombillas25.jpg",
-  "Tano4595",
-  "CC BY-SA 3.0",
-  "https://commons.wikimedia.org/wiki/File:Mate_01.jpg"
- ],
  "Sombrero": [
   "fedoras11.jpg",
   "Wikisteve y Kjetil r",
@@ -53,12 +47,6 @@ const FOTOS = {
   "Montanabw",
   "Public domain",
   "https://commons.wikimedia.org/wiki/File:SplitReins.jpg"
- ],
- "Cabezada": [
-  "horse-halters8.jpg",
-  "Xemenendura",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Cabezal_de_Caballo_tind%C3%ADo.jpg"
  ],
  "Montura, por encargo": [
   "western-saddles39.jpg",
@@ -101,12 +89,6 @@ const FOTOS = {
   "Sumasa",
   "CC BY-SA 4.0",
   "https://commons.wikimedia.org/wiki/File:A_Leather_Belt.jpg"
- ],
- "Sobre de fiesta": [
-  "leather-bags11.jpg",
-  "Auckland Museum",
-  "CC BY 2.0",
-  "https://commons.wikimedia.org/wiki/File:Bag_(48708824426).jpg"
  ],
  "Guantes de trabajo": [
   "work-gloves44.jpg",
