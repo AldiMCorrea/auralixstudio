@@ -1,5 +1,5 @@
 // La tienda abre con mala señal: lo último que se vio queda guardado. La base y el panel nunca pasan por acá.
-const C = 'apero-16', BASE = ['./', 'index.html', 'ayuda.html', 'icono.svg'];
+const C = 'apero-17', BASE = ['./', 'index.html', 'ayuda.html', 'icono.svg'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(BASE))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('apero-') && x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {
