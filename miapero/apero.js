@@ -215,4 +215,15 @@ pintarVistos(); pelaje = $('[name=p]:checked').value; dibujar(); pintar(); filtr
 if (CATALOGO.some(c => '#' + c.id === location.hash)) ir(location.hash.slice(1));
 { const h = location.hash, x = POR[h.slice(3)]; if (h.startsWith('#p-') && x || h === '#mis-pedidos') { history.replaceState(null, '', location.pathname + location.search); x ? ficha(x.i) : misPedidos(); } }
 $('#pierub').innerHTML = CATALOGO.map(c => `<li><a href="#${c.id}" data-f="${c.id}">${c.n}</a></li>`).join('');
-$('#cred').innerHTML = Object.entries(FOTOS).map(([n, f]) => `<li>${n}: <a href="${f[3]}" target="_blank" rel="noopener">${f[1]}</a>, ${f[2]}</li>`).join('');
+$('#cred').innerHTML = '<li>Portada: <a href="https://commons.wikimedia.org/wiki/File:Atardecer_(29315160055).jpg" target="_blank" rel="noopener">emiliokuffer</a>, CC BY-SA 2.0</li>' + Object.entries(FOTOS).map(([n, f]) => `<li>${n}: <a href="${f[3]}" target="_blank" rel="noopener">${f[1]}</a>, ${f[2]}</li>`).join('');
+
+// Vidrio líquido: el borde dobla lo que hay detrás, como una lente. Solo Chromium lo dibuja; en el resto queda el vidrio esmerilado.
+if (navigator.userAgentData?.brands?.some(b => b.brand === 'Chromium')) document.querySelectorAll('[data-lente]').forEach((el, n) => {
+  const id = 'lente' + n, svg = document.createElement('div'); svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.append(svg);
+  new ResizeObserver(() => {
+    const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if (!w) return; const R = Math.min(h / 2, parseFloat(getComputedStyle(el).borderRadius) || 28), b = Math.min(18, h / 5);
+    const m = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="x"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop stop-color="#00f"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect width="100%" height="100%"/><rect width="100%" height="100%" rx="${R}" fill="url(#x)"/><rect width="100%" height="100%" rx="${R}" fill="url(#y)" style="mix-blend-mode:screen"/><rect x="${b}" y="${b}" width="${w - 2 * b}" height="${h - 2 * b}" rx="${Math.max(4, R - b)}" fill="#800080" style="filter:blur(${b * .6}px)"/></svg>`;
+    svg.innerHTML = `<svg><filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,${encodeURIComponent(m)}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-70" xChannelSelector="R" yChannelSelector="B"/></filter></svg>`;
+    el.style.backdropFilter = `blur(3px) url(#${id}) blur(5px) saturate(1.6)`;
+  }).observe(el);
+});
