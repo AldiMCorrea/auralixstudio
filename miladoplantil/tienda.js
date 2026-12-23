@@ -38,8 +38,8 @@ $('.tema').onclick = () => { const r = document.documentElement, osc = getComput
 const filtrar = () => {
   const f = $('#filtros'), tipo = $('[name=tipo]:checked').value, luz = f.luz.value; let n = 0;
   $$('[data-de]', f).forEach(x => x.hidden = x.dataset.de !== tipo);
-  $$('.grilla .card').forEach(c => { const d = c.dataset, va = (d.tipo === tipo || (tipo === 'mascota' && d.mascota === '1')) && (tipo !== 'planta' || ((luz === '0' || d.luz === luz) && (!f.mascota.checked || d.mascota === '1') && (!f.facil.checked || d.facil === '1'))) && (tipo !== 'semilla' || !f.ahora.checked || d.meses.split(',').includes(String(HOY))); c.hidden = !va; n += va; });
-  const [u, v] = { planta: ['planta', 'plantas'], maceta: ['producto', 'productos'], lista: ['planta lista', 'plantas listas'], semilla: ['sobre', 'sobres'], mascota: ['producto', 'productos'] }[tipo];
+  $$('.grilla .card').forEach(c => { const d = c.dataset, va = (d.tipo === tipo || (tipo === 'mascota' && d.mascota === '1') || (tipo === 'plantin' && d.grupo)) && (tipo !== 'plantin' || f.grupo.value === '0' || d.grupo === f.grupo.value) && (tipo !== 'planta' || ((luz === '0' || d.luz === luz) && (!f.mascota.checked || d.mascota === '1') && (!f.facil.checked || d.facil === '1'))) && (tipo !== 'semilla' || !f.ahora.checked || d.meses.split(',').includes(String(HOY))); c.hidden = !va; n += va ? 1 : 0; });
+  const [u, v] = { planta: ['planta', 'plantas'], maceta: ['producto', 'productos'], plantin: ['plantín', 'plantines'], lista: ['planta lista', 'plantas listas'], semilla: ['sobre', 'sobres'], mascota: ['producto', 'productos'] }[tipo];
   $('#cuantas').textContent = `${n} ${n === 1 ? u : v}`; $('#nada').hidden = n > 0; f.hidden = tipo === 'maceta' || tipo === 'lista';
 };
 $('#filtros').onchange = filtrar; $$('[name=tipo]').forEach(r => r.onchange = filtrar); $('#limpiar').onclick = () => { $('#filtros').reset(); filtrar(); }; filtrar();
