@@ -27,10 +27,12 @@ const datos = DEMO ? {
       p(5, 'Ejemplo cinco', 'en_taller', 200, [it(7, 'Cinto trenzado', 68000, 2)], { para_el: mas(-1), cobrado: 68000 }),
       p(6, 'Ejemplo seis', 'entregado', 400, [it(8, 'Billetera', 46000)], { cobrado: 46000 })];
   },
-  async pedido() {}, async quitar() {}, async producto() {}, async crear() {}, async foto(b) { return URL.createObjectURL(b); }, async ajustes() { return { sena: '50', retiro: 'Duarte Quirós 609, zona centro, Córdoba' }; }, async guardarAjustes() {},
+  async arrep() { return []; }, async pedido() {}, async quitar() {}, async producto() {}, async crear() {}, async foto(b) { return URL.createObjectURL(b); }, async ajustes() { return { sena: '50', retiro: 'Duarte Quirós 609, zona centro, Córdoba' }; }, async guardarAjustes() {},
   async productos() { return CATALOGO.flatMap(c => c.l.map(p => ({ id: p.id, rubro: c.id, nombre: p.n, descripcion: p.d, precio: p.p, estado: 'disponible', foto: null, recomendado: p.rec, seleccion: p.sel, con_pelo: /P\d/.test(p.g) }))); }
 } : {
   pedidos: () => real(db.from('pedidos').select('*, pedido_items(id,nombre,detalle,precio,cantidad,artesano)').order('creado', { ascending: false }).limit(1000)),
+  arrep: () => real(db.from('arrepentimientos').select('*').eq('resuelto', false).order('creado')),
+  resolver: id => una(db.from('arrepentimientos').update({ resuelto: true }).eq('id', id).select('id')),
   pedido: (id, c) => una(db.from('pedidos').update(c).eq('id', id).select('id')),
   quitar: id => una(db.from('pedido_items').delete().eq('id', id).select('id')),
   producto: (id, c) => una(db.from('productos').update(c).eq('id', id).select('id')),
@@ -81,7 +83,9 @@ $('#tabs').onclick = async e => {
 };
 
 // Pedidos
-async function traer() { try { PED = await datos.pedidos(); pintar(); return true; } catch { avisar('No se pudieron cargar los pedidos.'); } }
+async function arrep() { try { const l = await datos.arrep(); $('#arrep').hidden = !l.length; $('#arrep').innerHTML = `<h2>Se arrepintieron de la compra</h2>` + l.map(a => `<div><p><strong>${esc(a.cliente)}</strong>, ${esc(a.codigo)}, ${dia(a.creado)}${a.pedido ? `, pedido ${esc(a.pedido)}` : ''}${a.detalle ? `<br>${esc(a.detalle)}` : ''}<br>WhatsApp ${esc(a.whatsapp)}</p><button type="button" class="b linea" data-arr="${a.id}">Ya está resuelto</button></div>`).join(''); } catch { avisar('No se pudieron cargar los arrepentimientos.'); } }
+$('#arrep').onclick = async e => { const b = e.target.closest('[data-arr]'); if (b && await preguntar('¿Ya devolviste el dinero y cerraste esta devolución?')) { try { await datos.resolver(+b.dataset.arr); arrep(); } catch { avisar('No se pudo guardar el cambio.'); } } };
+async function traer() { arrep(); try { PED = await datos.pedidos(); pintar(); return true; } catch { avisar('No se pudieron cargar los pedidos.'); } }
 const correo = p => ['andreani', 'encomienda'].includes(p.entrega), MEDIO = { uber: 'Uber Moto', andreani: 'Andreani', encomienda: 'encomienda' }; // correo: lleva costo de envío y seguimiento
 const total = p => p.total_productos + p.ajuste + (p.costo_envio || 0), saldo = p => total(p) - p.cobrado;
 function pintar() {
