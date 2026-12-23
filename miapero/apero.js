@@ -205,12 +205,8 @@ $('#fseg').onsubmit = async e => {
   $('#sbtn').disabled = false;
 };
 $('#olvida').onclick = () => { MIOS = []; delete yo.cliente; delete yo.whatsapp; try { ['apero-mios', 'apero-yo', 'apero-vistos'].forEach(k => localStorage.removeItem(k)); } catch {} vistos = []; pintarVistos(); $('#envio').reset(); entrega(); pintarMios(); avisar('Listo, borramos tus datos de este dispositivo'); };
-// Instalar como app
-let inst = null; const iosw = /iPhone|iPad/.test(navigator.userAgent), puesta = matchMedia('(display-mode:standalone)').matches || navigator.standalone;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); inst = e; $('#instala').hidden = false; }); addEventListener('appinstalled', () => { $('#instala').hidden = true; });
-if (iosw && !puesta) { $('#instala').hidden = false; $('#ibtn').hidden = true; $('#itxt').textContent = 'Para tenerla como app en tu iPhone: tocá Compartir y después "Agregar a inicio".'; }
-$('#ibtn').onclick = async () => { if (inst) { inst.prompt(); await inst.userChoice; inst = null; $('#instala').hidden = true; } };
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// La tienda tuvo un modo app: esto lo quita de los navegadores que lo guardaron
+navigator.serviceWorker?.getRegistrations().then(l => l.filter(x => x.scope.endsWith('/miapero/')).forEach(x => x.unregister())).catch(() => {});
 pintarVistos(); pelaje = $('[name=p]:checked').value; dibujar(); pintar(); filtrar();
 if (CATALOGO.some(c => '#' + c.id === location.hash)) ir(location.hash.slice(1));
 { const h = location.hash, x = POR[h.slice(3)]; if (h.startsWith('#p-') && x || h === '#mis-pedidos') { history.replaceState(null, '', location.pathname + location.search); x ? ficha(x.i) : misPedidos(); } }
