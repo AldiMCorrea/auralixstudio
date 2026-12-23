@@ -137,3 +137,10 @@ body::before{background:radial-gradient(70vw 60vh at 95% 0,#f3e3cf,#f3e3cf00),ra
 @media(min-width:861px){.riel{padding-inline:20px}#rubros button{font-size:16px;padding-inline:9px}#rubros{gap:2px}}
 @media(max-width:1300px){#rubros{padding-right:44px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 56px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 56px),#0000)}}
 @media(max-width:860px){#busca~nav{display:none}#arriba header{padding-right:8px!important}}
+/* v26: portada con el gaucho y lo que llevan puesto */
+#portal{background:#a9c6dc}#portal img{object-position:100% 0}#portal h1{font-size:clamp(46px,5.5vw,92px)}
+#puesto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(48px,7vw,96px) 0 0}#puesto img{display:block;width:100%;height:auto}#puesto h2{margin:0 0 8px}#prendas{list-style:none;padding:0;margin:20px 0 16px;border-top:1px solid var(--l)}#prendas button{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;min-height:54px;padding:12px 4px;border:0;border-bottom:1px solid var(--l);background:none;color:var(--t);font:600 19px/1.25 Chivo,sans-serif;text-align:left;cursor:pointer}#prendas button:hover{background:#ffffffa6}#prendas button span{color:var(--ros);font-weight:700;white-space:nowrap}#puesto .nota{font-size:16px;color:var(--s)}
+@media(max-width:860px){#portal img{object-position:42% 0}#portal h1{font-size:clamp(38px,11vw,56px)}#portal::before{content:none}.gde{display:none}#portal .bajada .arg{margin-bottom:6px}#portal .bajada p{margin-bottom:10px}#portal .bajada{padding:14px 16px}#puesto{grid-template-columns:minmax(0,1fr);gap:22px}}
+#puesto h2{font-size:clamp(36px,4.2vw,64px);line-height:1.02}
+@media(max-width:860px){#portal{min-height:max(700px,calc(100svh - 84px))}#portal>div{padding-top:100px}#portal h1{font-size:clamp(33px,11vw,56px)}#portal .bajada>p:not(.arg){display:none}#portal .bajada .arg{margin-bottom:10px}#portal .bajada{padding:12px 14px 6px}#suena{margin-top:4px!important}}
+@media(max-width:860px){#portal h1{font-size:clamp(30px,10.4vw,56px)}#portal .bot .b{padding-inline:12px}}
