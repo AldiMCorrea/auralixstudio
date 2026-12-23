@@ -1,4 +1,4 @@
-:root{--r1:6px;--r2:10px;--f:#e4edf2;--p:#f3f8fa;--t:#12222e;--s:#42545e;--ros:#a0481b;--l:#b4c5ce}
+:root{--r1:0px;--r2:0px;--f:#e4edf2;--p:#f3f8fa;--t:#12222e;--s:#42545e;--ros:#a0481b;--l:#b4c5ce}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:24px}body{background:var(--f);color:var(--t);font:18px/1.55 Chivo,system-ui,sans-serif;font-variant-numeric:lining-nums}
 h1,h2,h3,.marca,.precio{font-family:Unna,Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
 a{color:inherit}:focus-visible{outline:3px solid var(--ros);outline-offset:3px}
@@ -125,7 +125,7 @@ body::before{background:radial-gradient(70vw 60vh at 95% 0,#f3e3cf,#f3e3cf00),ra
 #calla.vidrio{background:#f3f8fae6}
 
 /* v22 */
-html.cuadrado{--r1:0px;--r2:0px}.arg{display:inline-flex;align-items:center;gap:10px;font:600 16px/1.2 Chivo,sans-serif}.arg svg{width:33px;height:21px;flex:none;box-shadow:0 0 0 1px #12222e33}#portal .bajada .arg{font-size:16px;margin:0 0 12px}.card .arg{display:none}footer .arg{color:#fff!important}
+.arg{display:inline-flex;align-items:center;gap:10px;font:600 16px/1.2 Chivo,sans-serif}.arg svg{width:33px;height:21px;flex:none;box-shadow:0 0 0 1px #12222e33}#portal .bajada .arg{font-size:16px;margin:0 0 12px}.card .arg{display:none}footer .arg{color:#fff!important}
 
 /* v24: buscador en el encabezado, que ahora acompaña */
 #arriba{position:sticky;top:0;height:0;z-index:6}#arriba header{top:10px}html{scroll-padding-top:100px}.rub{scroll-margin-top:76px}#comprar,.ayuda section{scroll-margin-top:0}
