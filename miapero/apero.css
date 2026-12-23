@@ -119,3 +119,4 @@ body::before{background:radial-gradient(70vw 60vh at 95% 0,#f3e3cf,#f3e3cf00),ra
 @media(max-width:860px){#portal>div{padding-top:84px}#portal::before{inset:0 0 58%}#portal img{object-position:40% 0}}
 @media(max-width:860px){#portal{min-height:calc(100svh - 84px)}#portal>div{padding-bottom:calc(96px + env(safe-area-inset-bottom))}#portal h1 span{text-wrap:balance}.aviso{font-size:14px}}
 @media(max-width:860px){.card img.pieza{padding:15% 12% 21%}.cor{top:4px;right:4px;background:none}}
+.stock{font:600 15px/1 Chivo,sans-serif;color:#fff;background:#1f6647;border-radius:999px;padding:8px 13px;width:max-content}.card .stock{position:absolute;left:10px;top:12px}

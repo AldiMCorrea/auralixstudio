@@ -28,7 +28,7 @@ const datos = DEMO ? {
       p(6, 'Ejemplo seis', 'entregado', 400, [it(8, 'Billetera', 46000)], { cobrado: 46000 })];
   },
   async arrep() { return []; }, async pedido() {}, async quitar() {}, async producto() {}, async crear() {}, async foto(b) { return URL.createObjectURL(b); }, async ajustes() { return { sena: '50', retiro: 'Duarte Quirós 609, zona centro, Córdoba' }; }, async guardarAjustes() {},
-  async productos() { return CATALOGO.flatMap(c => c.l.map(p => ({ id: p.id, rubro: c.id, nombre: p.n, descripcion: p.d, precio: p.p, estado: 'disponible', foto: null, recomendado: p.rec, seleccion: p.sel, con_pelo: /P\d/.test(p.g) }))); }
+  async productos() { return CATALOGO.flatMap(c => c.l.map(p => ({ id: p.id, rubro: c.id, nombre: p.n, descripcion: p.d, precio: p.p, estado: 'disponible', foto: null, recomendado: p.rec, seleccion: p.sel, en_stock: false, con_pelo: /P\d/.test(p.g) }))); }
 } : {
   pedidos: () => real(db.from('pedidos').select('*, pedido_items(id,nombre,detalle,precio,cantidad,artesano)').order('creado', { ascending: false }).limit(1000)),
   arrep: () => real(db.from('arrepentimientos').select('*').eq('resuelto', false).order('creado')),
@@ -180,7 +180,7 @@ $('#fmasa').onsubmit = async e => {
 };
 let edita = null, blob = null;
 function editar(p) {
-  edita = p; blob = null; const f = $('#fed'); f.reset(); $('.msg', f).textContent = ''; $('#edt').textContent = p ? 'Editar producto' : 'Producto nuevo'; $('#edimg').hidden = !p || !img(p); if (p) { $('#edimg').src = img(p); for (const k of ['nombre', 'descripcion', 'rubro', 'precio']) f.elements[k].value = p[k]; f.elements.recomendado.checked = p.recomendado; f.elements.noart.checked = p.seleccion; }
+  edita = p; blob = null; const f = $('#fed'); f.reset(); $('.msg', f).textContent = ''; $('#edt').textContent = p ? 'Editar producto' : 'Producto nuevo'; $('#edimg').hidden = !p || !img(p); if (p) { $('#edimg').src = img(p); for (const k of ['nombre', 'descripcion', 'rubro', 'precio']) f.elements[k].value = p[k]; f.elements.recomendado.checked = p.recomendado; f.elements.noart.checked = p.seleccion; f.elements.en_stock.checked = p.en_stock; }
   $('#edpelo').hidden = !!p; $('#ed').showModal();
 }
 $('#nuevo').onclick = () => editar(null); $('#edno').onclick = () => $('#ed').close();
@@ -191,7 +191,7 @@ $('#edfile').onchange = async e => {
   try { const b = await createImageBitmap(a), W = 1200, H = 900, s = Math.max(W / b.width, H / b.height), c = Object.assign(document.createElement('canvas'), { width: W, height: H }); c.getContext('2d').drawImage(b, (W - b.width * s) / 2, (H - b.height * s) / 2, b.width * s, b.height * s); blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .84)); $('#edimg').src = c.toDataURL('image/jpeg', .6); $('#edimg').hidden = false; $('#fed .msg').textContent = ''; } catch { blob = null; $('#fed .msg').textContent = 'No se pudo abrir esa foto. Probá con otra, en JPG o PNG.'; }
 };
 $('#fed').onsubmit = async e => {
-  e.preventDefault(); const f = e.target.elements, m = $('#fed .msg'), c = { nombre: f.nombre.value.trim(), descripcion: f.descripcion.value.trim(), rubro: f.rubro.value, precio: Math.round(+f.precio.value), recomendado: f.recomendado.checked, seleccion: f.noart.checked };
+  e.preventDefault(); const f = e.target.elements, m = $('#fed .msg'), c = { nombre: f.nombre.value.trim(), descripcion: f.descripcion.value.trim(), rubro: f.rubro.value, precio: Math.round(+f.precio.value), recomendado: f.recomendado.checked, seleccion: f.noart.checked, en_stock: f.en_stock.checked };
   if (c.nombre.length < 2 || !(c.precio > 0)) return m.textContent = 'Faltan el nombre o el precio.';
   const id = edita?.id || slug(c.nombre).slice(0, 80); if (!edita && (id.length < 2 || PROD.some(p => p.id === id))) return m.textContent = 'Ya hay un producto con ese nombre.';
   $('#edok').disabled = true; m.textContent = 'Guardando…';
