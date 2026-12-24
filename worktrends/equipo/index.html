@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-ver="00b3087bb4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Work trends | Auralix</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--t1:#0b0f10;--t2:#465154;--v:rgba(255,255,255,.6);--b:rgba(255,255,255,.8);--n:rgba(9,62,72,.4);--c:rgba(255,255,255,.75);--ac:#08707f;--err:#a83b31;--bg:#fff;--l1:rgba(53,206,226,.5);--l2:rgba(70,165,235,.36);--l3:rgba(60,205,180,.36);--p:linear-gradient(#0b7f90,#076472);--on:#fff}
+:root[data-t=dark]{color-scheme:dark;--t1:#f1f5f6;--t2:#b3bec1;--v:rgba(18,30,34,.6);--b:rgba(255,255,255,.16);--n:rgba(205,240,246,.4);--c:rgba(0,0,0,.35);--ac:#35d6e8;--err:#f0958b;--bg:#000;--l1:rgba(15,150,172,.5);--l2:rgba(20,90,150,.42);--l3:rgba(10,120,105,.38);--p:linear-gradient(#5be3f2,#25c3d6);--on:#001013}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;color:var(--t1);font:500 16px/1.5 Manrope,system-ui,sans-serif;background:radial-gradient(60vmax 50vmax at 10% 5%,var(--l1),transparent 72%),radial-gradient(56vmax 50vmax at 95% 35%,var(--l2),transparent 72%),radial-gradient(56vmax 44vmax at 40% 105%,var(--l3),transparent 72%),var(--bg);background-attachment:fixed}
+main{width:min(420px,100%);background:var(--v);border:1px solid var(--b);border-radius:30px;padding:28px;box-shadow:inset 0 1px 0 var(--b),0 0 0 1px rgba(6,62,74,.07),0 18px 50px -18px rgba(6,62,74,.35);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7)}
+.f{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.f b{font-weight:800;letter-spacing:.06em}.f i{font-style:normal;color:var(--ac)}
+h1{font-size:1.7rem;line-height:1.15;letter-spacing:-.02em;margin:0}p{margin:.6rem 0 0;color:var(--t2)}label{display:block;font-weight:600;margin:16px 0 5px}
+input{font:inherit;color:inherit;width:100%;min-height:48px;padding:8px 14px;border-radius:15px;border:1px solid var(--n);background:var(--c)}input[readonly]{border-style:dashed}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--n);background:none;padding:0 16px}
+.p{width:100%;min-height:50px;margin-top:20px;border:0;background:var(--p);color:var(--on);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -8px rgba(8,112,127,.7)}.p:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}#m{min-height:24px;color:var(--err);font-weight:600}
+</style>
+</head>
+<body>
+<main><div class="f"><b>AURALI<i>X</i></b><button id="idi" type="button"></button></div>
+<h1 id="h"></h1><p id="s"></p>
+<form id="f" hidden><label for="u" id="lu"></label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="c" id="lc"></label><input id="c" type="password" required><div id="r"><label for="c2" id="lr"></label><input id="c2" type="password" autocomplete="new-password"></div><button class="p" id="b"></button></form>
+<p id="m" role="status"></p></main>
+<script>
+/* Cifrado de las cuentas del equipo. La clave no sale del dispositivo: de ella salen un comprobante (va a la base) y una llave (no va). */
+const CR=(()=>{const te=new TextEncoder(),td=new TextDecoder(),S=crypto.subtle,b=u=>{let s='';for(const c of new Uint8Array(u))s+=String.fromCharCode(c);return btoa(s)},d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hx=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const R={name:'RSA-OAEP',hash:'SHA-256'},sha=x=>S.digest('SHA-256',te.encode(x)),aes=k=>S.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt']);
+const cif=async(k,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await S.encrypt({name:'AES-GCM',iv},await aes(k),te.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b(u)};
+const des=async(k,s)=>{const u=d(s);return JSON.parse(td.decode(await S.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await aes(k),u.slice(12))))};
+return{hx,h:async x=>hx(await sha(x)),azar:n=>hx(crypto.getRandomValues(new Uint8Array(n))),llave:()=>({t:hx(crypto.getRandomValues(new Uint8Array(32))),k:b(crypto.getRandomValues(new Uint8Array(32)))}),cif,des,
+ usu:n=>String(n).normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),
+ // invitación: a la base va solo "ver"; la llave de la caja sale del mismo secreto por otro camino
+ inv:async s=>({ver:hx(await sha('ver|'+s)),k:await sha('caja|'+s)}),
+ clave:async(u,c)=>{const p=await S.importKey('raw',te.encode(c.normalize('NFC')),'PBKDF2',false,['deriveBits']),m=await S.importKey('raw',await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('worktrends|'+u),iterations:600000},p,256),'HKDF',false,['deriveBits']),f=i=>S.deriveBits({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(32),info:te.encode(i)},m,256);return{a:hx(await f('entrar')),k:await f('llave')}},
+ par:async()=>{const p=await S.generateKey({...R,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt']);return{pub:b(await S.exportKey('spki',p.publicKey)),priv:b(await S.exportKey('pkcs8',p.privateKey))}},
+ sellar:async(pub,o)=>{const k=crypto.getRandomValues(new Uint8Array(32));return JSON.stringify({w:b(await S.encrypt(R,await S.importKey('spki',d(pub),R,false,['encrypt']),k)),d:await cif(k,o)})},
+ abrir:async(priv,c)=>{c=JSON.parse(c);return des(await S.decrypt(R,await S.importKey('pkcs8',d(priv),R,false,['decrypt']),d(c.w)),c.d)}}})();
+const RPC=async(f,b)=>{const r=await fetch('https://muutvosgknyxttciovjx.supabase.co/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:'sb_publishable_YQ30xp-chR8Hxfhzszr1Qw_VCxrnWX8','Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error(r.status);return r.json()};
+
+(()=>{const $=i=>document.getElementById(i),T={en:{h:'Team panel',s:'Sign in with your username and password.',hi:'Hi, {0}',si:'Choose a password for your account. Only you will know it.',u:'Username',c:'Password',ci:'New password (10 characters or more)',r:'Repeat password',b:'Sign in',bi:'Create account',w:'One moment…',no:'The username or password is not right. If you forgot it, ask Aldi for a new invitation.',es:'Too many attempts. Try again in 15 minutes.',red:"Couldn't connect. Check your internet and try again.",inv:'This invitation expired or was already used. Ask Aldi for a new one, or sign in if you already chose a password.',co:'Use 10 characters or more.',di:"The passwords don't match.",ig:"Don't use your name as the password.",l:'Español'},
+es:{h:'Panel del equipo',s:'Entrá con tu usuario y tu clave.',hi:'Hola, {0}',si:'Elegí una clave para tu cuenta. Solo la vas a saber vos.',u:'Usuario',c:'Clave',ci:'Clave nueva (10 caracteres o más)',r:'Repetí la clave',b:'Entrar',bi:'Crear cuenta',w:'Un momento…',no:'El usuario o la clave no son correctos. Si te la olvidaste, pedile a Aldi una invitación nueva.',es:'Demasiados intentos. Probá de nuevo en 15 minutos.',red:'No hay conexión. Revisá internet y probá de nuevo.',inv:'Esta invitación venció o ya se usó. Pedile otra a Aldi, o entrá si ya elegiste tu clave.',co:'Usá 10 caracteres o más.',di:'Las claves no coinciden.',ig:'No uses tu nombre como clave.',l:'English'}};
+let L='en',I=null,ms='';try{L=localStorage.getItem('worktrends-idioma')=='es'?'es':'en';document.documentElement.dataset.t=localStorage.getItem('worktrends-tema')||'light'}catch{}
+const KS='worktrends-sesion',dec=k=>{ms=k;$('m').textContent=k?T[L][k]:''};
+function pinta(){const t=T[L];document.documentElement.lang=L;$('idi').textContent=t.l;$('h').textContent=I?t.hi.replace('{0}',I.o.n):t.h;$('s').textContent=I?t.si:t.s;$('lu').textContent=t.u;$('lc').textContent=I?t.ci:t.c;$('lr').textContent=t.r;$('b').textContent=I?t.bi:t.b;$('r').hidden=!I;$('c2').required=!!I;$('c').autocomplete=I?'new-password':'current-password';$('u').readOnly=!!I;if(I)$('u').value=I.o.us;dec(ms)}
+$('idi').onclick=()=>{L=L=='en'?'es':'en';try{localStorage.setItem('worktrends-idioma',L)}catch{}pinta()};
+const entra=(o,a,priv)=>{localStorage.setItem(KS,JSON.stringify({i:o.i,n:o.n,us:o.us,e:o.e,v:o.v,a,priv}));location.replace('app.html')};
+$('f').onsubmit=async e=>{e.preventDefault();const c=$('c').value,us=CR.usu($('u').value);if(I){if([...c].length<10)return dec('co');if(CR.usu(c)==us)return dec('ig');if(c!=$('c2').value)return dec('di')}
+ dec('w');$('b').disabled=true;try{const q=await CR.clave(us,c);
+  if(I){const p=await CR.par();if(!await RPC('wt_inv_usar',{i:I.i,s:I.ver,a:q.a,pb:p.pub,pv:await CR.cif(q.k,p.priv),c:await CR.sellar(p.pub,I.o)})){I=null;ms='inv';history.replaceState(null,'','./');return pinta()}return entra(I.o,q.a,p.priv)}
+  const r=await RPC('wt_entrar',{q:await CR.h('usuario|'+us),a:q.a});if(r.e!='ok'){dec(r.e=='espera'?'es':'no');$('c').select();return}const priv=await CR.des(q.k,r.priv);entra(await CR.abrir(priv,r.caja),q.a,priv)}catch{dec('red')}finally{$('b').disabled=false}};
+(async()=>{const m=location.hash.match(/^#inv=([\w:-]+)\.([0-9a-f]{64})$/);if(!m){let s;try{s=localStorage.getItem(KS)}catch{}if(s)return location.replace('app.html')}
+ pinta();if(m){dec('w');try{const v=await CR.inv(m[2]),c=await RPC('wt_inv_ver',{i:m[1],s:v.ver});if(c){I={i:m[1],ver:v.ver,o:await CR.des(v.k,c)};ms=''}else{ms='inv';history.replaceState(null,'','./')}}catch{ms='red'}}
+ pinta();$('f').hidden=!!m&&!I&&ms=='red';if(!$('f').hidden)$(I?'c':'u').focus()})();
+addEventListener('hashchange',()=>location.reload())})();
+</script>
+</body>
+</html>
