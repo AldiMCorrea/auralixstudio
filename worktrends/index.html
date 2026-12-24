@@ -6,25 +6,31 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Work trends | Auralix</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.t=localStorage.getItem('worktrends-tema')||'light'}catch{}</script>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#1b2227;color:#f2f6f8;font:500 17px/1.5 Manrope,system-ui,sans-serif}
-main{width:100%;max-width:360px}img{width:220px;display:block;margin-bottom:28px}h1{font-size:30px;line-height:1.15;margin:0 0 20px}
-label{display:block;font-weight:700;margin-bottom:8px}input{width:100%;font:inherit;min-height:50px;padding:10px 14px;border-radius:10px;border:1px solid #8b9aa4;background:#0d1215;color:#f2f6f8}
-button{font:inherit;font-weight:700;min-height:50px;width:100%;margin-top:14px;border:0;border-radius:10px;background:#00dcf5;color:#04252b;cursor:pointer}button:disabled{opacity:.6}
-:focus-visible{outline:3px solid #aef4fb;outline-offset:2px}#m{min-height:26px;margin:14px 0 0;color:#ffd0b8}
+:root{color-scheme:light;--t1:#0b0f10;--t2:#465154;--v:rgba(255,255,255,.6);--b:rgba(255,255,255,.8);--n:rgba(9,62,72,.4);--c:rgba(255,255,255,.75);--ac:#08707f;--err:#a83b31;--bg:#fff;--l1:rgba(53,206,226,.5);--l2:rgba(70,165,235,.36);--l3:rgba(60,205,180,.36);--p:linear-gradient(#0b7f90,#076472);--on:#fff}
+:root[data-t=dark]{color-scheme:dark;--t1:#f1f5f6;--t2:#b3bec1;--v:rgba(18,30,34,.6);--b:rgba(255,255,255,.16);--n:rgba(205,240,246,.4);--c:rgba(0,0,0,.35);--ac:#35d6e8;--err:#f0958b;--bg:#000;--l1:rgba(15,150,172,.5);--l2:rgba(20,90,150,.42);--l3:rgba(10,120,105,.38);--p:linear-gradient(#5be3f2,#25c3d6);--on:#001013}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;color:var(--t1);font:500 16px/1.5 Manrope,system-ui,sans-serif;background:radial-gradient(60vmax 50vmax at 10% 5%,var(--l1),transparent 72%),radial-gradient(56vmax 50vmax at 95% 35%,var(--l2),transparent 72%),radial-gradient(56vmax 44vmax at 40% 105%,var(--l3),transparent 72%),var(--bg);background-attachment:fixed}
+main{width:min(420px,100%);background:var(--v);border:1px solid var(--b);border-radius:30px;padding:28px;box-shadow:inset 0 1px 0 var(--b),0 0 0 1px rgba(6,62,74,.07),0 18px 50px -18px rgba(6,62,74,.35);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7)}
+.f{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.f b{font-weight:800;letter-spacing:.06em}.f i{font-style:normal;color:var(--ac)}
+h1{font-size:1.7rem;line-height:1.15;letter-spacing:-.02em;margin:0}p{margin:.6rem 0 0;color:var(--t2)}label{display:block;font-weight:600;margin:16px 0 5px}
+input{font:inherit;color:inherit;width:100%;min-height:48px;padding:8px 14px;border-radius:15px;border:1px solid var(--n);background:var(--c)}input[readonly]{border-style:dashed}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--n);background:none;padding:0 16px}
+.p{width:100%;min-height:50px;margin-top:20px;border:0;background:var(--p);color:var(--on);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -8px rgba(8,112,127,.7)}.p:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}#m{min-height:24px;color:var(--err);font-weight:600}
 </style>
 </head>
 <body>
-<main>
-
-<h1>Esta página es privada</h1>
-<form id="f"><label for="c">Clave</label><input id="c" type="password" autocomplete="current-password" required><button id="b">Entrar</button></form>
-<p id="m" role="status"></p>
-</main>
+<main><div class="f"><b>AURALI<i>X</i></b></div>
+<h1>Work trends</h1><p>Esta página es privada.</p>
+<form id="f" hidden><label for="c">Clave</label><input id="c" type="password" autocomplete="current-password" required><button class="p" id="b">Entrar</button></form>
+<p id="m" role="status"></p></main>
 <script>
 (()=>{
 const $=i=>document.getElementById(i),K='worktrends-llave',un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),en=u=>btoa(String.fromCharCode(...u));
-let dat;const datos=()=>dat||=fetch('d.bin?v=fd12dd9f32').then(r=>{if(!r.ok)throw Error('red');return r.arrayBuffer()}).catch(e=>{dat=null;throw Error('red')});
+let dat;const datos=()=>dat||=fetch('d.bin?v=9050d8c84c').then(r=>{if(!r.ok)throw Error('red');return r.arrayBuffer()}).catch(e=>{dat=null;throw Error('red')});
 async function abrir(raw){
   const d=new Uint8Array(await datos()),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
   const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)));
@@ -39,7 +45,8 @@ $('f').addEventListener('submit',async e=>{
   }catch(x){$('b').disabled=false;$('m').textContent=x.message=='red'?'No se pudo cargar. Revisá la conexión y probá de nuevo.':'La clave no es correcta.';$('c').select()}
 });
 let g;try{g=localStorage.getItem(K)}catch{}
-if(g)abrir(un(g)).catch(x=>{if(x.message!='red')try{localStorage.removeItem(K)}catch{}});
+const muestra=()=>{$('f').hidden=false;$('c').focus()};
+if(g){$('m').textContent='Abriendo…';abrir(un(g)).catch(x=>{const red=x.message=='red';if(!red)try{localStorage.removeItem(K)}catch{}$('m').textContent=red?'No se pudo cargar. Revisá la conexión y probá de nuevo.':'';muestra()})}else muestra();
 })();
 </script>
 </body>
