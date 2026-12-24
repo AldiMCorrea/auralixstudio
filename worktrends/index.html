@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-ver="14f698707d" lang="es-AR">
+<html data-ver="f338f2644e" lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -30,7 +30,7 @@ button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:44px
 <script>
 (()=>{
 const $=i=>document.getElementById(i),K='worktrends-llave',un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),en=u=>btoa(String.fromCharCode(...u));
-let dat;const datos=()=>dat||=fetch('d.bin?v=9050d8c84c').then(r=>{if(!r.ok)throw Error('red');return r.arrayBuffer()}).catch(e=>{dat=null;throw Error('red')});
+let dat;const datos=()=>dat||=fetch('d.bin?v=05cd92758f').then(r=>{if(!r.ok)throw Error('red');return r.arrayBuffer()}).catch(e=>{dat=null;throw Error('red')});
 async function abrir(raw){
   const d=new Uint8Array(await datos()),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
   const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)));
