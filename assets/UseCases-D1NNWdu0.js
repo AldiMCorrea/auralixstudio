@@ -1,0 +1,1 @@
+import{R as e}from"./CursorGlow-DgxzkW0u.js";var t=e();function n({content:e}){return(0,t.jsxs)(`div`,{className:`usecases reveal`,children:[(0,t.jsx)(`p`,{className:`tag`,children:e.label}),(0,t.jsx)(`ul`,{className:`chips`,children:e.items.map(e=>(0,t.jsx)(`li`,{children:e},e))})]})}export{n as t};
