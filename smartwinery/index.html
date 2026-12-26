@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Auralix Smart Winery | Cava inteligente para bodegas</title>
+<meta name="description" content="Buscás un vino y su hueco se ilumina. Luces, stock y clima para la cava que tu bodega ya tiene.">
+<link rel="icon" href="https://auralixstudio.com/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--vino:#3a0d1b;--hondo:#24070f;--papel:#f3e9df;--rosa:#d9b5b3;--luz:#ff6b61;--cian:#35d6e8;--linea:#6a3141;--piedra:#e4dcd2;--tinta:#24100f}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}[hidden]{display:none!important}
+body{margin:0;background:var(--vino);color:var(--papel);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}h1{font-size:clamp(2.2rem,3.1vw,3.1rem)}h2{font-size:clamp(2rem,4vw,3.1rem)}h3{font-size:1.5rem}
+p{margin:.8rem 0 0;max-width:62ch}a{color:inherit}
+.w{max-width:1240px;margin:auto}.band{padding:clamp(56px,8vw,104px) max(20px,5vw)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--cian);outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:6px;border:1px solid var(--linea);background:none;font-weight:600;text-decoration:none}.b:hover{border-color:var(--luz)}.b.p{background:var(--luz);border-color:var(--luz);color:#2a0406}.b:disabled{opacity:.45;cursor:default}
+header{display:flex;align-items:center;gap:28px;min-height:76px;padding:0 max(20px,2.4vw);background:var(--hondo)}header>a:first-child{display:flex}.nom{font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}header nav{display:flex;gap:26px;margin-left:auto}header nav a{text-decoration:none;font-weight:500;color:var(--rosa);padding:10px 0}header nav a:hover{color:var(--papel)}
+/* demo */
+#demo{display:grid;grid-template-columns:minmax(350px,27%) minmax(0,1fr);grid-template-rows:auto 1fr}
+
+.intro{padding:24px 28px 0 max(20px,2.4vw)}.intro p{color:var(--rosa)}
+.ficha{padding:16px 28px 10px max(20px,2.4vw)}
+.marco{grid-column:2;grid-row:1/3;position:relative;display:grid}.cual{position:absolute;z-index:2;top:14px;right:14px;display:flex;background:#16050aee;border-radius:8px;padding:4px}.cual button{border:0;background:none;border-radius:5px;min-height:44px;padding:6px 14px;font-size:15px;font-weight:600;color:var(--rosa)}.cual [aria-pressed=true]{background:var(--papel);color:var(--tinta)}
+.esc{overflow-x:auto;overflow-y:hidden;position:relative;min-height:max(600px,min(calc(100svh - 76px),48vw,860px));scrollbar-width:none;background:#120c08}.esc::-webkit-scrollbar{display:none}
+.caja{position:absolute;left:0;top:0;overflow:hidden}.st{position:absolute;left:0;top:0;transform-origin:0 0;background:0 0/100% 100%}.st canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.tab{position:absolute;left:0;top:0;width:400px;height:300px;transform-origin:0 0;padding:24px 26px;background:linear-gradient(125deg,#2b0a14,#16050a);pointer-events:none;overflow:hidden}.tab b{display:block;font:400 40px/1.04 Gloock,Georgia,serif}.tab span{display:block;font-size:21px;color:var(--rosa);margin-top:8px;line-height:1.3}.priv .tab{padding:22px 24px}.priv .tab b{font-size:58px}.priv .tab span{font-size:32px}.priv .tab span+span{display:none}
+.tab i{position:absolute;right:22px;bottom:18px;font:700 34px/1 "Instrument Sans",sans-serif;color:var(--luz)}.priv .tab i{font-size:62px}
+.bus{display:flex;align-items:center;margin-top:20px;background:var(--papel);color:var(--tinta);border-radius:6px;padding:0 14px;gap:10px}.bus svg{flex:none}.bus input{flex:1;border:0;background:none;min-height:52px;outline:0}.bus:focus-within{outline:3px solid var(--cian);outline-offset:2px}.bus input::placeholder{color:#76605c}
+.rec{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rec button{min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--linea);background:none;font-size:15px;font-weight:500}.rec button:hover{border-color:var(--luz)}.rec [aria-pressed=true]{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.ficha h2{font-size:1.75rem}.ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:12px 0 16px;font-size:16px}.ficha dt{color:var(--rosa)}.ficha dd{margin:0;font-weight:500}.fila{display:flex;flex-wrap:wrap;gap:8px}.av{min-height:1.6em;font-size:15px;color:var(--luz);margin-top:6px}
+.res{list-style:none;margin:10px 0 0;padding:0;max-height:260px;overflow:auto}.res button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;border:0;border-bottom:1px solid var(--linea);background:none;padding:11px 2px;min-height:44px}.res button:hover{color:var(--luz)}.res small{color:var(--rosa);font-size:14px;white-space:nowrap}
+.idi{display:flex;align-items:center;gap:4px;margin-top:0;font-size:14px;color:var(--rosa)}.idi button{border:0;background:none;min-width:44px;min-height:44px;font-weight:600}.idi [aria-pressed=true]{color:var(--papel);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+/* stock */
+#stock{background:var(--piedra);color:var(--tinta);color-scheme:light}#stock .g{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:40px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:600;text-align:left;padding:8px 6px;border-bottom:2px solid var(--tinta)}td{padding:4px 6px;border-bottom:1px solid #bfb2a5}td button{border:0;background:none;text-align:left;padding:8px 0;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:#a88f85;text-underline-offset:4px}td button:hover{text-decoration-color:currentColor}.n{text-align:right}td.n{font-size:1.2rem;font-weight:700}.mal{color:#a31233;font-weight:700}
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cl b{display:block;font:400 clamp(2.6rem,5vw,4rem)/1 Gloock,Georgia,serif}.cl span,.nota{font-size:15px;color:#5f4a45}#log{list-style:none;margin:12px 0 0;padding:0}#log li{padding:10px 0;border-bottom:1px solid #bfb2a5}#log time{color:#5f4a45;margin-right:10px;font-variant-numeric:tabular-nums}
+/* cómo */
+#como{background:var(--hondo)}#como svg{display:block;width:100%;height:auto;margin-top:36px}#como .t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:36px}#como p,#uso p,#piloto p{color:var(--rosa)}
+#uso article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px 48px;padding:30px 0;border-top:1px solid var(--linea)}#uso article:first-of-type{margin-top:40px}#uso article p{margin:0}#uso h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+#piloto{background:#6d1730}#piloto p{color:#f6dcd9}#piloto .fila{margin-top:28px}
+footer{background:var(--hondo);color:var(--rosa);font-size:15px;padding:32px max(20px,5vw)}footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}footer p{margin:0}
+@media(max-width:920px){header nav a:not(:last-child){display:none}#demo{display:block}.intro,.ficha{padding-inline:20px}.intro{padding-top:24px;padding-bottom:18px}.esc{height:clamp(380px,56vw,520px);min-height:0}#stock .g,#como .t,#uso article{grid-template-columns:minmax(0,1fr)}#como .d{overflow-x:auto}#como svg{min-width:680px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><a class="nom" href="https://auralixstudio.com">Auralix Smart Winery</a>
+<nav aria-label="Secciones"><a href="#stock">Stock</a><a href="#como">Cómo funciona</a><a href="#uso">En tu bodega</a><a href="#piloto">Contacto</a></nav></header>
+<main>
+<section id="demo" aria-label="Demo de la cava">
+<div class="intro"><h1>Buscás un vino y la cava te lo muestra</h1><p>Probalo: escribí, elegí un recorrido o tocá una botella.</p>
+<label class="bus"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input id="q" type="search" placeholder="Malbec, Cafayate, asado…" aria-label="Buscar un vino" autocomplete="off"></label>
+<div class="rec" id="rec" role="group" aria-label="Recorridos de luz"></div></div>
+<div class="marco"><div class="cual" id="cual" role="group" aria-label="Elegir cava"><button type="button" data-e="priv">Cava privada</button><button type="button" data-e="sala">Sala de degustación</button></div><div class="esc" id="esc"><div class="caja" id="caja"><div class="st" id="st"><canvas id="cv" width="1344" height="756" role="img" aria-label="Cava de vinos: se iluminan los huecos del vino elegido"></canvas><div class="tab" id="tab" aria-hidden="true"></div></div></div></div></div>
+<div class="ficha"><div id="fi"></div><div class="av" id="av" role="status"></div><div class="idi" id="idi" role="group" aria-label="Idioma del visitante"><span>Idioma del visitante</span></div></div>
+</section>
+
+<section id="stock" class="band"><div class="w"><h2>El stock se cuenta solo</h2><p>Cada hueco sabe si tiene una botella. Cuando alguien saca una, se descuenta sin anotar nada. Probá sacar botellas arriba y mirá cómo cambia.</p>
+<div class="g"><table><thead><tr><th>Vino</th><th class="n">Quedan</th><th class="n">Mínimo</th><th>Estado</th></tr></thead><tbody id="tb"></tbody></table>
+<div><div class="cl"><div><b>14 °C</b><span>Temperatura de la cava</span></div><div><b>66 %</b><span>Humedad</span></div></div><p class="nota">Si algo se sale del rango que elijas, te llega un aviso al celular.</p><h3 style="margin-top:36px">Movimientos</h3><ul id="log"></ul></div></div>
+<p class="nota" style="margin-top:28px">Bodega, vinos y mediciones de ejemplo.</p></div></section>
+
+<section id="como" class="band"><div class="w"><h2>Tu cava sigue siendo la misma</h2><p>Sumamos una luz y un sensor debajo de cada botella, sobre la estantería que ya tenés.</p>
+<div class="d"><svg viewBox="0 0 1100 370" role="img" aria-label="Cada hueco tiene una luz y un sensor bajo la botella, conectados a un controlador que habla con la tablet" font-family="Instrument Sans,sans-serif" font-size="19" fill="#f3e9df">
+<defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#ff3b34" stop-opacity=".08"/><stop offset="1" stop-color="#ff3b34" stop-opacity=".9"/></linearGradient><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#7f8f5c"/><stop offset=".45" stop-color="#34401f"/><stop offset="1" stop-color="#151b0c"/></linearGradient></defs>
+<path fill="#7a4a2b" d="M20 40h450v26H20zM20 270h450v28H20z"/><path fill="#94603a" d="M20 40h450v7H20zM20 270h450v7H20z"/><path fill="#1a0c08" d="M20 66h450v204H20z"/><path fill="url(#g1)" d="M30 66h430l-30 196H60z"/><path fill="#ffb3ab" d="M50 262h82v8H50zM218 262h212v8H218z"/>
+<path fill="url(#g2)" d="M52 168q0-14 14-14h206c34 0 42 26 74 28h84v36h-84c-32 2-40 28-74 28H66q-14 0-14-14z"/><path fill="#5d1226" d="M372 181h62v38h-62z"/><path fill="#f3e9df" d="M112 154h116v92H112z"/><path fill="#5d1226" d="M132 182h76v5h-76zM132 197h50v4h-50z"/><path fill="#fff" opacity=".28" d="M66 162h200v6H66z"/>
+<rect x="142" y="250" width="66" height="20" rx="3" fill="#35d6e8"/><path fill="#35d6e8" d="M158 246h34v6h-34z"/>
+<g fill="none" stroke="#d9b5b3" stroke-width="2.5"><path d="M430 266h80v-100h100M175 270v60h365v-110h70"/><path stroke-dasharray="3 9" stroke-linecap="round" d="M742 190h108"/></g>
+<rect x="610" y="130" width="132" height="122" rx="8" fill="#5d1226"/><rect x="634" y="154" width="84" height="56" rx="4" fill="#24070f"/><circle cx="646" cy="231" r="5" fill="#35d6e8"/><circle cx="664" cy="231" r="5" fill="#ff3b34"/>
+<rect x="850" y="98" width="230" height="170" rx="14" fill="#0d0a0a"/><rect x="862" y="110" width="206" height="146" rx="5" fill="#3a0d1b"/><text x="880" y="150" font-family="Gloock,serif" font-size="25">Malbec 2019</text><text x="880" y="178" fill="#d9b5b3" font-size="16">Quedan 6 botellas</text><text x="1050" y="236" text-anchor="end" fill="#ff3b34" font-size="30" font-weight="700">C5</text>
+<text x="300" y="318">Tira de luz</text><text x="20" y="348">Sensor de botella</text><text x="676" y="286" text-anchor="middle">Controlador</text><text x="965" y="302" text-anchor="middle">Tablet o celular</text></svg></div>
+<div class="t"><div><h3>No se cambia el mueble</h3><p>Relevamos tu estantería y adaptamos las luces a su medida.</p></div><div><h3>Anda sin internet</h3><p>El sistema vive en la red de la bodega. Internet solo hace falta para los avisos y para verlo desde afuera.</p></div><div><h3>Luz solo cuando hace falta</h3><p>Usamos LED, que casi no emite ultravioleta, y los huecos se apagan después de la búsqueda.</p></div></div></div></section>
+
+<section id="uso" class="band"><div class="w"><h2>Tres lugares de la bodega donde luce</h2>
+<article><h3>Sala de degustación</h3><p>El visitante elige en la tablet y ve encenderse su botella, con el varietal, la altura y el maridaje. En español, inglés o portugués. El guía puede armar recorridos de luz para cada visita.</p></article>
+<article><h3>Cava histórica</h3><p>Cada añada con su lugar, cuántas botellas quedan y el clima vigilado todo el día.</p></article>
+<article><h3>Cava de socios</h3><p>Si guardás botellas de tus clientes, cada uno puede ver las suyas desde el celular.</p></article></div></section>
+
+<section id="piloto" class="band"><div class="w"><h2>Buscamos la primera bodega</h2><p>Estamos armando el primer módulo y queremos instalarlo en una bodega de Córdoba, Salta o Mendoza que reciba visitas. La primera tiene precio de lanzamiento, a cambio de poder filmar y contar el proyecto.</p><p>El costo depende de la cantidad de huecos. Contanos cómo es tu cava y te pasamos un presupuesto.</p><div class="fila"><a class="b p" href="https://wa.me/5493517892061?text=Hola%2C%20tengo%20una%20bodega%20y%20quiero%20saber%20m%C3%A1s%20sobre%20Auralix%20Smart%20Winery.">Escribir por WhatsApp</a><a class="b" style="border-color:#c98a98" href="#demo">Volver a la demo</a></div></div></section>
+</main>
+<footer><div class="w"><p>Auralix Smart Winery, cava inteligente para bodegas. Córdoba, Argentina.</p><p>La imagen de la cava es una representación del producto.</p></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* vinos de ejemplo: nombre, año, uva, zona, altura, tipo, maridaje, listo ahora, cantidad, mínimo */
+const V=[['Malbec de altura',2021,'Malbec','Cafayate, Salta',1750,'t',['asado','quesos'],1,9,6],['Malbec Reserva',2019,'Malbec','Valle de Uco, Mendoza',1200,'t',['asado','cordero'],1,8,6],['Gran Malbec',2017,'Malbec','Valle de Uco, Mendoza',1350,'t',['cordero','quesos'],1,4,6],['Torrontés',2025,'Torrontés','Cafayate, Salta',1700,'b',['empanadas','picante'],1,9,8],['Torrontés tardío',2023,'Torrontés','Cafayate, Salta',1700,'b',['postres','quesos'],1,5,4],['Tannat',2020,'Tannat','Cafayate, Salta',1800,'t',['asado','guisos'],0,7,5],['Cabernet Sauvignon',2020,'Cabernet Sauvignon','Luján de Cuyo, Mendoza',950,'t',['asado','guisos'],0,8,6],['Cabernet Franc',2021,'Cabernet Franc','Valle de Uco, Mendoza',1150,'t',['cordero','guisos'],1,7,5],['Chardonnay',2024,'Chardonnay','Valle de Uco, Mendoza',1300,'b',['pescado','pastas'],1,8,6],['Rosado de Malbec',2025,'Malbec','Calamuchita, Córdoba',900,'r',['empanadas','pescado'],1,6,4],['Merlot serrano',2022,'Merlot','Traslasierra, Córdoba',950,'t',['pastas','quesos'],1,6,5],['Isabella',2024,'Isabella','Colonia Caroya, Córdoba',500,'t',['quesos','pastas'],1,6,8]].map((a,i)=>({i,n:a[0],y:a[1],u:a[2],z:a[3],h:a[4],t:a[5],m:a[6],l:a[7],c:a[8],k:a[9]}));
+const T={es:{t:'Tinto',b:'Blanco',r:'Rosado',va:'Va con',or:'Origen',al:'Altura',lu:'Está en',hay:'Quedan',bot:n=>n==1?'1 botella':n+' botellas',el:'Elegí un vino',eli:'y mirá la cava',vs:'vinos encendidos'},en:{t:'Red',b:'White',r:'Rosé',va:'Pairs with',or:'Origin',al:'Altitude',lu:'Slot',hay:'In stock',bot:n=>n==1?'1 bottle':n+' bottles',el:'Choose a wine',eli:'and watch the cellar',vs:'wines lit'},pt:{t:'Tinto',b:'Branco',r:'Rosé',va:'Combina com',or:'Origem',al:'Altitude',lu:'Está em',hay:'Restam',bot:n=>n==1?'1 garrafa':n+' garrafas',el:'Escolha um vinho',eli:'e olhe a adega',vs:'vinhos acesos'}};
+const M={asado:['barbecue','churrasco'],quesos:['cheese','queijos'],cordero:['lamb','cordeiro'],empanadas:['empanadas','empanadas'],picante:['spicy food','comida picante'],postres:['desserts','sobremesas'],guisos:['stews','ensopados'],pescado:['fish','peixe'],pastas:['pasta','massas']};
+let lg='es';const mar=v=>v.m.map(m=>lg=='es'?m:M[m][lg=='en'?0:1]).join(', ');
+const REC=[['Malbec de altura',v=>v.u=='Malbec'&&v.h>=1200],['Para un asado',v=>v.m.includes('asado')],['Blancos y rosados',v=>v.t!='t'],['De Córdoba',v=>v.z.includes('Córdoba')]];
+/* grilla medida sobre la foto */
+const CX=[[248,294],[303,351],[360,409],[418.5,472],[481.5,538.5],[548.5,609],[620,682.5],[693,758],[769.5,837.5],[849.5,922],[934,1010],[1023,1106],[1121,1210],[1225,1320]];
+const SH=[[80,87,-.131,-.128],[152.5,160,-.094,-.089],[227,234,-.06,-.0545],[299,306,-.0234,-.0178],[373,381,.0093,.015],[446,455,.0458,.0505],[520,528,.0724,.081],[593,601,.109,.118],[669,677,.147,.165]];
+const top=(s,x)=>s[0]+s[2]*(x-250),bot=(s,x)=>s[1]+s[3]*(x-250);
+const DISP=[14,14,14,9,9,9,6,6],SA=[];let C;
+DISP.forEach((n,r)=>{const cs=[...Array(n).keys()];if(r==3)cs.push(12,13);cs.forEach(c=>{const[l,d]=CX[c],w=d-l,f=c/13,rx=12.5+13.5*f,ry=15+10*f,x=l+w*(.66-.16*f);SA.push({id:'ABCDEFGH'[r]+(c+1),p:[[l,bot(SH[r],l)],[d,bot(SH[r],d)],[d,top(SH[r+1],d)],[l,top(SH[r+1],l)]],x,y:top(SH[r+1],x)-ry*1.1,rx,ry,on:0,go:0,at:0,lleno:true})})});
+/* cava privada: medidas sobre su foto (la imagen empieza en y=200) */
+const PR=[];{const Y=200,n={},pon=(k,p,x,y,rx,ry)=>{n[k]=(n[k]||0)+1;PR.push({id:k+n[k],p:p.map(q=>[q[0],q[1]-Y]),x,y:y-Y,rx,ry,on:0,go:0,at:0,lleno:true})},rec=(k,c,f,cx,cy,rad)=>pon(k,[[c[0],f[0]],[c[1],f[0]],[c[1],f[1]],[c[0],f[1]]],cx,cy,rad,rad);
+const pared=(k,X,T)=>{const a=X[0],z=X[X.length-1],yy=(t,x)=>t[0]+(t[1]-t[0])*(x-a)/(z-a);for(let j=0;j<4;j++)for(let i=0;i<X.length-1;i++){const l=X[i],d=X[i+1],m=(l+d)/2;pon(k,[[l,yy(T[j],l)],[d,yy(T[j],d)],[d,yy(T[j+1],d)],[l,yy(T[j+1],l)]],m,yy(T[j],m)+9,3.6,4.8)}};
+pared('A',[127,135,145,154,163.5,172.5,181,189],[[408,441],[443,470],[480,497],[514,526],[548,552]]);
+const FM=[[491,517,504],[517,544,531],[544,572,558],[572,601,588],[601,623,614]],FB=[[643,666,657],[669,691,682],[694,708,704],[710,729,722],[732,753,746],[757,778,771],[782,805,797]];
+FM.forEach(f=>[[211,231,220.5],[231,250,241],[250,267,257.5],[267,289,279]].forEach(c=>rec('B',c,f,c[2],f[2],8.5)));
+FB.forEach((f,j)=>[[211,231,220.5],[234,249,241],[251,266,257],[269,288,278]].forEach(c=>rec('B',c,f,c[2],f[2],j==2?5:6.8)));
+FM.forEach(f=>[[537,560,547.5],[560,585,574],[585,609,599.5]].forEach(c=>rec('C',c,f,c[2],f[2],8.5)));
+FB.forEach((f,j)=>[[538,560,547.5],[563,586,573],[589,609,599]].slice(j?j>1?2:1:0).forEach(c=>rec('C',c,f,c[2],f[2],j==2?5:6.8)));
+pared('D',[632,641.5,650,659,669,679.5,691.5,702],[[441,408],[471,444],[499,479],[527,515],[552,548]])}
+function reparte(C,n){const o=C.map((_,i)=>i);let s=7;for(let i=o.length-1;i>0;i--){s=(s*1103515245+12345)%2147483648;const j=s%(i+1);[o[i],o[j]]=[o[j],o[i]]}let k=0;V.forEach((v,i)=>{for(let j=0;j<n[i]&&k<o.length;j++)C[o[k++]].v=v})}
+reparte(SA,V.map(v=>v.c));reparte(PR,[14,13,4,14,9,11,12,10,12,9,14,7]);
+const ES={priv:{C:PR,w:831,h:690,k:2,u:.5,f:'privada',c:.62,z:1.45,q:[[347,443.5],[457.5,443.5],[461.5,524],[343,524]]},sala:{C:SA,w:1344,h:756,k:1,u:1,f:'cava',c:0,z:1,q:[[922,361],[1120,362.5],[1075,537.5],[872.5,516]]}};
+let E=ES.priv;C=E.C;
+const de=v=>C.filter(c=>c.lleno&&c.v==v);
+let sel=[],foco=null,guia=null,rec=-1,raf=0,ini=true;
+/* luz */
+const x=$('#cv').getContext('2d'),pol=c=>{x.beginPath();c.p.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath()};
+function pinta(){const u=E.u;x.setTransform(E.k,0,0,E.k,0,0);x.clearRect(0,0,E.w,E.h);for(const c of C){const[l,t]=c.p[0],[d]=c.p[1],b=c.p[3][1],a=c.on;
+ if(!c.lleno){x.save();pol(c);const g=x.createLinearGradient(l,0,d,0);g.addColorStop(0,'#24170e');g.addColorStop(.26,'#1a110a');g.addColorStop(.3,'#0d0805');g.addColorStop(1,'#0a0604');x.fillStyle=g;x.fill();x.restore()}
+ if(a<.01)continue;const col=c==guia?'70,220,240':'255,34,30',cl=c==guia?'210,250,255':'255,150,140';
+ x.save();pol(c);x.clip();
+ /* fondo del hueco, sin tapar la botella */
+ x.save();if(c.lleno){x.beginPath();x.rect(l-2,t-20,d-l+4,b-t+40);x.ellipse(c.x,c.y,c.rx,c.ry,0,0,7);x.clip('evenodd')}
+ let g=x.createLinearGradient(0,t,0,b);g.addColorStop(0,`rgba(${col},${.22*a})`);g.addColorStop(.5,`rgba(${col},${.5*a})`);g.addColorStop(1,`rgba(${col},${.98*a})`);x.fillStyle=g;x.fillRect(l,Math.min(t,c.p[1][1])-2,d-l,b-t+30);
+ g=x.createLinearGradient(l,0,d,0);g.addColorStop(0,`rgba(40,16,4,${.5*a})`);g.addColorStop(.28,`rgba(40,16,4,${.12*a})`);g.addColorStop(1,`rgba(40,16,4,${.3*a})`);x.fillStyle=g;x.fillRect(l,t-20,d-l,b-t+50);x.restore();
+ if(c.lleno){x.globalCompositeOperation='lighter';g=x.createRadialGradient(c.x,c.y+c.ry*.35,1,c.x,c.y,c.ry);const v=c.v.t=='t'?'190,18,26':c.v.t=='b'?'205,70,48':'225,60,62';g.addColorStop(0,`rgba(${v},${.75*a})`);g.addColorStop(1,`rgba(${v},${.2*a})`);x.fillStyle=g;x.beginPath();x.ellipse(c.x,c.y,c.rx,c.ry,0,0,7);x.fill();x.lineWidth=1.6*u;x.strokeStyle=`rgba(${cl},${.7*a})`;x.beginPath();x.ellipse(c.x,c.y,c.rx-u,c.ry-u,0,.15,3);x.stroke();x.globalCompositeOperation='source-over'}
+ /* tira led */
+ x.restore();x.strokeStyle=`rgba(${cl},${a})`;x.lineWidth=3*u;x.beginPath();x.moveTo(l+u,b+2*u);x.lineTo(d-u,c.p[2][1]+2*u);x.stroke();
+ /* resplandor sobre la madera */
+ x.save();x.globalCompositeOperation='screen';const mx=(l+d)/2,my=(t+b)/2,R=(d-l)*(u<1?2.3:1.15);g=x.createRadialGradient(mx,my,(d-l)*.35,mx,my,R);g.addColorStop(0,`rgba(${col},${(u<1?.5:.3)*a})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(mx-R,my-R,2*R,2*R);x.restore()}}
+function anda(t){let s=false;for(const c of C){if(c.on!=c.go){if(t>=c.at){const d=c.go-c.on;c.on=Math.abs(d)<.02||RM?c.go:c.on+d*.13}s=s||c.on!=c.go}}pinta();raf=s?requestAnimationFrame(anda):0}
+function luces(){const now=performance.now();let k=0;for(const c of C){const m=c.lleno&&sel.includes(c.v),g=c==guia?1:guia?0:!m?0:foco&&c!=foco?.66:1;if(ini)c.on=c.go=g;if(g!=c.go){c.go=g;c.at=now+(g&&!RM?k++*28:0)}}if(ini){ini=false;pinta()}else if(!raf)raf=requestAnimationFrame(anda)}
+/* escena: tamaño y paneo */
+const esc=$('#esc');let ez=1;
+function mide(){const h=esc.clientHeight,w=esc.clientWidth;ez=Math.max(h/E.h,w/E.w)*(innerWidth<=920?E.z:1);$('#st').style.transform=`scale(${ez})`;$('#caja').style.cssText=`width:${E.w*ez}px;height:${E.h*ez}px`;mira(false)}
+function mira(s=true){const p=foco||guia||(sel.length==1&&de(sel[0])[0]),w=esc.clientWidth,h=esc.clientHeight,ch=innerWidth<=920;let l=E.w*ez-w,t=(E.h*ez-h)*E.c;if(ch){l=p?p.x*ez-w/2:E==ES.sala?l*.45:l/2;if(p&&E==ES.priv)t=p.y*ez-h/2}esc.scrollTo({left:l,top:t,behavior:s&&!RM?'smooth':'auto'})}
+/* pantalla de la tablet, en perspectiva */
+function tablet(){const W=400,H=300,s=[[0,0],[W,0],[W,H],[0,H]],d=E.q,A=[];s.forEach(([X,Y],i)=>{const[u,v]=d[i];A.push([X,Y,1,0,0,0,-u*X,-u*Y,u],[0,0,0,X,Y,1,-v*X,-v*Y,v])});for(let i=0;i<8;i++){let p=i;for(let r=i;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];for(let r=0;r<8;r++)if(r!=i){const f=A[r][i]/A[i][i];for(let c=i;c<9;c++)A[r][c]-=f*A[i][c]}}const h=A.map((r,i)=>r[8]/r[i]);$('#tab').style.transform=`matrix3d(${[h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1]})`}
+function escena(k){E=ES[k];C=E.C;const c=$('#cv'),st=$('#st');c.width=E.w*E.k;c.height=E.h*E.k;st.style.width=E.w+'px';st.style.height=E.h+'px';st.style.backgroundImage=`url(img/${E.f}.jpg)`;st.className='st '+k;document.querySelectorAll('#cual button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e==k));tablet();ini=true;C.forEach(c=>c.on=c.go=0);foco=sel.length==1?de(sel[0])[0]||null:null;$('#av').textContent='';dib();mide()}
+$('#cual').onclick=e=>{if(e.target.dataset.e&&!guia)escena(e.target.dataset.e)};
+/* textos */
+const nom=v=>v.n+' '+v.y;
+function dib(){const t=T[lg],F=$('#fi');$('#rec').innerHTML=REC.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${i==rec}">${r[0]}</button>`).join('');
+ if(sel.length==1){const v=sel[0],n=de(v).length,vac=C.find(c=>!c.lleno&&c.v==v);F.innerHTML=`<h2>${nom(v)}</h2><dl><dt>${t[v.t]}</dt><dd>${v.u}</dd><dt>${t.or}</dt><dd>${v.z}, ${v.h.toLocaleString(lg=='en'?'en-US':'es-AR')} m</dd><dt>${t.va}</dt><dd>${mar(v)}</dd><dt>${t.hay}</dt><dd>${t.bot(n)}${foco?`, ${t.lu.toLowerCase()} ${foco.id}`:''}</dd></dl><div class="fila"><button class="b p" id="sacar" ${n&&!guia?'':'disabled'}>Sacar una botella</button><button class="b" id="guardar" ${vac&&!guia?'':'disabled'}>Guardar una</button></div>`;
+  $('#tab').innerHTML=`<b>${nom(v)}</b><span>${v.z}</span><span>${t.va} ${mar(v)}</span><i>${(guia||foco||{id:''}).id}</i>`}
+ else{F.innerHTML=sel.length?`<h2>${sel.length} ${t.vs}</h2><ul class="res">${sel.map(v=>`<li><button type="button" data-v="${v.i}">${nom(v)}<small>${t.bot(de(v).length)}</small></button></li>`).join('')}</ul>`:'<h2>No encontramos ese vino</h2><p>Probá con una uva, una zona o una comida.</p>';$('#tab').innerHTML=sel.length?`<b>${sel.length} ${t.vs}</b><span>${sel.slice(0,3).map(nom).join('<br>')}</span>`:`<b>${t.el}</b><span>${t.eli}</span>`}
+ $('#tb').innerHTML=V.map(v=>{const n=de(v).length;return`<tr><td><button type="button" data-v="${v.i}">${nom(v)}</button></td><td class="n">${n}</td><td class="n" style="font-weight:400;font-size:1rem">${v.k}</td><td class="${n<v.k?'mal':''}">${n<v.k?'Reponer':'Bien'}</td></tr>`}).join('');
+ document.querySelectorAll('#idi button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lg));luces()}
+const elige=(s,f=null)=>{if(guia)return;sel=s;foco=s.length==1?f||de(s[0])[0]||null:null;$('#av').textContent='';dib();mira()};
+const L=[];function anota(m){const h=new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});L.unshift([h,m]);L.length=Math.min(L.length,6);$('#log').innerHTML=L.map(l=>`<li><time>${l[0]}</time>${l[1]}</li>`).join('')}
+$('#log').innerHTML='<li>Todavía no hubo movimientos. Sacá una botella en la demo.</li>';
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+$('#q').oninput=e=>{const q=nz(e.target.value).split(/\s+/).filter(Boolean);rec=-1;elige(q.length?V.filter(v=>{const s=nz([v.n,v.y,v.u,v.z,T.es[v.t],...v.m].join(' '));return q.every(w=>s.includes(w))}):[V[1]])};
+$('#rec').onclick=e=>{const r=e.target.dataset.r;if(r==null||guia)return;rec=+r;$('#q').value='';elige(V.filter(REC[r][1]))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){rec=-1;elige([V[b.dataset.v]]);if(b.closest('#stock'))$('#demo').scrollIntoView()}});
+$('#fi').onclick=e=>{const v=sel[0];if(e.target.id=='sacar'){const c=foco;c.lleno=false;c.on=0;foco=de(v)[0]||null;anota(`Salió ${nom(v)} del hueco ${c.id}`);dib();$('#av').textContent=`El hueco ${c.id} quedó vacío y el stock se actualizó.`}
+ if(e.target.id=='guardar'){guia=C.find(c=>!c.lleno&&c.v==v);const g=guia;dib();mira();$('#av').textContent=`Guardala en ${g.id}, donde está la luz celeste.`;setTimeout(()=>{g.lleno=true;guia=null;foco=g;g.on=0;g.go=0;anota(`Entró ${nom(v)} al hueco ${g.id}`);dib();$('#av').textContent=`Listo, ${g.id} ya tiene su botella.`},2200)}};
+$('#cv').onclick=e=>{const R=$('#cv').getBoundingClientRect(),X=(e.clientX-R.left)/ez,Y=(e.clientY-R.top)/ez,c=C.find(c=>{const[l,t]=c.p[0],[d,t2]=c.p[1],k=(X-l)/(d-l);return X>=l&&X<=d&&Y>=t+(t2-t)*k&&Y<=c.p[3][1]+(c.p[2][1]-c.p[3][1])*k});if(!c)return;if(c.lleno){rec=-1;$('#q').value='';elige([c.v],c)}else $('#av').textContent=`El hueco ${c.id} está vacío.`};
+$('#idi').insertAdjacentHTML('beforeend',['es','en','pt'].map(l=>`<button type="button" data-l="${l}">${l.toUpperCase()}</button>`).join(''));$('#idi').onclick=e=>{if(e.target.dataset.l){lg=e.target.dataset.l;dib()}};
+const ro=new ResizeObserver(mide);sel=[V[1]];escena('priv');ro.observe(esc);
+}
+</script>
+</body>
+</html>
