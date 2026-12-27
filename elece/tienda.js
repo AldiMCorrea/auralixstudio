@@ -1,0 +1,140 @@
+// Elecé: catálogo, ficha, probador de remeras, carrito y pedido por WhatsApp
+const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const plata = n => '$' + n.toLocaleString('es-AR'), llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), porId = Object.fromEntries(TAPAS.map(t => [t.id, t]));
+const waUrl = t => `https://wa.me/${TELEFONO}?text=${encodeURIComponent(t)}`, CONS = 'A consultar';
+$$('[data-wa]').forEach(a => { a.href = waUrl(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+const abrir = d => { $$('dialog[open]').forEach(x => x !== d && x.close()); if (!d.open) d.showModal(); d.scrollTop = 0; };
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.cerrar')) d.close(); }));
+
+// Catálogo
+let col = 'todas';
+$('.chips').innerHTML = [['todas', 'Todas'], ...Object.entries(COLEC)].map(([k, n]) => `<button type="button" data-c="${k}">${n}</button>`).join('');
+const desde = t => t.c === 'ped' ? PRECIO.pediatrico ? plata(PRECIO.pediatrico) : 'Precio a consultar' : 'Desde ' + plata(PRECIO.semana);
+function pintar() {
+  const q = llano($('#q').value.trim()).split(/\s+/).filter(Boolean).map(x => x.length > 4 ? x.replace(/s$/, '') : x);
+  const l = TAPAS.filter(t => !t.oculto && (col === 'todas' || t.c === col) && q.every(x => llano(`${t.n} ${t.d} ${COLEC[t.c]} ${t.c === 'ped' ? 'cuaderno pediatrico bebe' : 'agenda cuaderno'}`).includes(x)));
+  $$('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === col));
+  $('#grilla').innerHTML = l.map(t => `<button type="button" class="tapa${t.agotado ? ' no' : ''}" data-ver="${t.id}"><img src="${t.img}" width="800" height="1000" loading="lazy" alt=""><span class="et vidrio"><strong>${t.n}</strong><small>${t.agotado ? 'Sin stock' : desde(t)}</small></span></button>`).join('');
+  $('#nada').hidden = l.length > 0;
+  $$('[data-p]').forEach(b => b.textContent = plata(PRECIO[b.dataset.p]));
+}
+const ponerCol = c => { col = c; $('#q').value = ''; pintar(); };
+$('.chips').onclick = e => { const c = e.target.dataset.c; if (c) { col = c; pintar(); } };
+$('#q').oninput = () => { if ($('#q').value) col = 'todas'; pintar(); };
+$('#todas').onclick = () => ponerCol('todas');
+$$('[data-col]').forEach(a => a.addEventListener('click', () => ponerCol(a.dataset.col)));
+$('#grilla').onclick = e => { const b = e.target.closest('[data-ver]'); if (b) ver(b.dataset.ver); };
+
+// Ficha: el código del producto guarda lo elegido, por ejemplo ag:oceano:semana:2027:blanca
+const TIPO = { semana: 'Agenda semana a la vista', dia: 'Agenda día por día', cuaderno: 'Cuaderno' }, FECHA = { 2027: 'con fechas 2027', perpetua: 'perpetua, sin fechas' }, RAYA = { liso: 'liso', punteado: 'punteado', rayado: 'rayado', cuadriculado: 'cuadriculado' }, HOJA = { blanca: 'hojas blancas', natural: 'hojas naturales' };
+const radios = (n, t, o) => `<fieldset data-g="${n}"><legend>${t}</legend><div class="op">${o.map(([v, l, x], i) => `<label><input type="radio" name="${n}" value="${v}"${i ? '' : ' checked'}><span>${l}${x ? `<small>${x}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
+const val = n => $(`[name=${n}]:checked`)?.value;
+function ver(id) {
+  const t = porId[id], ped = t.c === 'ped', p = k => PRECIO[k] ? plata(PRECIO[k]) : CONS; let q = 1;
+  $('#fcont').innerHTML = `<img src="${t.img}" width="800" height="1000" alt="${ped ? 'Cuaderno pediátrico' : 'Tapa'} ${t.n}"><div class="fd"><div><h2 id="ft">${t.n}</h2><p>${ped ? 'Cuaderno pediátrico. ' : ''}${t.d}</p></div>${ped ? '' : radios('ft', 'Qué va adentro', [['semana', 'Semana a la vista', p('semana')], ['dia', 'Día por día', p('dia')], ['cuaderno', 'Cuaderno', p('cuaderno')]]) + radios('ff', 'Fechas', [['2027', '2027'], ['perpetua', 'Perpetua']]) + radios('fr', 'Hojas del cuaderno', [['liso', 'Lisas'], ['punteado', 'Punteadas'], ['rayado', 'Rayadas'], ['cuadriculado', 'Cuadriculadas']]) + radios('fh', 'Papel', [['blanca', 'Blanco'], ['natural', 'Natural de caña']])}
+  <label class="campo">${ped ? 'Nombre para la tapa (opcional)' : 'Nombre o frase para la tapa (opcional)'}<input id="fx" maxlength="80" autocomplete="off"></label><p class="fp" id="fpr" aria-live="polite"></p><div class="comprar"><div class="cant"><button type="button" data-q="-1" aria-label="Quitar uno">−</button><span id="fq">1</span><button type="button" data-q="1" aria-label="Sumar uno">+</button></div><button type="button" class="boton" id="fa"${t.agotado ? ' disabled' : ''}>${t.agotado ? 'Sin stock' : 'Agregar al carrito'}</button></div></div>`;
+  const cod = () => ped ? `pe:${id}` : val('ft') === 'cuaderno' ? `cu:${id}:${val('fr')}:${val('fh')}` : `ag:${id}:${val('ft')}:${val('ff')}:${val('fh')}`;
+  const act = () => { if (!ped) { const c = val('ft') === 'cuaderno'; $('[data-g=ff]').hidden = c; $('[data-g=fr]').hidden = !c; } const pr = datosDe(cod()).precio; $('#fpr').textContent = pr ? plata(pr * q) : 'Te pasamos el precio por WhatsApp'; $('#fq').textContent = q; };
+  $('#fcont').onchange = act; $$('[data-q]', $('#fcont')).forEach(b => b.onclick = () => { q = Math.max(1, Math.min(99, q + +b.dataset.q)); act(); });
+  $('#fa').onclick = () => agregar(cod(), q, $('#fx').value.trim()); act(); abrir($('#ficha'));
+}
+
+// Carrito: queda guardado en este navegador
+const IMGEN = (a, b) => `img/enmarcado${b === 'metal' ? '-metal' : a.startsWith('foto') ? '-' + a : ''}.webp`;
+const MARCO = { original: 'título original', copia: 'copia de título', foto: 'foto', fotos: 'varias fotos' }, ESTILO = { flores: 'con flores secas', metal: 'marco metálico, sin flores' };
+const CLAVE = 'elece-carrito', tiene = (o, k) => Object.hasOwn(o, k); let carro = [];
+const remeras = () => carro.filter(x => x.id.startsWith('re:')).reduce((s, x) => s + x.c, 0);
+function datosDe(id, nrem = remeras()) {
+  const [k, a, b, c, d] = String(id).split(':'), t = tiene(porId, a) ? porId[a] : null;
+  if (k === 're') return ['negra', 'blanca'].includes(a) ? { n: 'Remera ' + a, det: '', precio: nrem >= MINREM ? PRECIO.remera : null, img: `img/remera-${a}.webp`, r: 1 } : null;
+  if (k === 'en') return tiene(MARCO, a) && tiene(ESTILO, b) ? { n: 'Enmarcado de ' + MARCO[a], det: ESTILO[b], precio: PRECIO.enmarcado, img: IMGEN(a, b) } : null;
+  if (!t || t.oculto) return null;
+  if (k === 'pe') return t.c === 'ped' ? { n: 'Cuaderno pediátrico', det: t.n, precio: PRECIO.pediatrico, img: t.img } : null;
+  if (t.c === 'ped') return null;
+  if (k === 'ag') return (b === 'semana' || b === 'dia') && tiene(FECHA, c) && tiene(HOJA, d) ? { n: TIPO[b], det: `${t.n}, ${FECHA[c]}, ${HOJA[d]}`, precio: PRECIO[b], img: t.img } : null;
+  return k === 'cu' && tiene(RAYA, b) && tiene(HOJA, c) ? { n: 'Cuaderno A5 ' + RAYA[b], det: `${t.n}, ${HOJA[c]}`, precio: PRECIO.cuaderno, img: t.img } : null;
+}
+try { carro = JSON.parse(localStorage.getItem(CLAVE) || '[]').filter(x => datosDe(x.id) && x.c > 0).map(x => ({ id: x.id, c: Math.min(999, Math.floor(x.c)), x: String(x.x || '').slice(0, 160) })); } catch { carro = []; }
+const suma = () => carro.reduce((s, x) => s + (datosDe(x.id).precio || 0) * x.c, 0), falta = () => carro.some(x => !datosDe(x.id).precio);
+function agregar(id, c, x = '') { const y = carro.find(z => z.id === id && z.x === x); y ? y.c = Math.min(999, y.c + c) : carro.push({ id, c, x }); pintarCarro(); abrir($('#carrito')); }
+function pintarCarro() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(carro)); } catch {}
+  const n = carro.reduce((s, x) => s + x.c, 0), r = remeras(); $$('.cuenta').forEach(e => e.textContent = n);
+  $('#items').innerHTML = carro.map((x, i) => { const p = datosDe(x.id); return `<li><img${p.r ? ' class="r"' : ''} src="${p.img}" width="72" height="90" alt=""><div><strong>${p.n}</strong>${p.det ? `<small>${p.det}</small>` : ''}${x.x ? `<small>${p.r ? 'Estampa' : x.id.startsWith('en:') ? 'Detalles' : 'Personalización'}: ${esc(x.x)}</small>` : ''}<small>${p.precio ? plata(p.precio * x.c) : CONS}</small><div class="cant"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar uno de ${p.n}">−</button><span>${x.c}</span><button type="button" data-i="${i}" data-d="1" aria-label="Sumar uno de ${p.n}">+</button></div><button type="button" class="txt" data-i="${i}" data-d="0" aria-label="Eliminar ${p.n}">Eliminar</button></div></li>`; }).join('');
+  $('#total').textContent = suma() ? plata(suma()) + (falta() ? ' + a consultar' : '') : CONS;
+  $('#aclara').textContent = (r && r < MINREM ? `Con ${MINREM - r} ${MINREM - r === 1 ? 'remera' : 'remeras'} más, salen ${plata(PRECIO.remera)} cada una. ` : '') + 'El total final lo confirmamos por WhatsApp. El envío va aparte.';
+  $('#lleno').hidden = !n; $('#vacio').hidden = !!n; $('#listo').hidden = true;
+}
+$('#items').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i, d = +b.dataset.d; carro[i].c = d ? Math.min(999, carro[i].c + d) : 0; if (carro[i].c < 1) carro.splice(i, 1); pintarCarro(); ($(`#items [data-i="${i}"][data-d="${d}"]`) || $('#carrito .cerrar')).focus(); };
+$$('.abrecarro').forEach(b => b.onclick = () => { pintarCarro(); abrir($('#carrito')); });
+$('[data-ir]').onclick = e => { $('#carrito').close(); $(e.target.dataset.ir).scrollIntoView(); };
+$$('[name=en]').forEach(r => r.onchange = () => { const v = val('en'); $('#donde').hidden = v === 'retiro'; $('#donde span').textContent = v === 'uber' ? 'Dirección en Córdoba' : 'Localidad y provincia'; });
+
+// Enmarcados
+const ALTEN = { metal: 'Título universitario con marco metálico plateado, sin flores, sobre el escritorio de un estudio jurídico', t: 'Título universitario enmarcado entre dos vidrios, rodeado de flores secas violetas y blancas', foto: 'Foto familiar enmarcada entre dos vidrios, rodeada de flores secas violetas', fotos: 'Seis fotos familiares enmarcadas entre dos vidrios, con flores secas amarillas y rosadas' };
+const notaMarco = () => { $('#en').textContent = (PRECIO.enmarcado ? `Desde ${plata(PRECIO.enmarcado)}. ` : 'El precio depende del tamaño y te lo pasamos por WhatsApp. ') + { original: 'Coordinamos con vos la entrega del original.', copia: 'Nos mandás una foto o un escaneo y hacemos la copia reducida.', foto: 'Nos mandás la foto por WhatsApp.', fotos: 'Nos mandás las fotos por WhatsApp.' }[val('eq')]; const metal = val('ef') === 'metal'; $('#ei').src = IMGEN(val('eq'), val('ef')); $('#ei').alt = metal ? ALTEN.metal : ALTEN[val('eq')] || ALTEN.t; };
+$('#fen').onchange = notaMarco; $('#fen').onsubmit = e => { e.preventDefault(); agregar(`en:${val('eq')}:${val('ef')}`, 1, $('#ex').value.trim()); };
+
+// Pedido: lleva número EL-XXXXX. Con el panel conectado también se guarda ahí; si falla, igual sale por WhatsApp
+const api = (ruta, op = {}) => fetch(`${SB}/rest/v1/${ruta}`, { ...op, headers: { apikey: SBKEY, 'Content-Type': 'application/json' } });
+let ultimo = {};
+$('#lleno').onsubmit = e => {
+  e.preventDefault(); const cliente = $('#cn').value.trim(), whatsapp = $('#cw').value.trim(), num = whatsapp.replace(/\D/g, ''), entrega = val('en'), localidad = entrega === 'retiro' ? '' : $('#cl').value.trim(), nota = $('#no').value.trim();
+  const mal = cliente.length < 2 ? ['#cn', 'Escribí tu nombre.'] : num.length < 8 || num.length > 15 ? ['#cw', 'Escribí tu WhatsApp con código de área.'] : entrega !== 'retiro' && localidad.length < 3 ? ['#cl', entrega === 'uber' ? 'Escribí la dirección de entrega.' : 'Escribí tu localidad y provincia.'] : null;
+  $('#cerr').textContent = mal ? mal[1] : ''; if (mal) return $(mal[0]).focus();
+  const p = { cliente, whatsapp, entrega, localidad, nota, items: carro.map(x => ({ id: x.id, cantidad: x.c, detalle: [datosDe(x.id).det, x.x].filter(Boolean).join('. ') })) }, firma = JSON.stringify(p);
+  if (ultimo.firma !== firma) ultimo = { firma, codigo: 'EL-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('') };
+  const este = ultimo;
+  if (SB && !este.ok) { este.ok = true; api('rpc/crear_pedido', { method: 'POST', keepalive: true, body: JSON.stringify({ p: { ...p, codigo: este.codigo } }) }).then(r => { if (!r.ok) este.ok = false; }).catch(() => { este.ok = false; }); }
+  const url = waUrl([`¡Hola Elecé! Quiero hacer este pedido (${este.codigo}):`, '', ...carro.map(x => { const d = datosDe(x.id); return `• ${x.c} x ${d.n}${d.det ? ` (${d.det})` : ''}: ${d.precio ? plata(d.precio) + (x.c > 1 ? ' c/u' : '') : 'precio a consultar'}${x.x ? `\n  ${d.r ? 'Estampa' : x.id.startsWith('en:') ? 'Detalles' : 'Personalización'}: ${x.x}` : ''}`; }), '', suma() ? `Total estimado: ${plata(suma())}${falta() ? ' + lo que está a consultar' : ''}` : 'Total: a consultar', `Entrega: ${entrega === 'retiro' ? 'retiro en Duarte Quirós 609' : entrega === 'uber' ? 'Uber Moto en Córdoba, a ' + localidad : 'Andreani a ' + localidad}`, `Nombre: ${cliente}`, `WhatsApp: ${whatsapp}`, ...(nota ? [`Aclaraciones: ${nota}`] : []), '', '¿Me confirman el total y me pasan los datos para transferir?'].join('\n'));
+  $('#otra').href = url; $('#nped').textContent = este.codigo; window.open(url, '_blank', 'noopener');
+  $('#lleno').hidden = true; $('#listo').hidden = false; $('#carrito').scrollTop = 0; $('#listo h3').focus();
+};
+$('#nuevo').onclick = () => { carro = []; ultimo = {}; $('#no').value = ''; pintarCarro(); $('#carrito').close(); };
+
+// Probador de remeras: todo se dibuja en el navegador
+const TINTAS = [['Rosa', '#f9b9cd'], ['Blanco', '#ffffff'], ['Ciruela', '#7b2460'], ['Negro', '#161214'], ['Dorado', '#e0ad4a'], ['Verde', '#2f7d5b'], ['Azul', '#2f6fb5']], lz = $('#lienzo'), g = lz.getContext('2d'), remera = {}; let logo = null, tocado = false;
+$('#rcol').innerHTML = TINTAS.map(([n, h], i) => `<label title="${n}"><input type="radio" name="rk" value="${h}" aria-label="${n}"${i ? '' : ' checked'}><span style="--k:${h}"></span></label>`).join('');
+function dibujar() {
+  const c = val('rc'), im = remera[c], chica = val('rl') === 'chica', W = lz.width, w = 900, h = w * 690 / (c === 'negra' ? 548 : 554), k = Math.min(1, 930 / h); g.clearRect(0, 0, W, lz.height); if (!im?.naturalWidth) return;
+  const aw = w * k, ah = h * k, x = (W - aw) / 2, y = 24; g.save(); g.shadowColor = '#5a174655'; g.shadowBlur = 46; g.shadowOffsetY = 26; g.drawImage(im, x, y, aw, ah); g.restore();
+  const cx = x + aw * (chica ? .635 : .5), cy = y + ah * (chica ? .3 : .42), mw = aw * (chica ? .15 : .42), mh = ah * (chica ? .12 : .36); g.globalAlpha = .95;
+  if (logo) { const e = Math.min(mw / logo.width, mh / logo.height); g.drawImage(logo, cx - logo.width * e / 2, cy - logo.height * e / 2, logo.width * e, logo.height * e); }
+  else {
+    const pal = $('#rt').value.trim().split(/\s+/).filter(Boolean), L = []; for (const p of pal) L.length && (L.at(-1) + ' ' + p).length <= Math.max(7, Math.ceil(pal.join(' ').length / 3)) ? L[L.length - 1] += ' ' + p : L.push(p);
+    if (L.length) { g.font = '100px Gloock, Georgia, serif'; const t = Math.min(mw / Math.max(...L.map(l => g.measureText(l).width)) * 100, mh / L.length / 1.02, aw * (chica ? .06 : .16)); g.font = `${t}px Gloock, Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = val('rk'); L.forEach((l, i) => g.fillText(l, cx, cy + (i - (L.length - 1) / 2) * t * 1.02)); }
+  }
+  g.globalAlpha = 1;
+}
+for (const c of ['negra', 'blanca']) { remera[c] = new Image(); remera[c].onload = dibujar; remera[c].src = `img/remera-${c}.webp`; }
+document.fonts?.load('100px Gloock').then(dibujar, () => {});
+const cantRem = () => Math.max(1, Math.min(999, parseInt($('#rq').value) || 1));
+const precioRem = () => { const n = cantRem(); $('#rp').textContent = n >= MINREM ? `${n} remeras: ${plata(n * PRECIO.remera)}` : `Desde ${MINREM} unidades salen ${plata(PRECIO.remera)} cada una. Por ${n}, te pasamos el precio por WhatsApp.`; };
+$$('[name=rc]').forEach(r => r.onchange = () => { if (!tocado) $(`[name=rk][value="${r.value === 'negra' ? '#f9b9cd' : '#7b2460'}"]`).checked = true; dibujar(); });
+$$('[name=rl]').forEach(r => r.onchange = dibujar); $('#rcol').onchange = () => { tocado = true; dibujar(); }; $('#rt').oninput = dibujar;
+const NOTA = $('#rn').textContent;
+$('#rf').onchange = e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { if (!i.width) { i.width = i.height = 600; } logo = i; $('#rx').hidden = false; $('#rn').textContent = NOTA; dibujar(); }; i.onerror = () => { $('#rn').textContent = 'No pudimos abrir ese archivo. Probá con un PNG o JPG.'; }; i.src = u; e.target.value = ''; };
+$('#rx').onclick = () => { logo = null; $('#rx').hidden = true; dibujar(); };
+$$('[data-rq]').forEach(b => b.onclick = () => { $('#rq').value = Math.max(1, Math.min(999, cantRem() + +b.dataset.rq)); precioRem(); });
+$('#rq').oninput = precioRem; $('#rq').onblur = () => { $('#rq').value = cantRem(); precioRem(); };
+$('#radd').onclick = () => { const t = $('#rt').value.trim(), l = val('rl') === 'chica' ? 'chica en el pecho' : 'grande al centro'; agregar('re:' + val('rc'), cantRem(), logo ? `mi logo, ${l} (lo mando por WhatsApp)` : t ? `«${t}» en ${TINTAS.find(x => x[1] === val('rk'))[0].toLowerCase()}, ${l}` : 'a definir'); };
+$('#rg').onclick = () => { const c = document.createElement('canvas'); c.width = lz.width; c.height = lz.height; const q = c.getContext('2d'); q.fillStyle = '#f9d5e1'; q.fillRect(0, 0, c.width, c.height); q.drawImage(lz, 0, 0); const a = document.createElement('a'); a.download = 'mi-remera-elece.png'; a.href = c.toDataURL('image/png'); a.click(); };
+
+// Precios y stock del panel: pisan los de datos.js
+if (SB) api('productos?select=id,tipo,precio,estado').then(r => r.ok ? r.json() : []).then(l => { l.forEach(({ id, tipo, precio, estado }) => { if (tipo === 'precio') { if (id in PRECIO) PRECIO[id] = precio; } else if (tiene(porId, id)) { porId[id].agotado = estado === 'agotado'; porId[id].oculto = estado === 'oculto'; } }); carro = carro.filter(x => datosDe(x.id)); pintar(); precioRem(); notaMarco(); pintarCarro(); }).catch(() => {});
+pintar(); precioRem(); notaMarco(); pintarCarro();
+
+// Vidrio líquido: refracción en los bordes. Solo Chromium admite filtros SVG en backdrop-filter; el resto usa el desenfoque del CSS
+(() => {
+  if (!navigator.userAgentData) return;
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.position = 'absolute'; svg.setAttribute('aria-hidden', true); document.body.append(svg);
+  const mapa = (w, h, r, borde) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), d = g.createImageData(w, h);
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) { const px = x + .5 - w / 2, py = y + .5 - h / 2, qx = Math.abs(px) - w / 2 + r, qy = Math.abs(py) - h / 2 + r, mx = Math.max(qx, 0), my = Math.max(qy, 0), l = Math.hypot(mx, my), dentro = -(l + Math.min(Math.max(qx, qy), 0) - r); let nx = 0, ny = 0; if (l > 0) { nx = mx / l * Math.sign(px); ny = my / l * Math.sign(py); } else if (qx > qy) nx = Math.sign(px); else ny = Math.sign(py); const f = Math.max(0, 1 - dentro / borde), k = f * f * 127; d.data[i] = 128 - nx * k; d.data[i + 1] = 128 - ny * k; d.data[i + 2] = 128; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0); return c.toDataURL(); };
+  let n = 0;
+  const lente = el => { const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h || el._t === w + 'x' + h) return; el._t = w + 'x' + h; const id = el._id ||= 'lente' + n++, r = Math.min(parseFloat(getComputedStyle(el).borderRadius) || 0, h / 2, w / 2); $('#' + id)?.remove();
+    const f = document.createElementNS(NS, 'filter'); f.id = id; for (const [k, v] of Object.entries({ x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' })) f.setAttribute(k, v);
+    f.innerHTML = `<feImage href="${mapa(w, h, r, Math.min(34, h / 2))}" x="0" y="0" width="${w}" height="${h}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="${h > 120 ? 6 : 4}" result="b"/><feDisplacementMap in="b" in2="m" scale="${Math.min(90, h * .9)}" xChannelSelector="R" yChannelSelector="G"/>`; svg.append(f); el.style.backdropFilter = `url(#${id}) saturate(1.5)`; };
+  const ro = new ResizeObserver(es => es.forEach(e => lente(e.target))); $$('.cab, .panel, .dock').forEach(e => ro.observe(e));
+})();
