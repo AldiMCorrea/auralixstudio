@@ -1,6 +1,6 @@
 // Catálogo de Elecé. Precios en pesos; null = a consultar. Con el panel conectado, precios y stock salen de la base.
 const TELEFONO = '5493513537473';
-const PRECIO = { semana: 28000, dia: 34000, cuaderno: null, pediatrico: null, remera: 19000, enmarcado: null };
+const PRECIO = { semana: 28000, dia: 34000, cuaderno: null, pediatrico: null, remera: 19000, enmarcado: null, ramo: null, eventos: null, tarjetas: null, stickers: null, fotos: null };
 const MINREM = 10; // la remera vale $19.000 desde 10 unidades
 const COLEC = { magna: 'Magna', pulso: 'Pulso', nova: 'Nova', floral: 'Florales y más', ped: 'Pediátricos' };
 const TAPAS = [

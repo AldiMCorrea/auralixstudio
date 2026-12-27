@@ -6,7 +6,7 @@ const llano = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, 
 const EST = { nuevo: ['Nuevo', 'Nuevos'], esperando_pago: ['Esperando pago', 'Esperando pago'], pagado: ['Pagado', 'Pagados'], enviado: ['Enviado', 'Enviados'], resena_pedida: ['Reseña pedida', 'Reseña pedida'], entregado: ['Entregado', 'Entregados'], cancelado: ['Cancelado', 'Cancelados'] };
 const COBRADO = ['pagado', 'enviado', 'resena_pedida', 'entregado'];
 const TIPOS = { precio: 'Precios', magna: 'Tapas Magna', pulso: 'Tapas Pulso', nova: 'Tapas Nova', floral: 'Tapas florales y más', ped: 'Cuadernos pediátricos' };
-const PRECIOS = [['semana', 'Agenda semana a la vista'], ['dia', 'Agenda día por día'], ['cuaderno', 'Cuaderno A5'], ['pediatrico', 'Cuaderno pediátrico'], ['remera', 'Remera, desde 10 unidades'], ['enmarcado', 'Enmarcado, precio desde']];
+const PRECIOS = [['semana', 'Agenda semana a la vista'], ['dia', 'Agenda día por día'], ['cuaderno', 'Cuaderno A5'], ['pediatrico', 'Cuaderno pediátrico'], ['remera', 'Remera, desde 10 unidades'], ['enmarcado', 'Enmarcado, precio desde'], ['ramo', 'Ramo enmarcado con fotos'], ['eventos', 'Tarjetas para eventos'], ['tarjetas', 'Tarjetas de contacto'], ['stickers', 'Stickers personalizados'], ['fotos', 'Impresión de fotos']];
 const grupo = p => p.tipo === 'precio' ? 'precio' : p.grupo;
 let PED = [], PROD = [], AJ = {}, filtro = 'nuevo';
 
