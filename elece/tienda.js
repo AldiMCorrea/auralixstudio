@@ -17,6 +17,29 @@ barraP.onkeydown = e => { const n = pest.length, i = pest.indexOf(document.activ
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), id = a?.getAttribute('href').slice(1); if (a && esPest(id)) { e.preventDefault(); irA(id); } });
 addEventListener('popstate', deHash); deHash(); addEventListener('load', () => { if (deHash()) $('#servicios').scrollIntoView({ behavior: 'instant' }); });
 
+// Video de portada: una filmación de 8 escenas de 2,8 s. El cartel dice qué se ve y abre esa pestaña
+{
+  const v = $('.peli'), caja = $('.ahora'), dice = $('.dice', caja), link = $('a', caja), bot = $('button', caja), chica = matchMedia('(max-width:820px)'), ESCENAS = [
+    ['tapas', 'Agendas', 'Con tu nombre, tu frase o tu diseño en la tapa.', 'Ver agendas'],
+    ['tapas', 'Florales y pediátricos', 'Cuadernos para seguir los controles de tu bebé, y tapas con flores.', 'Ver tapas'],
+    ['remeras', 'Remeras', 'Con tu logo chico adelante y grande en la espalda.', 'Probar mi remera'],
+    ['eventos', 'Invitaciones', 'La invitación, el sobre y las tarjetas de tu fiesta.', 'Ver modelos'],
+    ['marca', 'Tu marca', 'Stickers y tarjetas de contacto, con el diseño incluido.', 'Armar lo mío'],
+    ['ramo', 'Tu ramo enmarcado', 'El ramo de tu día especial, en vidrio y con tus fotos.', 'Guardar mi ramo'],
+    ['enmarcados', 'Títulos enmarcados', 'El original, o una copia más chica que hacemos nosotros.', 'Ver marcos'],
+    ['fotos', 'Fotos', 'Las mandás desde el celular y las imprimimos.', 'Imprimir fotos']];
+  let pausa = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData, visible = true, lista = false, n = 0;
+  const seguir = () => { if (!lista) return; if (!pausa && visible) { if (!v.getAttribute('src')) elegir(); v.play().catch(() => {}); } else v.pause(); };
+  const elegir = () => { v.src = `img/portada-${chica.matches ? 'm' : 'd'}.mp4`; };
+  const boton = () => { caja.classList.toggle('quieto', pausa); bot.setAttribute('aria-label', pausa ? 'Reproducir el video' : 'Pausar el video'); };
+  v.muted = true; v.addEventListener('playing', () => { v.classList.add('ok'); });
+  setInterval(() => { const i = Math.floor(v.currentTime / 2.8 + .17) % 8; if (i !== n) { n = i; dice.classList.add('cambia'); setTimeout(() => { const [id, h, p, b] = ESCENAS[n]; $('h2', dice).textContent = h; $('p', dice).textContent = p; link.textContent = b; link.setAttribute('href', '#' + id); dice.classList.remove('cambia'); }, 200); } }, 120);
+  bot.onclick = () => { pausa = !pausa; boton(); seguir(); };
+  chica.addEventListener('change', () => { v.classList.remove('ok'); v.removeAttribute('src'); seguir(); });
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; seguir(); }, { threshold: .05 }).observe(v);
+  boton(); addEventListener('load', () => { lista = true; seguir(); });
+}
+
 // Catálogo
 let col = 'todas', enteras = false;
 $('.chips').innerHTML = [['todas', 'Todas'], ...Object.entries(COLEC)].map(([k, n]) => `<button type="button" data-c="${k}">${n}</button>`).join('');
