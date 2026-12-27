@@ -143,31 +143,48 @@ $('#lleno').onsubmit = e => {
 $('#nuevo').onclick = () => { carro = []; ultimo = {}; $('#no').value = ''; pintarCarro(); $('#carrito').close(); };
 
 // Probador de remeras: todo se dibuja en el navegador
-const TINTAS = [['Rosa', '#f9b9cd'], ['Blanco', '#ffffff'], ['Ciruela', '#7b2460'], ['Negro', '#161214'], ['Dorado', '#e0ad4a'], ['Verde', '#2f7d5b'], ['Azul', '#2f6fb5']], lz = $('#lienzo'), g = lz.getContext('2d'), remera = {}; let logo = null, tocado = false;
+const TINTAS = [['Rosa', '#f9b9cd'], ['Blanco', '#ffffff'], ['Ciruela', '#7b2460'], ['Negro', '#161214'], ['Dorado', '#e0ad4a'], ['Verde', '#2f7d5b'], ['Azul', '#2f6fb5']], lz = $('#lienzo'), remera = {}; let logo = null, tocado = false;
 $('#rcol').innerHTML = TINTAS.map(([n, h], i) => `<label title="${n}"><input type="radio" name="rk" value="${h}" aria-label="${n}"${i ? '' : ' checked'}><span style="--k:${h}"></span></label>`).join('');
-function dibujar() {
-  const c = val('rc'), im = remera[c], chica = val('rl') === 'chica', W = lz.width, w = 900, h = w * 690 / (c === 'negra' ? 548 : 554), k = Math.min(1, 930 / h); g.clearRect(0, 0, W, lz.height); if (!im?.naturalWidth) return;
-  const aw = w * k, ah = h * k, x = (W - aw) / 2, y = 24; g.save(); g.shadowColor = '#5a174655'; g.shadowBlur = 46; g.shadowOffsetY = 26; g.drawImage(im, x, y, aw, ah); g.restore();
-  const cx = x + aw * (chica ? .635 : .5), cy = y + ah * (chica ? .3 : .42), mw = aw * (chica ? .15 : .42), mh = ah * (chica ? .12 : .36); g.globalAlpha = .95;
-  if (logo) { const e = Math.min(mw / logo.width, mh / logo.height); g.drawImage(logo, cx - logo.width * e / 2, cy - logo.height * e / 2, logo.width * e, logo.height * e); }
+// Ejemplos: el mismo logo en versión clara para la negra y oscura para la blanca
+const EJREM = { shine: 'Shine Nails', servitec: 'ServiTec', auralix: 'AURALIX' }, ejLogo = {}; let ejr = 'shine';
+$('#rejs').innerHTML = ['negra', 'blanca'].flatMap(c => Object.entries(EJREM).map(([k, n]) => `<label title="${n}, ${c}"><input type="radio" name="rj" value="${k}:${c}" aria-label="Remera ${c} con el logo de ${n}"><span><canvas width="260" height="284"></canvas></span></label>`)).join('');
+// lado: 'grande' o 'chica' en el frente, 'espalda' con la estampa grande
+function unaRem(g, z, x, y, aw, lado, { c, logo, texto, tinta, ej }) {
+  const esp = lado === 'espalda', chica = lado === 'chica', im = remera[c + (esp ? '-espalda' : '')]; if (!im?.naturalWidth) return; const ah = aw * im.height / im.width;
+  g.save(); g.shadowColor = '#5a174655'; g.shadowBlur = 46 * z; g.shadowOffsetY = 26 * z; g.drawImage(im, x, y, aw, ah); g.restore();
+  const cx = x + aw * (chica ? .635 : .5), cy = y + ah * (chica ? .3 : esp ? .36 : .42), mw = aw * (chica ? .17 : ej || esp ? .46 : .42), mh = ah * (chica ? .13 : ej || esp ? .3 : .36); g.globalAlpha = .95;
+  if (logo) { if (logo.naturalWidth || logo.width) { const e = Math.min(mw / logo.width, mh / logo.height); g.drawImage(logo, cx - logo.width * e / 2, cy - logo.height * e / 2, logo.width * e, logo.height * e); } }
   else {
-    const pal = $('#rt').value.trim().split(/\s+/).filter(Boolean), L = []; for (const p of pal) L.length && (L.at(-1) + ' ' + p).length <= Math.max(7, Math.ceil(pal.join(' ').length / 3)) ? L[L.length - 1] += ' ' + p : L.push(p);
-    if (L.length) { g.font = '100px Gloock, Georgia, serif'; const t = Math.min(mw / Math.max(...L.map(l => g.measureText(l).width)) * 100, mh / L.length / 1.02, aw * (chica ? .06 : .16)); g.font = `${t}px Gloock, Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = val('rk'); L.forEach((l, i) => g.fillText(l, cx, cy + (i - (L.length - 1) / 2) * t * 1.02)); }
+    const pal = texto.split(/\s+/).filter(Boolean), L = []; for (const p of pal) L.length && (L.at(-1) + ' ' + p).length <= Math.max(7, Math.ceil(pal.join(' ').length / 3)) ? L[L.length - 1] += ' ' + p : L.push(p);
+    if (L.length) { g.font = '100px Gloock, Georgia, serif'; const t = Math.min(mw / Math.max(...L.map(l => g.measureText(l).width)) * 100, mh / L.length / 1.02, aw * (chica ? .06 : .16)); g.font = `${t}px Gloock, Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = tinta; L.forEach((l, i) => g.fillText(l, cx, cy + (i - (L.length - 1) / 2) * t * 1.02)); }
   }
   g.globalAlpha = 1;
 }
-for (const c of ['negra', 'blanca']) { remera[c] = new Image(); remera[c].onload = dibujar; remera[c].src = `img/remera-${c}.webp`; }
+function pintarRem(lz, o) {
+  const g = lz.getContext('2d'), z = lz.width / 1000; g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, 1000, lz.height / z); g.imageSmoothingQuality = 'high';
+  if (o.lado === 'ambas') { unaRem(g, z, 352, 18, 640, 'espalda', o); unaRem(g, z, 8, 268, 590, 'chica', o); } else unaRem(g, z, 131, 24, 738, o.lado, o);
+}
+function dibujar() {
+  const c = val('rc'); $$('[name=rj]').forEach(r => r.checked = r.value === `${ejr}:${c}`);
+  pintarRem(lz, { c, lado: val('rl'), logo: ejr ? ejLogo[ejr + c] : logo, texto: $('#rt').value.trim() || 'Tu marca', tinta: val('rk'), ej: ejr });
+}
+const ladoEj = k => k === 'auralix' ? 'grande' : 'ambas';
+const miniRem = () => $$('[name=rj]').forEach(r => { const [k, c] = r.value.split(':'); pintarRem($('canvas', r.parentNode), { c, lado: ladoEj(k), logo: ejLogo[k + c], ej: k }); });
+for (const k in EJREM) for (const c of ['negra', 'blanca']) { const i = ejLogo[k + c] = new Image(), v = c === 'negra' ? 'b' : 'n'; i.onload = () => { miniRem(); dibujar(); }; i.src = `img/ej-${k}-${v}.${k === 'auralix' ? 'svg' : 'webp'}`; }
+$$('[name=rj]').forEach(r => r.onchange = () => { const [k, c] = r.value.split(':'); ejr = k; $(`[name=rc][value=${c}]`).checked = true; $(`[name=rl][value=${ladoEj(k)}]`).checked = true; tintaPor(c); dibujar(); });
+const tintaPor = c => { if (!tocado) $(`[name=rk][value="${c === 'negra' ? '#f9b9cd' : '#7b2460'}"]`).checked = true; }, mia = () => { ejr = ''; dibujar(); };
+for (const c of ['negra', 'blanca', 'negra-espalda', 'blanca-espalda']) { remera[c] = new Image(); remera[c].onload = () => { miniRem(); dibujar(); }; remera[c].src = `img/remera-${c}.webp`; }
 document.fonts?.load('100px Gloock').then(dibujar, () => {});
 const cantRem = () => Math.max(1, Math.min(999, parseInt($('#rq').value) || 1));
 const precioRem = () => { const n = cantRem(); $('#rp').textContent = n >= MINREM ? `${n} remeras: ${plata(n * PRECIO.remera)}` : `Desde ${MINREM} unidades salen ${plata(PRECIO.remera)} cada una. Por ${n}, te pasamos el precio por WhatsApp.`; };
-$$('[name=rc]').forEach(r => r.onchange = () => { if (!tocado) $(`[name=rk][value="${r.value === 'negra' ? '#f9b9cd' : '#7b2460'}"]`).checked = true; dibujar(); });
-$$('[name=rl]').forEach(r => r.onchange = dibujar); $('#rcol').onchange = () => { tocado = true; dibujar(); }; $('#rt').oninput = dibujar;
+$$('[name=rc]').forEach(r => r.onchange = () => { tintaPor(r.value); dibujar(); });
+$$('[name=rl]').forEach(r => r.onchange = dibujar); $('#rcol').onchange = () => { tocado = true; mia(); }; $('#rt').oninput = mia;
 const NOTA = $('#rn').textContent;
-$('#rf').onchange = e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { if (!i.width) { i.width = i.height = 600; } logo = i; $('#rx').hidden = false; $('#rn').textContent = NOTA; dibujar(); }; i.onerror = () => { $('#rn').textContent = 'No pudimos abrir ese archivo. Probá con un PNG o JPG.'; }; i.src = u; e.target.value = ''; };
-$('#rx').onclick = () => { logo = null; $('#rx').hidden = true; dibujar(); };
+$('#rf').onchange = e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { if (!i.width) { i.width = i.height = 600; } logo = i; $('#rx').hidden = false; $('#rn').textContent = NOTA; mia(); }; i.onerror = () => { $('#rn').textContent = 'No pudimos abrir ese archivo. Probá con un PNG o JPG.'; }; i.src = u; e.target.value = ''; };
+$('#rx').onclick = () => { logo = null; $('#rx').hidden = true; mia(); };
 $$('[data-rq]').forEach(b => b.onclick = () => { $('#rq').value = Math.max(1, Math.min(999, cantRem() + +b.dataset.rq)); precioRem(); });
 $('#rq').oninput = precioRem; $('#rq').onblur = () => { $('#rq').value = cantRem(); precioRem(); };
-$('#radd').onclick = () => { const t = $('#rt').value.trim(), l = val('rl') === 'chica' ? 'chica en el pecho' : 'grande al centro'; agregar('re:' + val('rc'), cantRem(), logo ? `mi logo, ${l} (lo mando por WhatsApp)` : t ? `«${t}» en ${TINTAS.find(x => x[1] === val('rk'))[0].toLowerCase()}, ${l}` : 'a definir'); };
+$('#radd').onclick = () => { if (ejr && !logo && !$('#rt').value.trim()) { $('#rn').textContent = 'Ese logo es un ejemplo. Escribí tu marca o subí tu logo para agregarla.'; $('#rt').focus(); return mia(); } if (ejr) mia(); $('#rn').textContent = NOTA; const t = $('#rt').value.trim(), l = { ambas: 'frente chica y espalda grande', chica: 'solo frente, chica en el pecho', grande: 'solo frente, grande al centro' }[val('rl')]; agregar('re:' + val('rc'), cantRem(), logo ? `mi logo, ${l} (lo mando por WhatsApp)` : t ? `«${t}» en ${TINTAS.find(x => x[1] === val('rk'))[0].toLowerCase()}, ${l}` : 'a definir'); };
 $('#rg').onclick = () => { const c = document.createElement('canvas'); c.width = lz.width; c.height = lz.height; const q = c.getContext('2d'); q.fillStyle = '#f9d5e1'; q.fillRect(0, 0, c.width, c.height); q.drawImage(lz, 0, 0); const a = document.createElement('a'); a.download = 'mi-remera-elece.png'; a.href = c.toDataURL('image/png'); a.click(); };
 
 // Precios y stock del panel: pisan los de datos.js
