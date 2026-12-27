@@ -173,7 +173,7 @@ const miniRem = () => $$('[name=rj]').forEach(r => { const [k, c] = r.value.spli
 for (const k in EJREM) for (const c of ['negra', 'blanca']) { const i = ejLogo[k + c] = new Image(), v = c === 'negra' ? 'b' : 'n'; i.onload = () => { miniRem(); dibujar(); }; i.src = `img/ej-${k}-${v}.${k === 'auralix' ? 'svg' : 'webp'}`; }
 $$('[name=rj]').forEach(r => r.onchange = () => { const [k, c] = r.value.split(':'); ejr = k; $(`[name=rc][value=${c}]`).checked = true; $(`[name=rl][value=${ladoEj(k)}]`).checked = true; tintaPor(c); dibujar(); });
 const tintaPor = c => { if (!tocado) $(`[name=rk][value="${c === 'negra' ? '#f9b9cd' : '#7b2460'}"]`).checked = true; }, mia = () => { ejr = ''; dibujar(); };
-for (const c of ['negra', 'blanca', 'negra-espalda', 'blanca-espalda']) { remera[c] = new Image(); remera[c].onload = () => { miniRem(); dibujar(); }; remera[c].src = `img/remera-${c}.webp`; }
+for (const c of ['negra', 'blanca', 'negra-espalda', 'blanca-espalda']) { remera[c] = new Image(); remera[c].onload = () => { miniRem(); dibujar(); }; remera[c].src = `img/remera-${c}.webp?v=2`; }
 document.fonts?.load('100px Gloock').then(dibujar, () => {});
 const cantRem = () => Math.max(1, Math.min(999, parseInt($('#rq').value) || 1));
 const precioRem = () => { const n = cantRem(); $('#rp').textContent = n >= MINREM ? `${n} remeras: ${plata(n * PRECIO.remera)}` : `Desde ${MINREM} unidades salen ${plata(PRECIO.remera)} cada una. Por ${n}, te pasamos el precio por WhatsApp.`; };
