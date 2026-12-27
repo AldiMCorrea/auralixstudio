@@ -54,7 +54,7 @@ function ver(id) {
 
 // Carrito: queda guardado en este navegador
 const IMGEN = (a, b) => `img/enmarcado${b === 'metal' ? '-metal' : a.startsWith('foto') ? '-' + a : ''}.webp`;
-const EVENTO = { casamiento: ['casamiento', 'Nos casamos', 'Lucía y Martín'], quince: ['15 años', 'Mis 15 años', 'Sofía'], cumple: ['cumpleaños', 'Te invito a mi cumple', 'Julieta'], bautismo: ['bautismo', 'Mi bautismo', 'Benjamín'], baby: ['baby shower', 'Baby shower', 'Esperando a Emma'], otro: ['otro evento', 'Te invitamos', 'Nuestro evento'] }, ESTEV = { encaje: 'modelo encaje y perla', vegetal: 'modelo foto y papel vegetal', flores: 'estilo con flores', clasica: 'estilo clásico', ciruela: 'estilo color pleno' };
+const EVENTO = { casamiento: ['casamiento', 'Nos casamos', 'Lucía y Martín'], quince: ['15 años', 'Mis 15 años', 'Sofía'], cumple: ['cumpleaños', 'Te invito a mi cumple', 'Julieta'], bautismo: ['bautismo', 'Mi bautismo', 'Benjamín'], baby: ['baby shower', 'Baby shower', 'Esperando a Emma'], otro: ['otro evento', 'Te invitamos', 'Nuestro evento'] }, FOTOEV = ['lirios', 'volado', 'encaje', 'vegetal'], ESTEV = { lirios: 'modelo sobre de lirios', volado: 'modelo volado y lacre', encaje: 'modelo encaje y perla', vegetal: 'modelo foto y papel vegetal', flores: 'estilo con flores', clasica: 'estilo clásico', ciruela: 'estilo color pleno' };
 const DIA = { boda: 'de tu boda', bebe: 'del nacimiento de tu bebé', recibida: 'de tu recibida', otro: 'de tu día especial' };
 const MARCO = { original: 'título original', copia: 'copia de título', foto: 'foto', fotos: 'varias fotos' }, ESTILO = { flores: 'con flores secas', metal: 'marco metálico, sin flores' };
 const CLAVE = 'elece-carrito', tiene = (o, k) => Object.hasOwn(o, k); let carro = [];
@@ -64,7 +64,7 @@ function datosDe(id, nrem = remeras()) {
   if (k === 're') return ['negra', 'blanca'].includes(a) ? { n: 'Remera ' + a, det: '', precio: nrem >= MINREM ? PRECIO.remera : null, img: `img/remera-${a}.webp`, r: 1 } : null;
   if (k === 'en') return tiene(MARCO, a) && tiene(ESTILO, b) ? { n: 'Enmarcado de ' + MARCO[a], det: ESTILO[b], precio: PRECIO.enmarcado, img: IMGEN(a, b) } : null;
   if (k === 'ra') return tiene(DIA, a) ? { n: 'Ramo enmarcado con fotos', det: DIA[a], precio: PRECIO.ramo, img: 'img/enmarcado-fotos.webp' } : null;
-  if (k === 'ev') return tiene(EVENTO, a) && tiene(ESTEV, b) ? { n: 'Tarjetas para ' + EVENTO[a][0], det: ESTEV[b], precio: PRECIO.eventos, ...(b === 'encaje' || b === 'vegetal' ? { img: `img/tarjeta-${b}.webp` } : { esc: 'ev', e: b }) } : null;
+  if (k === 'ev') return tiene(EVENTO, a) && tiene(ESTEV, b) ? { n: 'Tarjetas para ' + EVENTO[a][0], det: ESTEV[b], precio: PRECIO.eventos, ...(FOTOEV.includes(b) ? { img: `img/tarjeta-${b}.webp` } : { esc: 'ev', e: b }) } : null;
   if (k === 'tc') return { n: 'Tarjetas de contacto', det: 'diseño incluido', precio: PRECIO.tarjetas, esc: 'ma' };
   if (k === 'st') return { n: 'Stickers personalizados', det: 'diseño incluido', precio: PRECIO.stickers, esc: 'ma' };
   if (k === 'fo') return { n: 'Impresión de fotos', det: '', precio: PRECIO.fotos, img: 'img/foto1.webp' };
@@ -97,7 +97,7 @@ $('#fen').onchange = notaMarco; $('#fen').onsubmit = e => { e.preventDefault(); 
 
 // Tarjetas para eventos
 const cant = (s, n) => Math.max(1, Math.min(9999, parseInt($(s).value.replace(/\D/g, '')) || n)), escEv = $('#eventos .esc'); let suyo = false;
-function pintarEv() { const n = $('#vn').value.trim(); const mo = val('ve'), foto = mo === 'encaje' || mo === 'vegetal'; escEv.dataset.e = mo; if (foto) $('.real', escEv).src = `img/tarjeta-${mo}.webp`; $('#vnota').textContent = (foto ? 'La foto es una muestra: la tuya va con tus nombres y tu fecha. ' : '') + 'El precio depende de la cantidad y el papel. Te lo pasamos por WhatsApp.'; $('.tx small', escEv).textContent = EVENTO[val('vt')][1]; $('.tx strong', escEv).textContent = n; $('.tx span', escEv).textContent = $('#vf').value.trim(); $('.tx strong', escEv).style.fontSize = ''; const l = Math.max(...n.split(/\s+/).map(p => p.length), n.length / 3); if (l > 8) $('.tx strong', escEv).style.fontSize = (val('ve') === 'flores' ? 32 : 56) / l + 'cqw'; }
+function pintarEv() { const n = $('#vn').value.trim(); const mo = val('ve'), foto = FOTOEV.includes(mo); escEv.dataset.e = mo; if (foto) $('.real', escEv).src = `img/tarjeta-${mo}.webp`; $('#vnota').textContent = (foto ? 'La foto es una muestra: la tuya va con tus nombres y tu fecha. ' : '') + 'El precio depende de la cantidad y el papel. Te lo pasamos por WhatsApp.'; $('.tx small', escEv).textContent = EVENTO[val('vt')][1]; $('.tx strong', escEv).textContent = n; $('.tx span', escEv).textContent = $('#vf').value.trim(); $('.tx strong', escEv).style.fontSize = ''; const l = Math.max(...n.split(/\s+/).map(p => p.length), n.length / 3); if (l > 8) $('.tx strong', escEv).style.fontSize = (val('ve') === 'flores' ? 32 : 56) / l + 'cqw'; }
 $$('[name=vt]').forEach(r => r.onchange = () => { if (!suyo) $('#vn').value = EVENTO[r.value][2]; pintarEv(); }); $$('[name=ve]').forEach(r => r.onchange = pintarEv); $('#vn').oninput = () => { suyo = true; pintarEv(); }; $('#vf').oninput = pintarEv;
 $('#fev').onsubmit = e => { e.preventDefault(); agregar(`ev:${val('vt')}:${val('ve')}`, 1, [`${cant('#vq', 50)} unidades`, $('#vn').value.trim(), $('#vf').value.trim()].filter(Boolean).join(', ')); };
 
