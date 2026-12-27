@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR" data-ver="2d0ee64799">
+<html lang="es-AR" data-ver="85b9ccef38">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -289,7 +289,7 @@ function unir(a,b){const o={v:1,ok:{},oku:{},bor:{...a.bor},cr:{...a.cr}};
 const FG=c=>c=='g'?'ef':'eq',comp=(p,c)=>!!D.proys.find(z=>z.i==p)?.[FG(c)],compn=(n,c)=>D.proys.some(z=>z[FG(c)]&&igual(z.n,n)),tkres=(i,c)=>{const t=tkde(i);return!t||!!t.pv||!comp(t.p,c)};
 const devta=w=>!!D.llaves.find(l=>l.q==w)?.vt,ajeno=(w,c)=>(w||'a')=='a'||devta(w)!=(c=='g');
 function reserv(k,r,c='e'){if(!PRIVADA)return false;
- if(k=='proys')return!r[FG(c)];if(k=='tks')return!!r.pv||!comp(r.p,c);if(k=='links')return!comp(r.p,c);
+ if(k=='gente')return r.i!='a'&&r.i!='s'&&(!D.llaves.some(l=>l.q==r.i)||devta(r.i)!=(c=='g'));if(k=='proys')return!r[FG(c)];if(k=='tks')return!!r.pv||!comp(r.p,c);if(k=='links')return!comp(r.p,c);
  if(k=='horas'||k=='coms')return!!r.pv||(r.tk&&(tkde(r.tk)||ajeno(r.w,c))?tkres(r.tk,c):ajeno(r.w,c)&&(r.t=='Ventas'||!compn(r.p,c)));return false}
 function parte(c){if(c=='p')return D;const o={v:1,ok:{},oku:{},bor:{},cr:{}};for(const k of LST)o[k]=[];
  if(c!='e'&&c!='g'){o.vtas=D.vtas.filter(v=>v.w==c);o.vpg=D.vpg.filter(g=>o.vtas.some(v=>v.i==g.i.slice(2)));o.bor=Object.fromEntries(Object.entries(D.bor).filter(([i])=>i.startsWith('v:'+c+':')));return o}
