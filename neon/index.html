@@ -27,7 +27,10 @@ nav{display:flex;gap:24px;margin-left:auto}nav a{color:var(--t2);padding:10px 0}
 .tapa header,.intro{position:relative;z-index:1;width:100%}.tapa nav a{color:var(--t1)}
 @keyframes tapa{0%,12%{filter:brightness(.18)}13%,17%{filter:brightness(.9)}18%,38%{filter:brightness(.22)}39%,46%{filter:brightness(1)}47%,60%{filter:brightness(.3)}61%,100%{filter:none}}
 .tapa .intro{margin-bottom:0}.intro{padding-bottom:26px;display:flex;flex-wrap:wrap;gap:18px 48px;align-items:end;justify-content:space-between}.intro p{max-width:46ch}
-.prob{scroll-margin-top:16px}
+section{scroll-margin-top:-50px}section.pri{padding-top:34px;scroll-margin-top:0}.prob{margin-top:30px}
+.pre{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;margin-top:32px;align-items:start}.pre table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.pre th,.pre td{padding:15px 0;border-bottom:1px solid var(--line);text-align:left}.pre th:last-child,.pre td:last-child{text-align:right}.pre td:last-child{font-weight:800;font-size:1.25rem}.pre thead th{color:var(--t2);font-size:.95rem;padding-top:0}
+.tuyo{background:var(--sup);border:1px solid var(--n);border-radius:18px;padding:28px;display:grid;gap:12px}.tuyo p{margin:0}.pv{font-size:clamp(2.2rem,4.5vw,3.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin-top:36px}
 /* cartel */
 .sg{position:relative;display:inline-block;white-space:pre;text-align:center;line-height:1.16;transform-origin:center;font-size:100px}
 .sg>span{display:block;padding:.18em .3em}.sg .luz,.sg .ac{position:absolute;inset:0}
@@ -74,6 +77,8 @@ section{padding:104px 0 0}
 .gal button{grid-column:span 4;position:relative;overflow:hidden;height:230px;border:0;border-radius:14px;background:#1d1a1f;cursor:pointer;color:inherit;font:inherit;padding:0}.gal button.g{grid-column:span 8}
 .gal .marco{inset:28px 24px 50px}.gal small{position:absolute;left:16px;bottom:13px;font-size:.92rem;font-weight:600;color:var(--t1)}.gal button:hover{background:#262128}
 .gal .halo{opacity:.55}
+.lg{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}.logos{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:32px}.logos figure{margin:0;min-width:0}.logos .an{grid-column:1/-1}.logos img{display:block;width:100%;height:auto;border-radius:16px}.logos .an img{aspect-ratio:2.2/1;object-fit:cover}
+.logos figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;min-height:44px;margin-top:10px;font-weight:700}.fr{position:relative}.fr .frio{position:absolute;inset:0;opacity:0;transition:opacity .35s}.tono:has(#frio:checked) .frio{opacity:1}
 /* smart y combo */
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .esc{position:relative;height:350px;border-radius:16px;overflow:hidden;background:#1d1a1f}.esc .marco{inset:40px 30px}
@@ -83,20 +88,23 @@ input[type=range]{width:100%;accent-color:var(--n);height:44px;margin:0}
 .combo{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:space-between;background:var(--sup);border-radius:18px;padding:44px}
 .faq{display:grid;grid-template-columns:1fr 1.7fr;gap:40px}.faq details{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:700;padding:18px 0}.faq details p{margin:0 0 20px;color:var(--t2)}
 footer{margin-top:104px;border-top:1px solid var(--line);padding:32px 0 44px}
-@media(max-width:940px){.prob{grid-template-columns:minmax(0,1fr)}.pared{position:sticky;top:0;z-index:5;min-height:0;height:270px;border-radius:17px 17px 0 0}.marco{inset:18px 18px 66px}.dos,.faq{grid-template-columns:minmax(0,1fr);gap:30px}.pasos{grid-template-columns:1fr 1fr}.gal button,.gal button.g{grid-column:span 6}}
-@media(max-width:900px){.tapa{height:auto;min-height:0;display:block;margin-bottom:28px;overflow:visible}.tapa>img{position:static;display:block;height:auto}.tapa:after{background:linear-gradient(#0000 70%,var(--bg));inset:68px 0 auto;aspect-ratio:16/9}.tapa{display:flex;flex-direction:column}.tapa header{order:-1}.intro .btn{width:100%}}
-@media(max-width:600px){.w{padding:0 16px}nav{display:none}section{padding-top:76px}.gal button,.gal button.g{grid-column:1/-1;height:190px}.pasos{grid-template-columns:1fr}.ctl{padding:18px 16px 20px}.combo{padding:28px 22px}.esc{height:260px}.med{left:12px}.llave{right:10px}}
+@media(max-width:940px){.pre,.inc{grid-template-columns:minmax(0,1fr)}.prob{grid-template-columns:minmax(0,1fr)}.pared{position:sticky;top:0;z-index:5;min-height:0;height:270px;border-radius:17px 17px 0 0}.marco{inset:18px 18px 66px}.dos,.faq{grid-template-columns:minmax(0,1fr);gap:30px}.pasos{grid-template-columns:1fr 1fr}.gal button,.gal button.g{grid-column:span 6}}
+@media(max-width:900px){.tapa{height:auto;min-height:0;display:block;margin-bottom:28px;overflow:visible}.tapa>img{position:static;display:block;height:auto}.tapa:after{background:linear-gradient(#0000 70%,var(--bg));inset:68px 0 auto;aspect-ratio:16/9}.tapa{display:flex;flex-direction:column}.tapa header{order:-1}.intro>div:last-child{width:100%}.intro .btn{flex:1}}
+@media(max-width:600px){.logos{grid-template-columns:minmax(0,1fr)}.w{padding:0 16px}nav{display:none}section{padding-top:76px}.gal button,.gal button.g{grid-column:1/-1;height:190px}.pasos{grid-template-columns:1fr}.ctl{padding:18px 16px 20px}.combo{padding:28px 22px}.esc{height:260px}.med{left:12px}.llave{right:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="tapa"><img src="img/portada.jpg" width="1344" height="756" alt="Cartel de neón con el logo de Auralix en blanco y celeste sobre una pared de cemento" fetchpriority="high">
-<header><div class="w"><a class="marca" href="https://auralixstudio.com/?lang=es" aria-label="Auralix Neon, ir a Auralix"><svg viewBox="-2 -4 680 110" width="112" height="18" fill="none" stroke-width="12" stroke-miterlimit="10" role="img" aria-label="Auralix"><path stroke="currentColor" d="M6 98L44 14L82 98M118 0V58Q118 94 153 94Q188 94 188 58V0M224 100V6H264Q292 6 292 33Q292 60 264 60H224M260 60L294 100M328 98L366 14L404 98M440 0V94H496M528 0V100M570 4L609.58 50L570 96"/><path stroke="var(--n)" d="M670 4L630.42 50L670 96"/></svg><b>Neon</b></a><nav aria-label="Secciones"><a href="#disenos">Diseños</a><a href="#smart">Neon Smart</a><a href="#como">Cómo se compra</a><a href="#dudas">Dudas</a></nav></div></header>
-<div class="w intro"><div><h1>Tu idea, encendida.</h1><p>Carteles LED de neón flexible, hechos a medida. Escribí tu texto y miralo prendido.</p></div><a class="btn" href="#probador">Probá tu cartel</a></div></div>
+<header><div class="w"><a class="marca" href="https://auralixstudio.com/?lang=es" aria-label="Auralix Neon, ir a Auralix"><svg viewBox="-2 -4 680 110" width="112" height="18" fill="none" stroke-width="12" stroke-miterlimit="10" role="img" aria-label="Auralix"><path stroke="currentColor" d="M6 98L44 14L82 98M118 0V58Q118 94 153 94Q188 94 188 58V0M224 100V6H264Q292 6 292 33Q292 60 264 60H224M260 60L294 100M328 98L366 14L404 98M440 0V94H496M528 0V100M570 4L609.58 50L570 96"/><path stroke="var(--n)" d="M670 4L630.42 50L670 96"/></svg><b>Neon</b></a><nav aria-label="Secciones"><a href="#logo">Diseños</a><a href="#probador">Armá el tuyo</a><a href="#como">Cómo se compra</a><a href="#precios">Precios</a></nav></div></header>
+<div class="w intro"><div><h1>Tu idea, encendida.</h1><p>Carteles LED de neón flexible, hechos a medida. Escribí tu texto y miralo prendido.</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#probador">Armá tu cartel</a><a class="btn sec" href="#precios">Ver precios</a></div></div></div>
 <main class="w">
+<section id="logo" class="pri"><div class="lg"><div><h2>Nuestros diseños para marcas</h2><p class="m">Pasamos cada logo a líneas de luz, con sus colores. Mandanos el tuyo y te mostramos cómo quedaría.</p></div><a class="btn" id="wa3" target="_blank" rel="noopener" href="#">Mandar mi logo</a></div><div class="logos"><figure class="an"><img src="img/logo-servitec.jpg" width="1344" height="756" loading="lazy" alt="Simulación del logo de Servitec Salta en neón rojo y blanco: un engranaje con una S y el nombre al lado"><figcaption>Servitec Salta</figcaption></figure>
+<figure class="tono"><div class="fr"><img src="img/logo-aromagicare-calido.jpg" width="1344" height="756" loading="lazy" alt="Simulación del nombre Aromagicare en neón, en letra cursiva"><img class="frio" src="img/logo-aromagicare-frio.jpg" width="1344" height="756" loading="lazy" alt=""></div><figcaption>Aromagicare<span class="op" role="radiogroup" aria-label="Tono de blanco"><label><input type="radio" name="tono" checked><span>Blanco cálido</span></label><label><input type="radio" name="tono" id="frio"><span>Blanco frío</span></label></span></figcaption></figure>
+<figure><img src="img/logo-shine.jpg" width="1344" height="756" loading="lazy" alt="Simulación del nombre Shine en neón blanco cálido, en letra cursiva"><figcaption>Shine</figcaption></figure></div><p class="nota m" style="margin-top:18px">Son simulaciones, no carteles ya fabricados.</p></section>
 
-
-<div class="prob" id="probador">
+<section id="probador"><h2>Armá el tuyo</h2><p class="m">Escribí tu texto y elegí letra, color y tamaño. Lo ves encendido en el momento.</p>
+<div class="prob">
  <div class="pared ladrillo" id="pared"><div class="tex"></div><div class="halo"></div><div class="som"></div><div class="marco" id="marco"></div><div class="med" id="med"></div><button class="llave" id="llave" type="button" role="switch" aria-checked="true"><span>Luz</span><i></i></button></div>
  <form class="ctl" id="f">
   <div><label class="et" for="txt">Tu texto <output id="cuenta"></output></label><textarea id="txt" maxlength="42" spellcheck="false"></textarea></div>
@@ -108,11 +116,11 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:32px 0 44px}
    <fieldset><legend>Acrílico transparente</legend><div class="op" id="o-a"></div></fieldset>
    <fieldset><legend>Pared de prueba</legend><div class="op" id="o-p"></div></fieldset>
   </div></details>
-  <div class="acc"><a class="btn" id="wa" target="_blank" rel="noopener" href="#">Pedir presupuesto por WhatsApp</a><button class="btn sec" id="copia" type="button">Copiar enlace del diseño</button><p class="nota m">El mensaje ya lleva tu diseño. La imagen es ilustrativa: antes de fabricarlo te pasamos el diseño final.</p></div>
+  <div class="acc"><a class="btn" id="wa" target="_blank" rel="noopener" href="#">Pedir presupuesto por WhatsApp</a><button class="btn sec" id="copia" type="button">Copiar enlace del diseño</button><a href="#precios" style="font-weight:700;padding:8px 0">Ver el precio estimado</a><p class="nota m">El mensaje ya lleva tu diseño. La imagen es ilustrativa: antes de fabricarlo te pasamos el diseño final.</p></div>
  </form>
-</div>
+</div></section>
 
-<section id="disenos"><h2>Empezá por uno de estos</h2><p class="m">Tocá un diseño y cambiale el texto, la letra o el color.</p><div class="gal" id="gal"></div></section>
+<section id="disenos"><h2>Ejemplos para empezar</h2><p class="m">Tocá un diseño y cambiale el texto, la letra o el color.</p><div class="gal" id="gal"></div></section>
 
 <section id="smart"><div class="dos"><div class="esc" id="esc"></div><div><h2>Próximamente: Neon Smart</h2><p class="m">Estamos preparando una versión para manejar el cartel desde el celular. Todavía no está a la venta. Probá cómo sería el brillo:</p><label class="et" for="bri" style="margin:22px 0 0">Brillo <output id="vb">100 %</output></label><input type="range" id="bri" min="10" max="100" value="100"><ul><li>Prenderlo y apagarlo sin buscar el enchufe.</li><li>Bajar el brillo de noche o para una foto.</li><li>Poner horarios para que se prenda cuando abrís.</li></ul></div></div></section>
 
@@ -126,6 +134,11 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:32px 0 44px}
 <details><summary>¿Sirve para exterior?</summary><p>Los diseños de esta página están pensados para interior. Si lo necesitás afuera, contanos dónde va y vemos si se puede hacer.</p></details>
 <details><summary>¿Pueden hacer mi logo?</summary><p>Sí, si se puede dibujar con líneas de luz. Mandalo por WhatsApp y te decimos si hay que simplificarlo. No hacemos marcas, escudos ni personajes de otros.</p></details>
 </div></div></section>
+
+<section id="precios"><h2>Precios</h2><p class="m">Dependen del ancho, del largo de la manguera y del acrílico. Estos son para una palabra corta en un renglón, como “abierto”.</p>
+<div class="pre"><div><table><thead><tr><th scope="col">Medida aproximada</th><th scope="col">Precio</th></tr></thead><tbody id="tp"></tbody></table><p class="nota m" style="margin-top:14px">Precios en pesos argentinos. Un logo se cotiza aparte, según sus líneas y colores.</p></div>
+<div class="tuyo"><h3>El cartel que armaste</h3><p class="m" id="pt"></p><p class="pv" id="pv" aria-live="polite"></p><p class="nota m">Precio estimado. Te confirmamos el final antes de la seña.</p><a class="btn" id="wa4" target="_blank" rel="noopener" href="#">Pedirlo por WhatsApp</a><a class="btn sec" href="#probador">Cambiar el diseño</a></div></div>
+<div class="inc"><div><h3>Incluye</h3><p class="m">Manguera LED, acrílico transparente, fuente de 12 V, separadores para la pared y embalaje.</p></div><div><h3>Se suma aparte</h3><p class="m">Envío y colocación. El acrílico al contorno suma <span id="pc"></span>.</p></div></div></section>
 </main>
 <footer><div class="w"><p class="m" style="margin:0">Las imágenes de esta página son simulaciones, no fotos de carteles fabricados.</p><!--auralix--><style>.hx-p{width:100%;flex:0 0 100%;display:flex;justify-content:start;margin:20px 0 0;position:relative;z-index:1}
 .hx-p a.hx.hx{display:grid;gap:4px;justify-items:start;padding:8px 0;color:inherit;text-decoration:none;font-size:14px;line-height:1.4;letter-spacing:normal;text-transform:none;opacity:1;max-width:100%}
@@ -142,6 +155,15 @@ const T=[40,60,80,100,120];
 const D=[['Ninguno',''],['Corazón','M50 86C18 62 10 46 12 32C15 12 41 10 50 31C59 10 85 12 88 32C90 46 82 62 50 86'],['Rayo','M58 8L22 56H48L40 92L78 42H52Z'],['Luna','M66 12A40 40 0 1 0 88 66A33 33 0 0 1 66 12'],['Estrella','M50 10L62 38L92 41L69 61L76 91L50 75L24 91L31 61L8 41L38 38Z'],['Taza','M16 42H72V62Q72 86 50 86H38Q16 86 16 62ZM72 48H80Q90 48 90 58Q90 68 72 68M34 30Q28 22 34 12M54 30Q48 22 54 12']];
 const A=['Rectangular','Al contorno'],P=[['Ladrillo','ladrillo'],['Oscura','lisa'],['Clara','clara']];
 const ini={x:'hoy se\nbrilla',l:1,c:5,t:1,d:0,a:0,p:0},MAX={l:L.length,c:C.length,t:T.length,d:D.length,a:2,p:3};let E={...ini};
+function trazo(txt,font){const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true}),E=100;g.font=`${E}px "${font}"`;const W=Math.ceil(g.measureText(txt).width)+80,H=260;c.width=W;c.height=H;g.font=`${E}px "${font}"`;g.fillText(txt,40,160);
+ const d=g.getImageData(0,0,W,H).data,a=new Uint8Array(W*H);for(let i=0;i<a.length;i++)a[i]=d[i*4+3]>127?1:0;const N=[-W,-W+1,1,W+1,W,W-1,-1,-W-1];let ch=1;
+ while(ch){ch=0;for(let s=0;s<2;s++){const q=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!a[i])continue;let b=0,t=0;for(let k=0;k<8;k++){b+=a[i+N[k]];if(!a[i+N[k]]&&a[i+N[(k+1)%8]])t++}if(b<2||b>6||t!==1)continue;const n=a[i-W],e=a[i+1],o=a[i-1],u=a[i+W];if(s?(n*e*o||n*u*o):(n*e*u||e*u*o))continue;q.push(i)}if(q.length)ch=1;q.forEach(i=>a[i]=0)}}
+ let r=0;for(let i=W;i<a.length-W-1;i++){if(!a[i])continue;if(a[i+1])r++;if(a[i+W])r++;if(a[i+W+1]&&!a[i+1]&&!a[i+W])r+=Math.SQRT2;if(a[i+W-1]&&!a[i-1]&&!a[i+W])r+=Math.SQRT2}return r/E}
+const memo={},tz=(t,f)=>memo[f+t]??=trazo(t,f);
+const PC=16000;
+function precio(o,cm,q){const k=cm/q.w,em=o.x.split('\n').reduce((s,t)=>s+(t.trim()?tz(t,L[o.l][0]):0),0);let dib=0;if(o.d){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',D[o.d][1]);dib=p.getTotalLength()/100*.95}
+ const m=(em+dib)*k,A=m*1.0417,f=A<=2?22200:A<=3?29800:42500*Math.max(1,Math.ceil(A/5));return Math.ceil((41200+f+13550*m+209300*cm*(cm*q.h/q.w)/1e4+(o.a?PC:0))/1000)*1000}
+const $$=n=>'$'+n.toLocaleString('es-AR');
 const limpia=x=>String(x).replace(/\r/g,'').split('\n').slice(0,3).join('\n').slice(0,42);
 // un cartel tiene tres capas: acrílico, tubo apagado y luz
 function cartel(m,o){m.textContent='';const g=document.createElement('div');g.className='sg'+(o.l===5?' fina':'');g.style.fontFamily=`"${L[o.l][0]}"`;g.style.setProperty('--c',C[o.c][1]);
@@ -155,12 +177,15 @@ radios('#o-l','l',L,v=>`<span style="font-family:'${v[0]}'">${v[1]}</span>`);rad
 radios('#o-d','d',D,v=>`<span>${v[1]?`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${v[1]}"/></svg>`:'Ninguno'}</span>`);radios('#o-a','a',A,v=>`<span>${v}</span>`);radios('#o-p','p',P,v=>`<span>${v[0]}</span>`);
 const enlace=()=>location.href.split(/[?#]/)[0]+'?'+new URLSearchParams(E);
 const wa=t=>`https://wa.me/${WA}?text=`+encodeURIComponent(t);
-function pinta(){const c=C[E.c],pa=$('#pared'),off=pa.classList.contains('off');R.style.setProperty('--n',c[1]);pa.className='pared '+P[E.p][1]+(off?' off':'');pa.style.setProperty('--c',c[1]);
+let tpr;function pinta(){const c=C[E.c],pa=$('#pared'),off=pa.classList.contains('off');R.style.setProperty('--n',c[1]);pa.className='pared '+P[E.p][1]+(off?' off':'');pa.style.setProperty('--c',c[1]);
  const r=cartel($('#marco'),E),cm=T[E.t],alto=Math.round(cm*r.h/r.w);$('#med').textContent=`${cm} × ${alto} cm aprox.`;$('#nc').textContent=c[0];$('#cuenta').textContent=`${E.x.length} de 42, hasta 3 renglones`;
  // letras muy chicas no se pueden doblar bien con la manguera: medio cuerpo de letra menor a 5 cm
  const alt=t=>t*50/r.w,av=$('#avi'),ok=T.find(t=>alt(t)>=5);av.hidden=alt(cm)>=5;if(!av.hidden)av.textContent=ok?`Las letras quedarían muy chicas. Te conviene desde ${ok} cm.`:'Es mucho texto para estos anchos. Probá con menos letras o más renglones.';
+ const vacio=!E.x.trim()&&!E.d;
  const web=/^https?:/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname);
- $('#wa').href=wa(`Hola, quiero presupuesto para un cartel Auralix Neon:\n\nTexto: ${E.x.trim().replace(/\n/g,' / ')||'(a definir)'}\nLetra: ${L[E.l][1]}\nColor: ${c[0]}\nMedida: ${cm} × ${alto} cm aprox.\nDibujo: ${D[E.d][0]}\nAcrílico: ${A[E.a]}${web?'\n\nDiseño: '+enlace():''}`)}
+ const arma=pr=>wa(`Hola, quiero presupuesto para un cartel Auralix Neon:\n\nTexto: ${E.x.trim().replace(/\n/g,' / ')||'(a definir)'}\nLetra: ${L[E.l][1]}\nColor: ${c[0]}\nMedida: ${cm} × ${alto} cm aprox.\nDibujo: ${D[E.d][0]}\nAcrílico: ${A[E.a]}${pr?'\nPrecio estimado en la web: '+$$(pr):''}${web?'\n\nDiseño: '+enlace():''}`);
+ $('#wa').href=$('#wa4').href=arma(0);$('#pt').textContent=vacio?'Todavía no escribiste nada.':`${E.x.trim()?'“'+E.x.trim().replace(/\n/g,' ')+'”':D[E.d][0]}, ${cm} × ${alto} cm aprox., ${c[0].toLowerCase()}.`;
+ clearTimeout(tpr);tpr=setTimeout(()=>{if(vacio){$('#pv').textContent='';return}const pr=precio(E,cm,r);$('#pv').textContent=$$(pr);$('#wa').href=$('#wa4').href=arma(pr)},180)}
 function marca(){$('#txt').value=E.x;for(const k in MAX){const i=document.querySelector(`input[name=${k}][value="${E[k]}"]`);if(i)i.checked=true}}
 const prende=e=>{e.classList.remove('prende');void e.offsetWidth;e.classList.add('prende')};
 const luz=v=>{$('#pared').classList.toggle('off',!v);$('#llave').setAttribute('aria-checked',v);if(v)prende($('#pared'))};
@@ -168,17 +193,18 @@ $('#txt').oninput=e=>{const v=limpia(e.target.value);if(v!==e.target.value)e.tar
 $('#f').onchange=e=>{if(e.target.type==='radio'){E[e.target.name]=+e.target.value;pinta()}};$('#f').onsubmit=e=>e.preventDefault();
 $('#llave').onclick=()=>luz($('#pared').classList.contains('off'));
 $('#copia').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(enlace());b.textContent='Enlace copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar enlace del diseño',2200)};
+$('#wa3').href=wa('Hola, quiero ver cómo quedaría mi logo en un cartel de neón LED. Te lo mando por acá.');
 $('#wa2').href=wa('Hola, tengo un local y quiero consultar por el combo: cartel de neón LED, carteles NFC y web.');
 // diseños
 const G=[['Para tu local',{x:'abierto',l:0,c:1,t:1},1],['Para la cafetería',{x:'café',l:3,c:8,d:5,t:1}],['Para la habitación',{x:'dulces\nsueños',l:1,c:7,d:0,t:1}],['Para un casamiento',{x:'nos casamos',l:1,c:9,t:3},1],['Para un cumple de 15',{x:'mis 15',l:2,c:0,t:2},1],['Para la barra',{x:'BAR',l:5,c:3,t:1}],['Para el estudio',{x:'respirá',l:4,c:4,t:1}],['Para la academia',{x:'volar es\nposible',l:2,c:6,t:2},1]];
-const M=[];G.forEach(([n,o,g])=>{o={...ini,...o};const b=document.createElement('button');b.type='button';if(g)b.className='g';b.style.setProperty('--c',C[o.c][1]);b.innerHTML='<span class="halo"></span><span class="marco"></span><small></small>';b.querySelector('small').textContent=n;b.onclick=()=>{E={...o,p:E.p};marca();pinta();luz(true);$('#probador').scrollIntoView({block:'start'})};$('#gal').append(b);M.push([b.querySelector('.marco'),o])});
+const M=[];G.forEach(([n,o,g])=>{o={...ini,...o};const b=document.createElement('button');b.type='button';if(g)b.className='g';b.style.setProperty('--c',C[o.c][1]);b.innerHTML='<span class="halo"></span><span class="marco"></span><small></small>';b.querySelector('small').textContent=n;b.onclick=()=>{E={...o,p:E.p};marca();pinta();luz(true);$('.prob').scrollIntoView({block:'start'})};$('#gal').append(b);M.push([b.querySelector('.marco'),o])});
 const es=$('#esc');es.innerHTML='<div class="halo"></div><div class="marco"></div>';es.style.setProperty('--c',C[7][1]);M.push([es.querySelector('.marco'),{...ini,x:'modo\nnoche',l:2,c:7,d:0}]);
 $('#bri').oninput=e=>{es.style.setProperty('--b',e.target.value/100);$('#vb').textContent=e.target.value+' %'};
-const todo=()=>{pinta();M.forEach(([m,o])=>cartel(m,o))};
+const todo=()=>{pinta();M.forEach(([m,o],i)=>{const q=cartel(m,o);if(!i)$('#tp').innerHTML=T.map(t=>`<tr><td>${t} × ${Math.round(t*q.h/q.w)} cm</td><td>${$$(precio(o,t,q))}</td></tr>`).join('')});$('#pc').textContent=$$(PC)};
 // diseño compartido por enlace
 const q=new URLSearchParams(location.search);if(q.has('x')){E.x=limpia(q.get('x'));for(const k in MAX){const v=+q.get(k);if(Number.isInteger(v)&&v>=0&&v<MAX[k])E[k]=v}}
 marca();todo();luz(true);
-Promise.all(L.map(l=>document.fonts.load(`100px "${l[0]}"`,'añé'))).then(todo,()=>{});let z;addEventListener('resize',()=>{clearTimeout(z);z=setTimeout(()=>{ajusta($('#marco'));M.forEach(([m])=>ajusta(m))},80)});
+Promise.all(L.map(l=>document.fonts.load(`100px "${l[0]}"`,'añé'))).then(()=>{for(const k in memo)delete memo[k];todo()},()=>{});let z;addEventListener('resize',()=>{clearTimeout(z);z=setTimeout(()=>{ajusta($('#marco'));M.forEach(([m])=>ajusta(m))},80)});
 })();
 </script>
 </body>
