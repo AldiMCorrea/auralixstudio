@@ -135,7 +135,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:32px 0 44px}
 <details><summary>¿Pueden hacer mi logo?</summary><p>Sí, si se puede dibujar con líneas de luz. Mandalo por WhatsApp y te decimos si hay que simplificarlo. No hacemos marcas, escudos ni personajes de otros.</p></details>
 </div></div></section>
 
-<section id="precios"><h2>Precios</h2><p class="m">Dependen del ancho, del largo de la manguera y del acrílico. Estos son para una palabra corta en un renglón, como “abierto”.</p>
+<section id="precios"><h2>Precios</h2><p class="m">Dependen del ancho, del largo de la manguera y del acrílico. Estos son para un cartel a medida, con una palabra de hasta 7 letras en un renglón.</p>
 <div class="pre"><div><table><thead><tr><th scope="col">Medida aproximada</th><th scope="col">Precio</th></tr></thead><tbody id="tp"></tbody></table><p class="nota m" style="margin-top:14px">Precios en pesos argentinos. Un logo se cotiza aparte, según sus líneas y colores.</p></div>
 <div class="tuyo"><h3>El cartel que armaste</h3><p class="m" id="pt"></p><p class="pv" id="pv" aria-live="polite"></p><p class="nota m">Precio estimado. Te confirmamos el final antes de la seña.</p><a class="btn" id="wa4" target="_blank" rel="noopener" href="#">Pedirlo por WhatsApp</a><a class="btn sec" href="#probador">Cambiar el diseño</a></div></div>
 <div class="inc"><div><h3>Incluye</h3><p class="m">Manguera LED, acrílico transparente, fuente de 12 V, separadores para la pared y embalaje.</p></div><div><h3>Se suma aparte</h3><p class="m">Envío y colocación. El acrílico al contorno suma <span id="pc"></span>.</p></div></div></section>
@@ -160,9 +160,9 @@ function trazo(txt,font){const c=document.createElement('canvas'),g=c.getContext
  while(ch){ch=0;for(let s=0;s<2;s++){const q=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!a[i])continue;let b=0,t=0;for(let k=0;k<8;k++){b+=a[i+N[k]];if(!a[i+N[k]]&&a[i+N[(k+1)%8]])t++}if(b<2||b>6||t!==1)continue;const n=a[i-W],e=a[i+1],o=a[i-1],u=a[i+W];if(s?(n*e*o||n*u*o):(n*e*u||e*u*o))continue;q.push(i)}if(q.length)ch=1;q.forEach(i=>a[i]=0)}}
  let r=0;for(let i=W;i<a.length-W-1;i++){if(!a[i])continue;if(a[i+1])r++;if(a[i+W])r++;if(a[i+W+1]&&!a[i+1]&&!a[i+W])r+=Math.SQRT2;if(a[i+W-1]&&!a[i-1]&&!a[i+W])r+=Math.SQRT2}return r/E}
 const memo={},tz=(t,f)=>memo[f+t]??=trazo(t,f);
-const PC=16000;
+const PC=35000;
 function precio(o,cm,q){const k=cm/q.w,em=o.x.split('\n').reduce((s,t)=>s+(t.trim()?tz(t,L[o.l][0]):0),0);let dib=0;if(o.d){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',D[o.d][1]);dib=p.getTotalLength()/100*.95}
- const m=(em+dib)*k,A=m*1.0417,f=A<=2?22200:A<=3?29800:42500*Math.max(1,Math.ceil(A/5));return Math.ceil((41200+f+13550*m+209300*cm*(cm*q.h/q.w)/1e4+(o.a?PC:0))/1000)*1000}
+ const m=(em+dib)*k,A=m*1.0417,f=A<=2?50750:A<=3?68300:97300*Math.max(1,Math.ceil(A/5));return Math.ceil((38500+f+14170*m+479500*cm*(cm*q.h/q.w)/1e4+(o.a?PC:0))/1000)*1000}
 const $$=n=>'$'+n.toLocaleString('es-AR');
 const limpia=x=>String(x).replace(/\r/g,'').split('\n').slice(0,3).join('\n').slice(0,42);
 // un cartel tiene tres capas: acrílico, tubo apagado y luz
