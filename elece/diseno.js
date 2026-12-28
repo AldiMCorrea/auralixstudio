@@ -1,11 +1,13 @@
 // Dibuja la tapa personalizada y las hojas de adentro en canvas. Lo usan el estudio 3D, las miniaturas del carrito y las herramientas
 const LETRA = { clasica: ['Clásica', 'Gloock', 400, 1], moderna: ['Moderna', 'Figtree', 600, .92], manuscrita: ['Manuscrita', 'Allura', 400, 1.3], redonda: ['Redonda', 'Baloo 2', 600, 1] };
+// Letras de las remeras: las de la tapa y cuatro con más presencia
+const LETREM = { ...LETRA, deportiva: ['Deportiva', 'Anton', 400, 1.15], universitaria: ['Universitaria', 'Graduate', 400, 1], retro: ['Retro', 'Pacifico', 400, 1], marcador: ['Marcador', 'Permanent Marker', 400, 1] };
 const TINTA = { ciruela: ['Ciruela', '#5a1746'], negro: ['Negro', '#1b1719'], dorado: ['Dorado', '#b98a3c'], rosa: ['Rosa', '#e37a9e'], blanco: ['Blanco', '#ffffff'] };
 const LUGAR = { arriba: ['Arriba', .17], centro: ['Al centro', .5], abajo: ['Abajo', .82] };
 const DISENO = { x: '', l: 'clasica', c: 'ciruela', p: 'centro', e: 'si' };
 const AW = 704, AH = 998;
 const lienzo = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
-const cargarLetras = () => Promise.all(Object.values(LETRA).map(([, f, w]) => document.fonts.load(`${w} 60px "${f}"`, 'Áñ').catch(() => 0)));
+const cargarLetras = (l = LETRA) => Promise.all(Object.values(l).map(([, f, w]) => document.fonts.load(`${w} 60px "${f}"`, 'Áñ').catch(() => 0)));
 function renglones(g, t, max) {
   const pal = t.split(/\s+/).filter(Boolean); let mejor = null;
   for (let n = 1; n <= Math.min(4, pal.length); n++) {

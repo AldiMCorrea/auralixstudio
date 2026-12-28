@@ -2,6 +2,7 @@
 const TELEFONO = '5493513537473';
 const PRECIO = { semana: 28000, dia: 34000, cuaderno: null, pediatrico: null, remera: 19000, enmarcado: null, ramo: null, eventos: null, tarjetas: null, stickers: null, fotos: null };
 const MINREM = 10; // la remera vale $19.000 desde 10 unidades
+const TALLES = ['S', 'M', 'L', 'XL', 'XXL'];
 const COLEC = { magna: 'Magna', pulso: 'Pulso', nova: 'Nova', floral: 'Florales y más', ped: 'Pediátricos' };
 const TAPAS = [
   ['oceano', 'Magna Océano', 'magna', 'Tinta azul con vetas doradas.'],

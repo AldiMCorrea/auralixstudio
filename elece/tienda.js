@@ -128,7 +128,7 @@ function ver(id, o = {}) {
   })();
 }
 const lienzoDe = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return [c, c.getContext('2d')]; };
-const ponerLetras = () => new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Allura&family=Baloo+2:wght@600&display=swap'; l.onload = () => cargarLetras().then(r); l.onerror = r; document.head.append(l); setTimeout(r, 2500); });
+const ponerLetras = () => new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Baloo+2:wght@600&family=Graduate&family=Pacifico&family=Permanent+Marker&display=swap'; l.onload = () => cargarLetras().then(r); l.onerror = r; document.head.append(l); setTimeout(r, 2500); });
 $('#ficha').addEventListener('close', () => { turno++; agenda?.fin(); agenda = null; });
 // Un link con un diseño abre el estudio directamente
 function deLink() { const h = location.hash.slice(1); if (!h.startsWith('tapa=')) return; const q = new URLSearchParams(h), id = q.get('tapa'); if (!tiene(porId, id) || id === 'propia') return; const s = (q.get('s') || '').split(':'), cod = s[0] === 'cuaderno' ? `cu:${id}:${s[1]}:${s[2]}` : `ag:${id}:${s.join(':')}`; ver(id, { cod: datosDe(cod) ? cod : null, d: Object.fromEntries(q) }); }
@@ -137,6 +137,7 @@ function deLink() { const h = location.hash.slice(1); if (!h.startsWith('tapa=')
 const IMGEN = (a, b) => `img/enmarcado${b === 'metal' ? '-metal' : a.startsWith('foto') ? '-' + a : ''}.webp`;
 const EVENTO = { casamiento: ['casamiento', 'Nos casamos', 'Lucía y Martín'], quince: ['15 años', 'Mis 15 años', 'Sofía'], cumple: ['cumpleaños', 'Te invito a mi cumple', 'Julieta'], bautismo: ['bautismo', 'Mi bautismo', 'Benjamín'], baby: ['baby shower', 'Baby shower', 'Esperando a Emma'], otro: ['otro evento', 'Te invitamos', 'Nuestro evento'] }, FOTOEV = ['lirios', 'volado', 'encaje', 'vegetal'], ESTEV = { lirios: 'modelo sobre de lirios', volado: 'modelo volado y lacre', encaje: 'modelo encaje y perla', vegetal: 'modelo foto y papel vegetal', flores: 'estilo con flores', clasica: 'estilo clásico', ciruela: 'estilo color pleno' };
 const DIA = { boda: 'de tu boda', bebe: 'del nacimiento de tu bebé', recibida: 'de tu recibida', otro: 'de tu día especial' };
+const CUADRO = { bebe: ['enmarcado-bebe', 'Cuadro de vidrio con flores secas, huellitas, juguetes y la tarjeta de nacimiento de Emma'], recibida: ['enmarcado-recibida', 'Cuadro de vidrio con flores secas, birrete, diploma y tarjeta de recibida'] }, cuadro = d => CUADRO[d] || ['enmarcado-fotos', 'Cuadro de vidrio con flores secas y seis fotos familiares'];
 const MARCO = { original: 'título original', copia: 'copia de título', foto: 'foto', fotos: 'varias fotos' }, ESTILO = { flores: 'con flores secas', metal: 'marco metálico, sin flores' };
 const CLAVE = 'elece-carrito'; let carro = [];
 const remeras = () => carro.filter(x => x.id.startsWith('re:')).reduce((s, x) => s + x.c, 0);
@@ -144,7 +145,7 @@ function datosDe(id, nrem = remeras()) {
   const [k, a, b, c, d] = String(id).split(':'), t = tiene(porId, a) ? porId[a] : null;
   if (k === 're') return ['negra', 'blanca'].includes(a) ? { n: 'Remera ' + a, det: '', precio: nrem >= MINREM ? PRECIO.remera : null, img: `img/remera-${a}.webp`, r: 1 } : null;
   if (k === 'en') return tiene(MARCO, a) && tiene(ESTILO, b) ? { n: 'Enmarcado de ' + MARCO[a], det: ESTILO[b], precio: PRECIO.enmarcado, img: IMGEN(a, b) } : null;
-  if (k === 'ra') return tiene(DIA, a) ? { n: 'Ramo enmarcado con fotos', det: DIA[a], precio: PRECIO.ramo, img: 'img/enmarcado-fotos.webp' } : null;
+  if (k === 'ra') return tiene(DIA, a) ? { n: 'Ramo enmarcado con fotos', det: DIA[a], precio: PRECIO.ramo, img: `img/${cuadro(a)[0]}.webp` } : null;
   if (k === 'ev') return tiene(EVENTO, a) && tiene(ESTEV, b) ? { n: 'Tarjetas para ' + EVENTO[a][0], det: ESTEV[b], precio: PRECIO.eventos, ...(FOTOEV.includes(b) ? { img: `img/tarjeta-${b}.webp` } : { esc: 'ev', e: b }) } : null;
   if (k === 'tc') return { n: 'Tarjetas de contacto', det: 'diseño incluido', precio: PRECIO.tarjetas, esc: 'ma' };
   if (k === 'st') return { n: 'Stickers personalizados', det: 'diseño incluido', precio: PRECIO.stickers, esc: 'ma' };
@@ -202,6 +203,7 @@ $('#mx').onclick = () => { logoMa = ''; $('#mx').hidden = true; pintarMa(); };
 $('#fma').onsubmit = e => { e.preventDefault(); const nm = $('#mn').value.trim(); if (!nm && !logoMa) { $('#mnota').textContent = 'Escribí el nombre de tu marca o subí tu logo para agregarla.'; return $('#mn').focus(); } $('#mnota').textContent = NOTAMA; propia(); const q = val('mq'), x = [`${cant('#mk', 100)} unidades`, logoMa ? 'con mi logo (lo mando por WhatsApp)' : `marca «${nm}»`, $('#mc').value.trim(), 'color ' + COLMA.find(c => c[1] === val('mh'))[0].toLowerCase()].filter(Boolean).join(', '); if (q !== 'stickers') agregar('tc:marca', 1, x); if (q !== 'tarjetas') agregar('st:marca', 1, x); };
 
 // Ramo
+$('#fra').onchange = e => { if (e.target.name !== 'rd') return; const [a, t] = cuadro(e.target.value); $('#rimg').src = `img/${a}.webp`; $('#rimg').alt = t; if ($('#rimg').getBoundingClientRect().bottom < innerHeight * .4) $('#rimg').parentNode.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
 $('#fra').onsubmit = e => { e.preventDefault(); const f = $('#rfecha').value.trim(); agregar('ra:' + val('rd'), 1, [f && 'fecha: ' + f, $('#rmas').value.trim()].filter(Boolean).join(', ')); };
 
 // Fotos
@@ -227,18 +229,21 @@ $('#nuevo').onclick = () => { carro = []; ultimo = {}; $('#no').value = ''; pint
 // Probador de remeras: todo se dibuja en el navegador
 const TINTAS = [['Rosa', '#f9b9cd'], ['Blanco', '#ffffff'], ['Ciruela', '#7b2460'], ['Negro', '#161214'], ['Dorado', '#e0ad4a'], ['Verde', '#2f7d5b'], ['Azul', '#2f6fb5']], lz = $('#lienzo'), remera = {}; let logo = null, tocado = false;
 $('#rcol').innerHTML = TINTAS.map(([n, h], i) => `<label title="${n}"><input type="radio" name="rk" value="${h}" aria-label="${n}"${i ? '' : ' checked'}><span style="--k:${h}"></span></label>`).join('');
+$('#rlet').innerHTML = Object.entries(LETREM).map(([k, [n, f]], i) => `<label><input type="radio" name="rt" value="${k}"${i ? '' : ' checked'}><span><i style="font-family:'${f}'">${n}</i></span></label>`).join('');
 // Ejemplos: el mismo logo en versión clara para la negra y oscura para la blanca
 const EJREM = { shine: 'Shine Nails', servitec: 'ServiTec', auralix: 'AURALIX' }, ejLogo = {}; let ejr = 'shine';
 $('#rejs').innerHTML = ['negra', 'blanca'].flatMap(c => Object.entries(EJREM).map(([k, n]) => `<label title="${n}, ${c}"><input type="radio" name="rj" value="${k}:${c}" aria-label="Remera ${c} con el logo de ${n}"><span><canvas width="260" height="284"></canvas></span></label>`)).join('');
 // lado: 'grande' o 'chica' en el frente, 'espalda' con la estampa grande
-function unaRem(g, z, x, y, aw, lado, { c, logo, texto, tinta, ej }) {
+function unaRem(g, z, x, y, aw, lado, { c, logo, texto, tinta, ej, letra }) {
+  const [, fam, peso, ek] = LETREM[letra] || LETREM.clasica, fu = s => `${peso} ${s}px "${fam}", Georgia, serif`;
   const esp = lado === 'espalda', chica = lado === 'chica', im = remera[c + (esp ? '-espalda' : '')]; if (!im?.naturalWidth) return; const ah = aw * im.height / im.width;
   g.save(); g.shadowColor = '#5a174655'; g.shadowBlur = 46 * z; g.shadowOffsetY = 26 * z; g.drawImage(im, x, y, aw, ah); g.restore();
   const cx = x + aw * (chica ? .635 : .5), cy = y + ah * (chica ? .3 : esp ? .36 : .42), mw = aw * (chica ? .17 : ej || esp ? .46 : .42), mh = ah * (chica ? .13 : ej || esp ? .3 : .36); g.globalAlpha = .95;
   if (logo) { if (logo.naturalWidth || logo.width) { const e = Math.min(mw / logo.width, mh / logo.height); g.drawImage(logo, cx - logo.width * e / 2, cy - logo.height * e / 2, logo.width * e, logo.height * e); } }
   else {
-    const pal = texto.split(/\s+/).filter(Boolean), L = []; for (const p of pal) L.length && (L.at(-1) + ' ' + p).length <= Math.max(7, Math.ceil(pal.join(' ').length / 3)) ? L[L.length - 1] += ' ' + p : L.push(p);
-    if (L.length) { g.font = '100px Gloock, Georgia, serif'; const t = Math.min(mw / Math.max(...L.map(l => g.measureText(l).width)) * 100, mh / L.length / 1.02, aw * (chica ? .06 : .16)); g.font = `${t}px Gloock, Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = tinta; L.forEach((l, i) => g.fillText(l, cx, cy + (i - (L.length - 1) / 2) * t * 1.02)); }
+    const pal = texto.split(/\s+/).filter(Boolean), tope = aw * (chica ? .062 : .17) * ek; let L = [], t = 0; g.font = fu(100);
+    for (let n = 1; n <= Math.min(4, pal.length); n++) { const M = ['']; for (const p of pal) { const a = M.at(-1); if (a && M.length < n && (a + ' ' + p).length > texto.length / n * 1.12) M.push(p); else M[M.length - 1] = a ? a + ' ' + p : p; } const u = Math.min(mw / Math.max(...M.map(l => g.measureText(l).width)) * 100, mh / M.length / 1.12, tope); if (u > t * 1.05) { t = u; L = M; } }
+    if (L.length) { g.font = fu(t); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = tinta; L.forEach((l, i) => g.fillText(l, cx, cy + (i - (L.length - 1) / 2) * t * 1.12)); }
   }
   g.globalAlpha = 1;
 }
@@ -248,7 +253,7 @@ function pintarRem(lz, o) {
 }
 function dibujar() {
   const c = val('rc'); $$('[name=rj]').forEach(r => r.checked = r.value === `${ejr}:${c}`);
-  pintarRem(lz, { c, lado: val('rl'), logo: ejr ? ejLogo[ejr + c] : logo, texto: $('#rt').value.trim() || 'Tu marca', tinta: val('rk'), ej: ejr });
+  pintarRem(lz, { c, lado: val('rl'), logo: ejr ? ejLogo[ejr + c] : logo, texto: $('#rt').value.trim() || 'Tu marca', tinta: val('rk'), ej: ejr, letra: val('rt') });
 }
 const ladoEj = k => k === 'auralix' ? 'grande' : 'ambas';
 const miniRem = () => $$('[name=rj]').forEach(r => { const [k, c] = r.value.split(':'); pintarRem($('canvas', r.parentNode), { c, lado: ladoEj(k), logo: ejLogo[k + c], ej: k }); });
@@ -257,21 +262,44 @@ $$('[name=rj]').forEach(r => r.onchange = () => { const [k, c] = r.value.split('
 const tintaPor = c => { if (!tocado) $(`[name=rk][value="${c === 'negra' ? '#f9b9cd' : '#7b2460'}"]`).checked = true; }, mia = () => { ejr = ''; dibujar(); };
 for (const c of ['negra', 'blanca', 'negra-espalda', 'blanca-espalda']) { remera[c] = new Image(); remera[c].onload = () => { miniRem(); dibujar(); }; remera[c].src = `img/remera-${c}.webp?v=2`; }
 document.fonts?.load('100px Gloock').then(dibujar, () => {});
-const cantRem = () => Math.max(1, Math.min(999, parseInt($('#rq').value) || 1));
-const precioRem = () => { const n = cantRem(); $('#rp').textContent = n >= MINREM ? `${n} remeras: ${plata(n * PRECIO.remera)}` : `Desde ${MINREM} unidades salen ${plata(PRECIO.remera)} cada una. Por ${n}, te pasamos el precio por WhatsApp.`; };
+$('#rtal').innerHTML = TALLES.map(t => `<div><b>${t}</b><div class="cant"><button type="button" data-t="${t}" data-d="-1" aria-label="Quitar una ${t}">−</button><input data-tal="${t}" inputmode="numeric" value="0" aria-label="Cantidad en talle ${t}"><button type="button" data-t="${t}" data-d="1" aria-label="Sumar una ${t}">+</button></div></div>`).join('');
+const talle = t => $(`[data-tal="${t}"]`), nTalle = t => Math.max(0, Math.min(999, parseInt(talle(t).value) || 0)), cantRem = () => TALLES.reduce((s, t) => s + nTalle(t), 0);
+const precioRem = () => { const n = cantRem(); $('#rp').textContent = !n ? `Podés mezclar talles: desde ${MINREM} en total salen ${plata(PRECIO.remera)} cada una.` : n >= MINREM ? `${n} remeras: ${plata(n * PRECIO.remera)}` : `Llevás ${n}. Desde ${MINREM} salen ${plata(PRECIO.remera)} cada una; por menos, te pasamos el precio por WhatsApp.`; };
 $$('[name=rc]').forEach(r => r.onchange = () => { tintaPor(r.value); dibujar(); });
-$$('[name=rl]').forEach(r => r.onchange = dibujar); $('#rcol').onchange = () => { tocado = true; mia(); }; $('#rt').oninput = mia;
+$$('[name=rl]').forEach(r => r.onchange = dibujar); $('#rcol').onchange = () => { tocado = true; mia(); }; $('#rt').oninput = mia; $('#rlet').onchange = mia;
+new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); letras ||= ponerLetras(); letras.then(() => cargarLetras(LETREM)).then(dibujar); }).observe($('#remeras'));
 const NOTA = $('#rn').textContent;
 $('#rf').onchange = e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { if (!i.width) { i.width = i.height = 600; } logo = i; $('#rx').hidden = false; $('#rn').textContent = NOTA; mia(); }; i.onerror = () => { $('#rn').textContent = 'No pudimos abrir ese archivo. Probá con un PNG o JPG.'; }; i.src = u; e.target.value = ''; };
 $('#rx').onclick = () => { logo = null; $('#rx').hidden = true; mia(); };
-$$('[data-rq]').forEach(b => b.onclick = () => { $('#rq').value = Math.max(1, Math.min(999, cantRem() + +b.dataset.rq)); precioRem(); });
-$('#rq').oninput = precioRem; $('#rq').onblur = () => { $('#rq').value = cantRem(); precioRem(); };
-$('#radd').onclick = () => { if (ejr && !logo && !$('#rt').value.trim()) { $('#rn').textContent = 'Ese logo es un ejemplo. Escribí tu marca o subí tu logo para agregarla.'; $('#rt').focus(); return mia(); } if (ejr) mia(); $('#rn').textContent = NOTA; const t = $('#rt').value.trim(), l = { ambas: 'frente chica y espalda grande', chica: 'solo frente, chica en el pecho', grande: 'solo frente, grande al centro' }[val('rl')]; agregar('re:' + val('rc'), cantRem(), logo ? `mi logo, ${l} (lo mando por WhatsApp)` : t ? `«${t}» en ${TINTAS.find(x => x[1] === val('rk'))[0].toLowerCase()}, ${l}` : 'a definir'); };
+$('#rtal').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; talle(b.dataset.t).value = Math.max(0, Math.min(999, nTalle(b.dataset.t) + +b.dataset.d)); precioRem(); };
+$('#rtal').oninput = precioRem; $('#rtal').addEventListener('focusin', e => { if (e.target.dataset.tal) e.target.select(); }); $('#rtal').addEventListener('focusout', e => { const t = e.target.dataset.tal; if (t) { e.target.value = nTalle(t); precioRem(); } });
+$('#radd').onclick = () => { if (ejr && !logo && !$('#rt').value.trim()) { $('#rn').textContent = 'Ese logo es un ejemplo. Escribí tu marca o subí tu logo para agregarla.'; $('#rt').focus(); return mia(); } if (ejr) mia(); $('#rn').textContent = NOTA; const t = $('#rt').value.trim(), l = { ambas: 'frente chica y espalda grande', chica: 'solo frente, chica en el pecho', grande: 'solo frente, grande al centro' }[val('rl')]; if (!cantRem()) { $('#rp').textContent = 'Elegí cuántas querés de cada talle para agregarlas.'; return talle(TALLES[1]).focus(); } const det = logo ? `mi logo, ${l} (lo mando por WhatsApp)` : t ? `«${t}», letra ${LETREM[val('rt')][0].toLowerCase()} en ${TINTAS.find(x => x[1] === val('rk'))[0].toLowerCase()}, ${l}` : 'estampa a definir'; for (const t of TALLES) if (nTalle(t)) agregar('re:' + val('rc'), nTalle(t), `talle ${t}, ${det}`); TALLES.forEach(t => talle(t).value = 0); precioRem(); };
 $('#rg').onclick = () => { const c = document.createElement('canvas'); c.width = lz.width; c.height = lz.height; const q = c.getContext('2d'); q.fillStyle = '#f9d5e1'; q.fillRect(0, 0, c.width, c.height); q.drawImage(lz, 0, 0); const a = document.createElement('a'); a.download = 'mi-remera-elece.png'; a.href = c.toDataURL('image/png'); a.click(); };
 
 // Precios y stock del panel: pisan los de datos.js
 if (SB) api('productos?select=id,tipo,precio,estado').then(r => r.ok ? r.json() : []).then(l => { l.forEach(({ id, tipo, precio, estado }) => { if (tipo === 'precio') { if (id in PRECIO) PRECIO[id] = precio; } else if (tiene(porId, id)) { porId[id].agotado = estado === 'agotado'; porId[id].oculto = estado === 'oculto'; } }); carro = carro.filter(x => datosDe(x.id)); pintar(); precioRem(); notaMarco(); pintarCarro(); }).catch(() => {});
 pintar(); precioRem(); notaMarco(); pintarEv(); pintarMa(); pintarCarro(); deLink(); addEventListener('hashchange', deLink);
+
+// Encabezado: menú de categorías y buscador de toda la tienda
+{
+  const CAT = { tapas: ['Agendas y cuadernos', 'Con tu nombre, en 3D', 'agenda cuaderno tapa a5 semanal diaria perpetua pediatrico'], remeras: ['Remeras', 'Con tu logo o tu texto', 'remera estampa dtf vinilo ropa uniforme talle camiseta'], eventos: ['Eventos', 'Invitaciones, sobres y tarjetas', 'evento invitacion casamiento boda quince cumpleaños sobre fiesta tarjeta'], marca: ['Tu marca', 'Stickers y tarjetas', 'marca logo sticker etiqueta tarjeta contacto personal'], ramo: ['Tu ramo', 'Tu día especial, en vidrio', 'ramo flores boda casamiento nacimiento bebe recibida cuadro'], enmarcados: ['Enmarcados', 'Títulos, fotos y flores', 'enmarcado marco titulo diploma cuadro foto vidrio'], fotos: ['Fotos', 'Impresas desde el celular', 'foto impresion imprimir polaroid'], comprar: ['Cómo comprar', 'Pasos, envíos y preguntas', 'comprar envio andreani uber retiro pago transferencia ayuda'] };
+  const mini = id => $('#p-' + id + ' img')?.getAttribute('src'), mega = $('#mega'), catb = $('#catb'), gr = $('#gr'), gq = $('#gq');
+  const fila = id => `<a href="#${id}">${mini(id) ? `<img src="${mini(id)}" width="52" height="52" alt="">` : ''}<span><b>${CAT[id][0]}</b><small>${CAT[id][1]}</small></span></a>`;
+  mega.innerHTML = `<div class="mcat">${Object.keys(CAT).filter(k => k !== 'comprar').map(fila).join('')}</div><div class="mcol"><b>Tapas por colección</b>${Object.entries(COLEC).map(([k, n]) => `<a href="#tapas" data-mc="${k}">${n}</a>`).join('')}</div>`;
+  const menu = si => { mega.hidden = !si; catb.setAttribute('aria-expanded', si); };
+  catb.onclick = () => { gr.hidden = true; menu(mega.hidden); };
+  mega.onclick = e => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.mc) ponerCol(a.dataset.mc); menu(false); };
+  const palabras = () => llano(gq.value.trim()).split(/\s+/).filter(Boolean).map(x => x.length > 4 ? x.replace(/s$/, '') : x);
+  const hallar = () => { const q = palabras(); return { s: Object.keys(CAT).filter(k => q.every(x => llano(CAT[k].join(' ')).includes(x))), t: TAPAS.filter(t => !t.oculto && t.c !== 'propia' && q.every(x => llano(`${t.n} ${t.d} ${COLEC[t.c]}`).includes(x))) }; };
+  const buscar = () => { menu(false); if (!palabras().length) { gr.hidden = true; return; } const { s, t } = hallar(); gr.innerHTML = s.map(fila).join('') + t.slice(0, 5).map(t => `<button type="button" data-gv="${t.id}"><img src="${t.foto}" width="52" height="52" alt=""><span><b>${t.n}</b><small>${t.agotado ? 'Sin stock' : desde(t)}</small></span></button>`).join('') + (t.length > 5 ? `<button type="button" data-gt>Ver las ${t.length} tapas</button>` : '') || `<p>No encontramos eso. <a href="${esc(waUrl('¡Hola Elecé! Estoy buscando: ' + gq.value.trim()))}" target="_blank" rel="noopener">Preguntanos por WhatsApp</a></p>`; gr.hidden = false; };
+  const verTapas = () => { $('#q').value = gq.value; col = 'todas'; pintar(); irA('tapas'); };
+  gq.oninput = gq.onfocus = buscar;
+  gr.onclick = e => { const b = e.target.closest('a,button'); if (!b) return; gr.hidden = true; if (b.dataset.gv) ver(b.dataset.gv); else if ('gt' in b.dataset) verTapas(); };
+  $('#gf').onsubmit = e => { e.preventDefault(); if (!palabras().length) return gq.focus(); const { s, t } = hallar(); if (!s.length && !t.length) return buscar(); gr.hidden = true; gq.blur(); if (s.length) irA(s[0]); else if (t.length === 1) ver(t[0].id); else verTapas(); };
+  document.addEventListener('click', e => { if (!e.target.closest('#mega,#catb')) menu(false); if (!e.target.closest('#gf')) gr.hidden = true; });
+  $('#cab').addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!mega.hidden) { menu(false); catb.focus(); } if (!gr.hidden) { gr.hidden = true; gq.focus(); } });
+  $('#cab').addEventListener('focusout', e => { if (!e.relatedTarget) return; if (!e.relatedTarget.closest('#mega,#catb')) menu(false); if (!e.relatedTarget.closest('#gf')) gr.hidden = true; });
+}
 
 // Vidrio líquido: refracción en los bordes. Solo Chromium admite filtros SVG en backdrop-filter; el resto usa el desenfoque del CSS
 (() => {
@@ -284,5 +312,5 @@ pintar(); precioRem(); notaMarco(); pintarEv(); pintarMa(); pintarCarro(); deLin
   const lente = el => { const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h || el._t === w + 'x' + h) return; el._t = w + 'x' + h; const id = el._id ||= 'lente' + n++, r = Math.min(parseFloat(getComputedStyle(el).borderRadius) || 0, h / 2, w / 2); $('#' + id)?.remove();
     const f = document.createElementNS(NS, 'filter'); f.id = id; for (const [k, v] of Object.entries({ x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' })) f.setAttribute(k, v);
     f.innerHTML = `<feImage href="${mapa(w, h, r, Math.min(34, h / 2))}" x="0" y="0" width="${w}" height="${h}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="${h > 120 ? 6 : 4}" result="b"/><feDisplacementMap in="b" in2="m" scale="${Math.min(90, h * .9)}" xChannelSelector="R" yChannelSelector="G"/>`; svg.append(f); el.style.backdropFilter = `url(#${id}) saturate(1.5)`; };
-  const ro = new ResizeObserver(es => es.forEach(e => lente(e.target))); $$('.cab, .panel, .dock').forEach(e => ro.observe(e));
+  const ro = new ResizeObserver(es => es.forEach(e => lente(e.target))); $$('.panel, .dock').forEach(e => ro.observe(e));
 })();
