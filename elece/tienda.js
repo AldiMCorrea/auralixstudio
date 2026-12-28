@@ -2,7 +2,7 @@
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const plata = n => '$' + n.toLocaleString('es-AR'), llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), porId = Object.fromEntries(TAPAS.map(t => [t.id, t]));
-const waUrl = t => `https://wa.me/${TELEFONO}?text=${encodeURIComponent(t)}`, CONS = 'A consultar';
+const waUrl = t => `https://wa.me/${TELEFONO}?text=${encodeURIComponent(t)}`, CONS = 'A consultar', tiene = (o, k) => typeof k === 'string' && Object.hasOwn(o, k);
 $$('[data-wa]').forEach(a => { a.href = waUrl(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 const abrir = d => { $$('dialog[open]').forEach(x => x !== d && x.close()); if (!d.open) d.showModal(); d.scrollTop = 0; };
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.cerrar')) d.close(); }));
@@ -20,7 +20,7 @@ addEventListener('popstate', deHash); deHash(); addEventListener('load', () => {
 // Video de portada: una filmación de 8 escenas de 2,8 s. El cartel dice qué se ve y abre esa pestaña
 {
   const v = $('.peli'), caja = $('.ahora'), dice = $('.dice', caja), link = $('a', caja), bot = $('button', caja), chica = matchMedia('(max-width:820px)'), ESCENAS = [
-    ['tapas', 'Agendas', 'Con tu nombre, tu frase o tu diseño en la tapa.', 'Ver agendas'],
+    ['tapas', 'Agendas', 'Escribí tu nombre y mirala en 3D antes de pedirla.', 'Diseñar la mía'],
     ['tapas', 'Florales y pediátricos', 'Cuadernos para seguir los controles de tu bebé, y tapas con flores.', 'Ver tapas'],
     ['remeras', 'Remeras', 'Con tu logo chico adelante y grande en la espalda.', 'Probar mi remera'],
     ['eventos', 'Invitaciones', 'La invitación, el sobre y las tarjetas de tu fiesta.', 'Ver modelos'],
@@ -46,10 +46,11 @@ $('.chips').innerHTML = [['todas', 'Todas'], ...Object.entries(COLEC)].map(([k, 
 const desde = t => t.c === 'ped' ? PRECIO.pediatrico ? plata(PRECIO.pediatrico) : 'Precio a consultar' : 'Desde ' + plata(PRECIO.semana);
 function pintar() {
   const q = llano($('#q').value.trim()).split(/\s+/).filter(Boolean).map(x => x.length > 4 ? x.replace(/s$/, '') : x);
-  const l = TAPAS.filter(t => !t.oculto && (col === 'todas' || t.c === col) && q.every(x => llano(`${t.n} ${t.d} ${COLEC[t.c]} ${t.c === 'ped' ? 'cuaderno pediatrico bebe' : 'agenda cuaderno'}`).includes(x)));
+  const l = TAPAS.filter(t => !t.oculto && t.c !== 'propia' && (col === 'todas' || t.c === col) && q.every(x => llano(`${t.n} ${t.d} ${COLEC[t.c]} ${t.c === 'ped' ? 'cuaderno pediatrico bebe' : 'agenda cuaderno'}`).includes(x)));
   $$('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === col));
   const corta = !enteras && col === 'todas' && !q.length && l.length > 8; $('#vermas').parentNode.hidden = !corta; $('#vermas').textContent = `Ver las ${l.length} tapas`;
-  $('#grilla').innerHTML = (corta ? l.slice(0, 8) : l).map(t => `<button type="button" class="tapa${t.agotado ? ' no' : ''}" data-ver="${t.id}"><img src="${t.img}" width="800" height="1000" loading="lazy" alt=""><span class="et vidrio"><strong>${t.n}</strong><small>${t.agotado ? 'Sin stock' : desde(t)}</small></span></button>`).join('');
+  const mia = !porId.propia.oculto && !porId.propia.agotado && col === 'todas' && !q.length ? `<button type="button" class="tapa mia" data-ver="propia"><span class="fot"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M4.5 15v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg><b>Subí tu foto o tu diseño</b></span><span class="et"><strong>Tu propia tapa</strong><small>${desde(porId.propia)}</small></span></button>` : '';
+  $('#grilla').innerHTML = mia + (corta ? l.slice(0, 7) : l).map(t => `<button type="button" class="tapa${t.agotado ? ' no' : ''}" data-ver="${t.id}"><span class="fot"><img src="${t.foto}" width="800" height="1000" loading="lazy" alt=""></span><span class="et"><strong>${t.n}</strong><small>${t.agotado ? 'Sin stock' : desde(t)}</small></span></button>`).join('');
   $('#nada').hidden = l.length > 0;
   $$('[data-p]').forEach(b => b.textContent = plata(PRECIO[b.dataset.p]));
 }
@@ -59,28 +60,85 @@ $('#q').oninput = () => { if ($('#q').value) col = 'todas'; pintar(); };
 $('#todas').onclick = () => ponerCol('todas');
 $('#vermas').onclick = () => { enteras = true; pintar(); $$('.tapa')[8]?.focus({ preventScroll: true }); };
 $$('[data-col]').forEach(a => a.addEventListener('click', () => ponerCol(a.dataset.col)));
-$('#grilla').onclick = e => { const b = e.target.closest('[data-ver]'); if (b) ver(b.dataset.ver); };
+$('#grilla').onclick = e => { const b = e.target.closest('[data-ver]'); if (b) ver(b.dataset.ver, { desde: $('.fot', b) }); };
+$('#grilla').addEventListener('pointerover', () => { motor(); }, { once: true });
+$$('[data-disenar]').forEach(b => b.onclick = e => { e.preventDefault(); ver(b.dataset.disenar); });
 
 // Ficha: el código del producto guarda lo elegido, por ejemplo ag:oceano:semana:2027:blanca
 const TIPO = { semana: 'Agenda semana a la vista', dia: 'Agenda día por día', cuaderno: 'Cuaderno' }, FECHA = { 2027: 'con fechas 2027', perpetua: 'perpetua, sin fechas' }, RAYA = { liso: 'liso', punteado: 'punteado', rayado: 'rayado', cuadriculado: 'cuadriculado' }, HOJA = { blanca: 'hojas blancas', natural: 'hojas naturales' };
 const radios = (n, t, o) => `<fieldset data-g="${n}"><legend>${t}</legend><div class="op">${o.map(([v, l, x], i) => `<label><input type="radio" name="${n}" value="${v}"${i ? '' : ' checked'}><span>${l}${x ? `<small>${x}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
 const val = n => $(`[name=${n}]:checked`)?.value;
-function ver(id) {
-  const t = porId[id], ped = t.c === 'ped', p = k => PRECIO[k] ? plata(PRECIO[k]) : CONS; let q = 1;
-  $('#fcont').innerHTML = `<img src="${t.img}" width="800" height="1000" alt="${ped ? 'Cuaderno pediátrico' : 'Tapa'} ${t.n}"><div class="fd"><div><h2 id="ft">${t.n}</h2><p>${ped ? 'Cuaderno pediátrico. ' : ''}${t.d}</p></div>${ped ? '' : radios('ft', 'Qué va adentro', [['semana', 'Semana a la vista', p('semana')], ['dia', 'Día por día', p('dia')], ['cuaderno', 'Cuaderno', p('cuaderno')]]) + radios('ff', 'Fechas', [['2027', '2027'], ['perpetua', 'Perpetua']]) + radios('fr', 'Hojas del cuaderno', [['liso', 'Lisas'], ['punteado', 'Punteadas'], ['rayado', 'Rayadas'], ['cuadriculado', 'Cuadriculadas']]) + radios('fh', 'Papel', [['blanca', 'Blanco'], ['natural', 'Natural de caña']])}
-  <label class="campo">${ped ? 'Nombre para la tapa (opcional)' : 'Nombre o frase para la tapa (opcional)'}<input id="fx" maxlength="80" autocomplete="off"></label><p class="fp" id="fpr" aria-live="polite"></p><div class="comprar"><div class="cant"><button type="button" data-q="-1" aria-label="Quitar uno">−</button><span id="fq">1</span><button type="button" data-q="1" aria-label="Sumar uno">+</button></div><button type="button" class="boton" id="fa"${t.agotado ? ' disabled' : ''}>${t.agotado ? 'Sin stock' : 'Agregar al carrito'}</button></div></div>`;
+const describir = d => d.x ? `«${d.x}», letra ${LETRA[d.l][0].toLowerCase()} en ${TINTA[d.c][0].toLowerCase()}, ${LUGAR[d.p][0].toLowerCase()}${d.e === 'no' ? '' : ', con etiqueta'}` : '';
+const limpiar = o => ({ x: String(o.x ?? '').slice(0, 60), l: tiene(LETRA, o.l) ? o.l : 'clasica', c: tiene(TINTA, o.c) ? o.c : 'ciruela', p: tiene(LUGAR, o.p) ? o.p : 'centro', e: o.e === 'no' ? 'no' : 'si' });
+// Link de un diseño: #tapa=oceano&s=semana:2027:blanca&x=Sofía&l=clasica&c=ciruela&p=centro&e=si
+const linkDe = (id, d) => { const [k, a, ...r] = id.split(':'), q = new URLSearchParams({ tapa: a }); if (k !== 'pe') q.set('s', (k === 'cu' ? ['cuaderno', ...r] : r).join(':')); if (d?.x) for (const c of ['x', 'l', 'c', 'p', 'e']) q.set(c, d[c]); return `${location.origin}${location.pathname}#${q.toString().replaceAll('%3A', ':')}`; };
+const avisar = t => { const a = $('#aviso'); a.textContent = t; if (a.showPopover) { if (a.matches(':popover-open')) a.hidePopover(); a.showPopover(); } a.classList.add('va'); clearTimeout(avisar.t); avisar.t = setTimeout(() => { a.classList.remove('va'); a.matches(':popover-open') && a.hidePopover(); }, 3200); };
+const traer = u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; }), planas = {}, plana = id => planas[id] ||= traer(`img/t/${id}.webp`);
+let modulo, letras, motor = () => modulo ||= import('./estudio.js?v=6').catch(() => { modulo = null; return null; });
+const CLARO = matchMedia('(prefers-reduced-motion:reduce)'), PLATA = ['margaritas', 'margaritas-celeste', 'petalos', 'rayas', 'negro'], quieta = () => CLARO.matches;
+let agenda = null, fotoMia = null, turno = 0;
+// o: { cod, d, i } para editar algo del carrito, { cod, d } desde un link
+function ver(id, o = {}) {
+  const t = porId[id]; if (!t || t.oculto) return; const ped = t.c === 'ped', propia = id === 'propia', p = k => PRECIO[k] ? plata(PRECIO[k]) : CONS, d = { ...DISENO, ...(ped ? { p: 'abajo' } : {}), ...(o.d ? limpiar(o.d) : {}), z: 1, dx: .5, dy: .5 }, editar = o.i !== undefined, mio = ++turno; let q = editar ? carro[o.i].c : 1, vista = '2d', plano2 = null;
+  const lista = (n, l) => `<div class="op chico">${l.map(([v, h]) => `<label><input type="radio" name="${n}" value="${v}"${d[n.slice(1)] === v ? ' checked' : ''}><span>${h}</span></label>`).join('')}</div>`;
+  $('#fcont').innerHTML = `<div class="estudio"><img class="poster" src="${propia ? 'img/t/perla.webp' : t.foto}" width="800" height="1000" alt=""${propia ? ' hidden' : ''}><canvas id="f3" tabindex="0" role="img" aria-label="Vista previa de la agenda. Con las flechas la girás."></canvas><canvas id="f2" hidden role="img" aria-label="Vista previa de la tapa"></canvas>
+  <div class="vista vidrio" role="group" aria-label="Qué querés ver"><button type="button" data-v="0" aria-pressed="true">Tapa</button><button type="button" data-v="1" aria-pressed="false">Por dentro</button></div><p class="pista" aria-hidden="true">Arrastrá para girarla</p>
+  <div class="accs"><button type="button" class="vidrio" id="fcom"${propia ? ' hidden' : ''}>Compartir</button><button type="button" class="vidrio" id="fimg">Guardar<span> imagen</span></button></div></div>
+  <div class="fd"><div class="fdt"><h2 id="ft">${t.n}</h2><p>${ped ? 'Cuaderno pediátrico. ' : ''}${t.d}</p></div>
+  ${propia ? `<div class="sube"><label class="boton" for="fsub">Subir foto o diseño</label><input type="file" id="fsub" accept="image/png,image/jpeg,image/webp" class="oculto"></div><p class="nota" id="fnot" role="status">Queda en tu teléfono: después nos la mandás por WhatsApp. Cuanto más grande, mejor sale impresa.</p><div class="ajuste" id="faj" hidden><label>Tamaño<input type="range" data-a="z" min="1" max="2.6" step=".01" value="1"></label><label>Mover de lado<input type="range" data-a="dx" min="0" max="1" step=".01" value=".5"></label><label>Mover de alto<input type="range" data-a="dy" min="0" max="1" step=".01" value=".5"></label></div>` : ''}
+  <label class="campo">${ped ? 'Nombre para la tapa (opcional)' : 'Nombre o frase para la tapa (opcional)'}<input id="fx" maxlength="60" autocomplete="off" placeholder="Escribilo y miralo en la tapa" value="${esc(d.x)}"></label>
+  <div class="letras" id="flet"${d.x ? '' : ' hidden'}><fieldset><legend>Letra</legend>${lista('dl', Object.entries(LETRA).map(([k, [n, f]]) => [k, `<i style="font-family:'${f}'">${n}</i>`]))}</fieldset>
+  <fieldset><legend>Color</legend><div class="mues">${Object.entries(TINTA).map(([k, [n, h]]) => `<label title="${n}"><input type="radio" name="dc" value="${k}" aria-label="${n}"${d.c === k ? ' checked' : ''}><span style="--k:${h}"></span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>Lugar</legend>${lista('dp', Object.entries(LUGAR).map(([k, [n]]) => [k, n]))}</fieldset><fieldset><legend>Fondo</legend>${lista('de', [['si', 'Con etiqueta'], ['no', 'Directo en la tapa']])}</fieldset></div>
+  ${ped ? '' : radios('ft', 'Qué va adentro', [['semana', 'Semana a la vista', p('semana')], ['dia', 'Día por día', p('dia')], ['cuaderno', 'Cuaderno', p('cuaderno')]]) + radios('ff', 'Fechas', [['2027', '2027'], ['perpetua', 'Perpetua']]) + radios('fr', 'Hojas del cuaderno', [['liso', 'Lisas'], ['punteado', 'Punteadas'], ['rayado', 'Rayadas'], ['cuadriculado', 'Cuadriculadas']]) + radios('fh', 'Papel', [['blanca', 'Blanco'], ['natural', 'Natural de caña']])}
+  <p class="nota">Vista ilustrativa. Antes de imprimir te mandamos la muestra.</p>
+  <div class="pagar"><p class="fp" id="fpr" aria-live="polite"></p><div class="comprar"><div class="cant"><button type="button" data-q="-1" aria-label="Quitar uno">−</button><span id="fq">1</span><button type="button" data-q="1" aria-label="Sumar uno">+</button></div><button type="button" class="boton" id="fa"${t.agotado ? ' disabled' : ''}>${t.agotado ? 'Sin stock' : editar ? 'Guardar cambios' : 'Agregar al carrito'}</button></div></div></div>`;
+  const F = $('#fcont'), f3 = $('#f3'), f2 = $('#f2'), marcar = (n, v) => { const r = $(`[name=${n}][value="${v}"]`, F); if (r) r.checked = true; };
+  if (o.cod && !ped) { const [k, , b, c, h] = o.cod.split(':'); marcar('ft', k === 'cu' ? 'cuaderno' : b); marcar(k === 'cu' ? 'fr' : 'ff', k === 'cu' ? b : c); marcar('fh', k === 'cu' ? c : h); }
   const cod = () => ped ? `pe:${id}` : val('ft') === 'cuaderno' ? `cu:${id}:${val('fr')}:${val('fh')}` : `ag:${id}:${val('ft')}:${val('ff')}:${val('fh')}`;
-  const act = () => { if (!ped) { const c = val('ft') === 'cuaderno'; $('[data-g=ff]').hidden = c; $('[data-g=fr]').hidden = !c; } const pr = datosDe(cod()).precio; $('#fpr').textContent = pr ? plata(pr * q) : 'Te pasamos el precio por WhatsApp'; $('#fq').textContent = q; };
-  $('#fcont').onchange = act; $$('[data-q]', $('#fcont')).forEach(b => b.onclick = () => { q = Math.max(1, Math.min(99, q + +b.dataset.q)); act(); });
-  $('#fa').onclick = () => agregar(cod(), q, $('#fx').value.trim()); act(); abrir($('#ficha'));
+  const act = () => { if (!ped) { const c = val('ft') === 'cuaderno'; $('[data-g=ff]').hidden = c; $('[data-g=fr]').hidden = !c; } const pr = datosDe(cod()).precio; $('#fpr').textContent = pr ? plata(pr * q) : 'Precio por WhatsApp'; $('#fq').textContent = q; };
+  // Dibujo: la tapa y las hojas se arman una sola vez y las usa el 3D o, si no hay, el canvas plano
+  const base = () => propia ? fotoMia : plano2, sigue = () => mio === turno, hojasDe = () => componerHojas(ped ? { tipo: 'ped' } : { tipo: val('ft'), raya: val('fr'), fechas: val('ff'), hoja: val('fh') });
+  let dentro = false; const plano = () => { if (dentro) { const [a, b] = hojasDe(); f2.width = AW * 2; f2.height = AH; const g = f2.getContext('2d'); g.drawImage(a, 0, 0); g.drawImage(b, AW, 0); } else componerTapa(f2, base(), d, propia); };
+  const tapa = () => { if (vista === '3d') agenda.tapa(componerTapa(document.createElement('canvas'), base(), d, propia), { metal: ped || PLATA.includes(id) ? '#e4dfe6' : '#c08a4c', elastico: propia ? '#3a1230' : null }); else plano(); }, hojas = () => { if (vista === '3d') agenda.hojas(hojasDe(), !ped && val('fh') === 'natural' ? '#efe5d0' : '#fbf3ea'); else plano(); };
+  const mirar = si => { if (dentro === si) return; dentro = si; $$('[data-v]', F).forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === '1') === si)); if (vista === '3d') agenda.abrir(si); else plano(); };
+  $$('[data-v]', F).forEach(b => b.onclick = () => mirar(b.dataset.v === '1'));
+  let cuadro = 0; const redibujar = () => { cancelAnimationFrame(cuadro); cuadro = requestAnimationFrame(() => sigue() && tapa()); };
+  F.onchange = e => { const n = e.target.name; if (/^d[lcpe]$/.test(n)) { d[n.slice(1)] = e.target.value; mirar(false); redibujar(); } else if (/^f[tfrh]$/.test(n)) { act(); hojas(); mirar(true); } };
+  $('#fx').oninput = () => { d.x = $('#fx').value.trim(); $('#flet').hidden = !d.x; mirar(false); redibujar(); };
+  $$('[data-a]', F).forEach(r => r.oninput = () => { d[r.dataset.a] = +r.value; mirar(false); redibujar(); });
+  if (propia) { $('#faj').hidden = !fotoMia; $('#fsub').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f), im = await traer(u); if (!im) { URL.revokeObjectURL(u); $('#fnot').textContent = 'No pudimos abrir ese archivo. Probá con un JPG o PNG.'; return; }
+    const k = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight)), [c, g] = lienzoDe(im.naturalWidth * k, im.naturalHeight * k); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); fotoMia = c; $('#faj').hidden = false; const chica = Math.min(im.naturalWidth, im.naturalHeight) < 1000; $('#fnot').textContent = chica ? 'Esa imagen es chica y puede salir borrosa. Si tenés una más grande, mejor.' : 'Lista. Acomodala con los controles y después mandánosla por WhatsApp.'; mirar(false); redibujar(); }; }
+  $$('[data-q]', F).forEach(b => b.onclick = () => { q = Math.max(1, Math.min(99, q + +b.dataset.q)); act(); });
+  f3.onkeydown = e => { const g = { ArrowLeft: -.4, ArrowRight: .4 }[e.key]; if (g && vista === '3d') { e.preventDefault(); agenda.girar(g); } };
+  f3.addEventListener('pointerdown', () => $('.pista', F).classList.add('no'), { once: true });
+  $('#fcom').onclick = async () => { const url = linkDe(cod(), d); if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: `Elecé, ${t.n}`, text: d.x ? `Mirá la agenda que armé: «${d.x}»` : `Mirá esta tapa: ${t.n}`, url }); } catch {} return; } try { await navigator.clipboard.writeText(url); avisar('Link copiado. Quien lo abra ve este mismo diseño.'); } catch { prompt('Copiá este link:', url); } };
+  $('#fimg').onclick = () => { const c = vista === '3d' ? agenda.foto() : f2, a = document.createElement('a'); a.download = `elece-${id}.png`; a.href = c.toDataURL('image/png'); a.click(); };
+  $('#fa').onclick = () => { if (propia && !fotoMia && !editar) { $('#fnot').textContent = 'Subí una foto o un diseño para agregarla. Si todavía no lo tenés, escribinos y la diseñamos.'; $('#fsub').focus(); return; }
+    const dis = { ...limpiar(d) }; if (propia) { const m = document.createElement('canvas'), g = m.getContext('2d'); m.width = 144; m.height = 204; g.drawImage(componerTapa(document.createElement('canvas'), fotoMia, d, true), 0, 0, 144, 204); dis.m = fotoMia ? m.toDataURL('image/jpeg', .8) : carro[o.i]?.d?.m; }
+    const x = [propia ? 'con mi imagen (la mando por WhatsApp)' : '', describir(dis)].filter(Boolean).join(', '); if (editar) { carro[o.i] = { id: cod(), c: q, x, d: dis }; pintarCarro(); abrir($('#carrito')); } else agregar(cod(), q, x, dis); };
+  if (propia && editar && !fotoMia) $('#fnot').textContent = 'Para verla en la agenda, volvé a subir tu imagen. El pedido ya la tiene anotada.';
+  act();
+  const dlg = $('#ficha'), entrar = () => abrir(dlg), de = o.desde;
+  if (de && document.startViewTransition && !quieta()) { de.style.viewTransitionName = 'tapa'; const tr = document.startViewTransition(() => { de.style.viewTransitionName = ''; $('.estudio', F).style.viewTransitionName = 'tapa'; entrar(); }); tr.finished.finally(() => { const e = $('.estudio', F); if (e) e.style.viewTransitionName = ''; }); } else entrar();
+  (async () => {
+    letras ||= ponerLetras(); const [m, im] = await Promise.all([motor(), propia ? null : plana(id), letras]); if (!sigue() || !dlg.open) return; plano2 = im;
+    try { if (!m) throw 0; agenda?.fin(); agenda = null; agenda = m.crearAgenda(f3, { quieto: quieta(), pie: () => matchMedia('(max-width:820px)').matches ? 60 : 0 }); vista = '3d'; } catch { vista = '2d'; f3.hidden = true; f2.hidden = false; $('.pista', F).hidden = true; }
+    tapa(); hojas(); if (dentro && vista === '3d') agenda.abrir(true); $('.estudio', F).classList.add('lista');
+  })();
 }
+const lienzoDe = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return [c, c.getContext('2d')]; };
+const ponerLetras = () => new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Allura&family=Baloo+2:wght@600&display=swap'; l.onload = () => cargarLetras().then(r); l.onerror = r; document.head.append(l); setTimeout(r, 2500); });
+$('#ficha').addEventListener('close', () => { turno++; agenda?.fin(); agenda = null; });
+// Un link con un diseño abre el estudio directamente
+function deLink() { const h = location.hash.slice(1); if (!h.startsWith('tapa=')) return; const q = new URLSearchParams(h), id = q.get('tapa'); if (!tiene(porId, id) || id === 'propia') return; const s = (q.get('s') || '').split(':'), cod = s[0] === 'cuaderno' ? `cu:${id}:${s[1]}:${s[2]}` : `ag:${id}:${s.join(':')}`; ver(id, { cod: datosDe(cod) ? cod : null, d: Object.fromEntries(q) }); }
 
 // Carrito: queda guardado en este navegador
 const IMGEN = (a, b) => `img/enmarcado${b === 'metal' ? '-metal' : a.startsWith('foto') ? '-' + a : ''}.webp`;
 const EVENTO = { casamiento: ['casamiento', 'Nos casamos', 'Lucía y Martín'], quince: ['15 años', 'Mis 15 años', 'Sofía'], cumple: ['cumpleaños', 'Te invito a mi cumple', 'Julieta'], bautismo: ['bautismo', 'Mi bautismo', 'Benjamín'], baby: ['baby shower', 'Baby shower', 'Esperando a Emma'], otro: ['otro evento', 'Te invitamos', 'Nuestro evento'] }, FOTOEV = ['lirios', 'volado', 'encaje', 'vegetal'], ESTEV = { lirios: 'modelo sobre de lirios', volado: 'modelo volado y lacre', encaje: 'modelo encaje y perla', vegetal: 'modelo foto y papel vegetal', flores: 'estilo con flores', clasica: 'estilo clásico', ciruela: 'estilo color pleno' };
 const DIA = { boda: 'de tu boda', bebe: 'del nacimiento de tu bebé', recibida: 'de tu recibida', otro: 'de tu día especial' };
 const MARCO = { original: 'título original', copia: 'copia de título', foto: 'foto', fotos: 'varias fotos' }, ESTILO = { flores: 'con flores secas', metal: 'marco metálico, sin flores' };
-const CLAVE = 'elece-carrito', tiene = (o, k) => Object.hasOwn(o, k); let carro = [];
+const CLAVE = 'elece-carrito'; let carro = [];
 const remeras = () => carro.filter(x => x.id.startsWith('re:')).reduce((s, x) => s + x.c, 0);
 function datosDe(id, nrem = remeras()) {
   const [k, a, b, c, d] = String(id).split(':'), t = tiene(porId, a) ? porId[a] : null;
@@ -92,23 +150,24 @@ function datosDe(id, nrem = remeras()) {
   if (k === 'st') return { n: 'Stickers personalizados', det: 'diseño incluido', precio: PRECIO.stickers, esc: 'ma' };
   if (k === 'fo') return { n: 'Impresión de fotos', det: '', precio: PRECIO.fotos, img: 'img/foto1.webp' };
   if (!t || t.oculto) return null;
-  if (k === 'pe') return t.c === 'ped' ? { n: 'Cuaderno pediátrico', det: t.n, precio: PRECIO.pediatrico, img: t.img } : null;
+  if (k === 'pe') return t.c === 'ped' ? { n: 'Cuaderno pediátrico', det: t.n, precio: PRECIO.pediatrico, img: t.foto } : null;
   if (t.c === 'ped') return null;
-  if (k === 'ag') return (b === 'semana' || b === 'dia') && tiene(FECHA, c) && tiene(HOJA, d) ? { n: TIPO[b], det: `${t.n}, ${FECHA[c]}, ${HOJA[d]}`, precio: PRECIO[b], img: t.img } : null;
-  return k === 'cu' && tiene(RAYA, b) && tiene(HOJA, c) ? { n: 'Cuaderno A5 ' + RAYA[b], det: `${t.n}, ${HOJA[c]}`, precio: PRECIO.cuaderno, img: t.img } : null;
+  if (k === 'ag') return (b === 'semana' || b === 'dia') && tiene(FECHA, c) && tiene(HOJA, d) ? { n: TIPO[b], det: `${t.n}, ${FECHA[c]}, ${HOJA[d]}`, precio: PRECIO[b], img: t.foto } : null;
+  return k === 'cu' && tiene(RAYA, b) && tiene(HOJA, c) ? { n: 'Cuaderno A5 ' + RAYA[b], det: `${t.n}, ${HOJA[c]}`, precio: PRECIO.cuaderno, img: t.foto } : null;
 }
-try { carro = JSON.parse(localStorage.getItem(CLAVE) || '[]').filter(x => datosDe(x.id) && x.c > 0).map(x => ({ id: x.id, c: Math.min(999, Math.floor(x.c)), x: String(x.x || '').slice(0, 160) })); } catch { carro = []; }
+try { carro = JSON.parse(localStorage.getItem(CLAVE) || '[]').filter(x => datosDe(x.id) && x.c > 0).map(x => ({ id: x.id, c: Math.min(999, Math.floor(x.c)), x: String(x.x || '').slice(0, 160), ...(x.d ? { d: { ...limpiar(x.d), ...(/^data:image\/jpeg;base64,[\w+/=]+$/.test(x.d.m) ? { m: x.d.m } : {}) } } : {}) })); } catch { carro = []; }
 const suma = () => carro.reduce((s, x) => s + (datosDe(x.id).precio || 0) * x.c, 0), falta = () => carro.some(x => !datosDe(x.id).precio);
-function agregar(id, c, x = '') { const y = carro.find(z => z.id === id && z.x === x); y ? y.c = Math.min(999, y.c + c) : carro.push({ id, c, x }); pintarCarro(); abrir($('#carrito')); }
+function agregar(id, c, x = '', d) { const y = carro.find(z => z.id === id && z.x === x && z.d?.m === d?.m); y ? y.c = Math.min(999, y.c + c) : carro.push({ id, c, x, ...(d ? { d } : {}) }); pintarCarro(); abrir($('#carrito')); }
 function pintarCarro() {
   try { localStorage.setItem(CLAVE, JSON.stringify(carro)); } catch {}
   const n = carro.reduce((s, x) => s + x.c, 0), r = remeras(); $$('.cuenta').forEach(e => e.textContent = n);
-  $('#items').innerHTML = carro.map((x, i) => { const p = datosDe(x.id); return `<li>${p.esc ? `<div class="mini esc ${p.esc}"${p.e ? ` data-e="${p.e}"` : ` style="${escMa.getAttribute('style')}"`}>${$('.marcoesc .' + p.esc).innerHTML}</div>` : `<img${p.r ? ' class="r"' : ''} src="${p.img}" width="72" height="90" alt="">`}<div><strong>${p.n}</strong>${p.det ? `<small>${p.det}</small>` : ''}${x.x ? `<small>${p.r ? 'Estampa' : /^(en|ra|ev|tc|st|fo):/.test(x.id) ? 'Detalles' : 'Personalización'}: ${esc(x.x)}</small>` : ''}<small>${p.precio ? plata(p.precio * x.c) : CONS}</small><div class="cant"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar uno de ${p.n}">−</button><span>${x.c}</span><button type="button" data-i="${i}" data-d="1" aria-label="Sumar uno de ${p.n}">+</button></div><button type="button" class="txt" data-i="${i}" data-d="0" aria-label="Eliminar ${p.n}">Eliminar</button></div></li>`; }).join('');
+  $('#items').innerHTML = carro.map((x, i) => { const p = datosDe(x.id); return `<li>${p.esc ? `<div class="mini esc ${p.esc}"${p.e ? ` data-e="${p.e}"` : ` style="${escMa.getAttribute('style')}"`}>${$('.marcoesc .' + p.esc).innerHTML}</div>` : x.d?.x || x.d?.m ? `<canvas class="mt" data-m="${i}" width="144" height="204"></canvas>` : `<img${p.r ? ' class="r"' : ''} src="${p.img}" width="72" height="90" alt="">`}<div><strong>${p.n}</strong>${p.det ? `<small>${p.det}</small>` : ''}${x.x ? `<small>${p.r ? 'Estampa' : /^(en|ra|ev|tc|st|fo):/.test(x.id) ? 'Detalles' : 'Personalización'}: ${esc(x.x)}</small>` : ''}<small>${p.precio ? plata(p.precio * x.c) : CONS}</small><div class="cant"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar uno de ${p.n}">−</button><span>${x.c}</span><button type="button" data-i="${i}" data-d="1" aria-label="Sumar uno de ${p.n}">+</button></div><p class="lk"><button type="button" class="txt" data-i="${i}" data-d="0" aria-label="Eliminar ${p.n}">Eliminar</button>${/^(ag|cu|pe):/.test(x.id) ? `<button type="button" class="txt" data-ed="${i}" aria-label="Editar ${p.n}">Editar</button>` : ''}</p></div></li>`; }).join('');
+  $$('.mt').forEach(async c => { const x = carro[c.dataset.m]; if (x.d.m) { const im = await traer(x.d.m); if (im) c.getContext('2d').drawImage(im, 0, 0, 144, 204); return; } letras ||= ponerLetras(); const [im] = await Promise.all([plana(x.id.split(':')[1]), letras]); c.getContext('2d').drawImage(componerTapa(document.createElement('canvas'), im, x.d), 0, 0, 144, 204); });
   $('#total').textContent = suma() ? plata(suma()) + (falta() ? ' + a consultar' : '') : CONS;
   $('#aclara').textContent = (r && r < MINREM ? `Con ${MINREM - r} ${MINREM - r === 1 ? 'remera' : 'remeras'} más, salen ${plata(PRECIO.remera)} cada una. ` : '') + 'El total final lo confirmamos por WhatsApp. El envío va aparte.';
   $('#lleno').hidden = !n; $('#vacio').hidden = !!n; $('#listo').hidden = true;
 }
-$('#items').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i, d = +b.dataset.d; carro[i].c = d ? Math.min(999, carro[i].c + d) : 0; if (carro[i].c < 1) carro.splice(i, 1); pintarCarro(); ($(`#items [data-i="${i}"][data-d="${d}"]`) || $('#carrito .cerrar')).focus(); };
+$('#items').onclick = e => { const ed = e.target.closest('[data-ed]'); if (ed) { const i = +ed.dataset.ed, x = carro[i]; return ver(x.id.split(':')[1], { cod: x.id, d: x.d, i }); } const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i, d = +b.dataset.d; carro[i].c = d ? Math.min(999, carro[i].c + d) : 0; if (carro[i].c < 1) carro.splice(i, 1); pintarCarro(); ($(`#items [data-i="${i}"][data-d="${d}"]`) || $('#carrito .cerrar')).focus(); };
 $$('.abrecarro').forEach(b => b.onclick = () => { pintarCarro(); abrir($('#carrito')); });
 $('[data-ir]').onclick = e => { $('#carrito').close(); irA(e.target.dataset.ir.slice(1)); };
 $$('[name=en]').forEach(r => r.onchange = () => { const v = val('en'); $('#donde').hidden = v === 'retiro'; $('#donde span').textContent = v === 'uber' ? 'Dirección en Córdoba' : 'Localidad y provincia'; });
@@ -159,7 +218,7 @@ $('#lleno').onsubmit = e => {
   if (ultimo.firma !== firma) ultimo = { firma, codigo: 'EL-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), n => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('') };
   const este = ultimo;
   if (SB && !este.ok) { este.ok = true; api('rpc/crear_pedido', { method: 'POST', keepalive: true, body: JSON.stringify({ p: { ...p, codigo: este.codigo } }) }).then(r => { if (!r.ok) este.ok = false; }).catch(() => { este.ok = false; }); }
-  const url = waUrl([`¡Hola Elecé! Quiero hacer este pedido (${este.codigo}):`, '', ...carro.map(x => { const d = datosDe(x.id); return `• ${x.c} x ${d.n}${d.det ? ` (${d.det})` : ''}: ${d.precio ? plata(d.precio) + (x.c > 1 ? ' c/u' : '') : 'precio a consultar'}${x.x ? `\n  ${d.r ? 'Estampa' : /^(en|ra|ev|tc|st|fo):/.test(x.id) ? 'Detalles' : 'Personalización'}: ${x.x}` : ''}`; }), '', suma() ? `Total estimado: ${plata(suma())}${falta() ? ' + lo que está a consultar' : ''}` : 'Total: a consultar', `Entrega: ${entrega === 'retiro' ? 'retiro en Duarte Quirós 609' : entrega === 'uber' ? 'Uber Moto en Córdoba, a ' + localidad : 'Andreani a ' + localidad}`, `Nombre: ${cliente}`, `WhatsApp: ${whatsapp}`, ...(nota ? [`Aclaraciones: ${nota}`] : []), '', '¿Me confirman el total y me pasan los datos para transferir?'].join('\n'));
+  const url = waUrl([`¡Hola Elecé! Quiero hacer este pedido (${este.codigo}):`, '', ...carro.map(x => { const d = datosDe(x.id); return `• ${x.c} x ${d.n}${d.det ? ` (${d.det})` : ''}: ${d.precio ? plata(d.precio) + (x.c > 1 ? ' c/u' : '') : 'precio a consultar'}${x.x ? `\n  ${d.r ? 'Estampa' : /^(en|ra|ev|tc|st|fo):/.test(x.id) ? 'Detalles' : 'Personalización'}: ${x.x}` : ''}${x.d && !x.id.includes(':propia') && x.d.x ? `\n  Ver diseño: ${linkDe(x.id, x.d)}` : ''}`; }), '', suma() ? `Total estimado: ${plata(suma())}${falta() ? ' + lo que está a consultar' : ''}` : 'Total: a consultar', `Entrega: ${entrega === 'retiro' ? 'retiro en Duarte Quirós 609' : entrega === 'uber' ? 'Uber Moto en Córdoba, a ' + localidad : 'Andreani a ' + localidad}`, `Nombre: ${cliente}`, `WhatsApp: ${whatsapp}`, ...(nota ? [`Aclaraciones: ${nota}`] : []), '', '¿Me confirman el total y me pasan los datos para transferir?'].join('\n'));
   $('#otra').href = url; $('#nped').textContent = este.codigo; window.open(url, '_blank', 'noopener');
   $('#lleno').hidden = true; $('#listo').hidden = false; $('#carrito').scrollTop = 0; $('#listo h3').focus();
 };
@@ -212,7 +271,7 @@ $('#rg').onclick = () => { const c = document.createElement('canvas'); c.width =
 
 // Precios y stock del panel: pisan los de datos.js
 if (SB) api('productos?select=id,tipo,precio,estado').then(r => r.ok ? r.json() : []).then(l => { l.forEach(({ id, tipo, precio, estado }) => { if (tipo === 'precio') { if (id in PRECIO) PRECIO[id] = precio; } else if (tiene(porId, id)) { porId[id].agotado = estado === 'agotado'; porId[id].oculto = estado === 'oculto'; } }); carro = carro.filter(x => datosDe(x.id)); pintar(); precioRem(); notaMarco(); pintarCarro(); }).catch(() => {});
-pintar(); precioRem(); notaMarco(); pintarEv(); pintarMa(); pintarCarro();
+pintar(); precioRem(); notaMarco(); pintarEv(); pintarMa(); pintarCarro(); deLink(); addEventListener('hashchange', deLink);
 
 // Vidrio líquido: refracción en los bordes. Solo Chromium admite filtros SVG en backdrop-filter; el resto usa el desenfoque del CSS
 (() => {

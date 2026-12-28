@@ -27,5 +27,6 @@ const TAPAS = [
   ['ped-osito', 'Osito otoñal', 'ped', 'Para anotar controles, vacunas y crecimiento.'],
   ['ped-zorro', 'Zorrito del bosque', 'ped', 'Para anotar controles, vacunas y crecimiento.'],
   ['ped-zorrita', 'Zorrita con flores', 'ped', 'Para anotar controles, vacunas y crecimiento.'],
-  ['ped-osita', 'Osita con flores', 'ped', 'Para anotar controles, vacunas y crecimiento.']
-].map(([id, n, c, d]) => ({ id, n, c, d, img: `img/${id}.webp` }));
+  ['ped-osita', 'Osita con flores', 'ped', 'Para anotar controles, vacunas y crecimiento.'],
+  ['propia', 'Tu propia tapa', 'propia', 'Con una foto tuya o el diseño que quieras.']
+].map(([id, n, c, d]) => ({ id, n, c, d, img: `img/${id === 'propia' ? 'perla' : id}.webp`, foto: `img/r/${id === 'propia' ? 'perla' : id}.webp` }));
