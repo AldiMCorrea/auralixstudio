@@ -36,7 +36,7 @@ addEventListener('popstate', deHash); deHash(); addEventListener('load', () => {
   setInterval(() => { const i = Math.floor(v.currentTime / 2.8 + .17) % 8; if (i !== n) { n = i; dice.classList.add('cambia'); setTimeout(() => { const [id, h, p, b] = ESCENAS[n]; $('h2', dice).textContent = h; $('p', dice).textContent = p; link.textContent = b; link.setAttribute('href', '#' + id); dice.classList.remove('cambia'); }, 200); } }, 120);
   bot.onclick = () => { pausa = !pausa; boton(); seguir(); };
   chica.addEventListener('change', () => { v.classList.remove('ok'); v.removeAttribute('src'); seguir(); });
-  new IntersectionObserver(e => { visible = e[0].isIntersecting; seguir(); }, { threshold: .05 }).observe(v);
+  new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; seguir(); }, { threshold: .05 }).observe(v);
   boton(); addEventListener('load', () => { lista = true; seguir(); });
 }
 
@@ -144,6 +144,7 @@ const remeras = () => carro.filter(x => x.id.startsWith('re:')).reduce((s, x) =>
 function datosDe(id, nrem = remeras()) {
   const [k, a, b, c, d] = String(id).split(':'), t = tiene(porId, a) ? porId[a] : null;
   if (k === 're') return ['negra', 'blanca'].includes(a) ? { n: 'Remera ' + a, det: '', precio: nrem >= MINREM ? PRECIO.remera : null, img: `img/remera-${a}.webp`, r: 1 } : null;
+  if (k === 'to') return ['cruda', 'negra'].includes(a) ? { n: 'Totebag ' + a, det: '', precio: PRECIO.tote, img: `img/tote-${a}.webp`, r: 1 } : null;
   if (k === 'en') return tiene(MARCO, a) && tiene(ESTILO, b) ? { n: 'Enmarcado de ' + MARCO[a], det: ESTILO[b], precio: PRECIO.enmarcado, img: IMGEN(a, b) } : null;
   if (k === 'ra') return tiene(DIA, a) ? { n: 'Ramo enmarcado con fotos', det: DIA[a], precio: PRECIO.ramo, img: `img/${cuadro(a)[0]}.webp` } : null;
   if (k === 'ev') return tiene(EVENTO, a) && tiene(ESTEV, b) ? { n: 'Tarjetas para ' + EVENTO[a][0], det: ESTEV[b], precio: PRECIO.eventos, ...(FOTOEV.includes(b) ? { img: `img/tarjeta-${b}.webp` } : { esc: 'ev', e: b }) } : null;
@@ -233,17 +234,21 @@ $('#rlet').innerHTML = Object.entries(LETREM).map(([k, [n, f]], i) => `<label><i
 // Ejemplos: el mismo logo en versión clara para la negra y oscura para la blanca
 const EJREM = { shine: 'Shine Nails', servitec: 'ServiTec', auralix: 'AURALIX' }, ejLogo = {}; let ejr = 'shine';
 $('#rejs').innerHTML = ['negra', 'blanca'].flatMap(c => Object.entries(EJREM).map(([k, n]) => `<label title="${n}, ${c}"><input type="radio" name="rj" value="${k}:${c}" aria-label="Remera ${c} con el logo de ${n}"><span><canvas width="260" height="284"></canvas></span></label>`)).join('');
+// Acomoda el texto en 1 a 4 renglones, lo más grande que entre
+function ponerTexto(g, texto, letra, tinta, cx, cy, mw, mh, tope) {
+  const [, fam, peso, ek] = LETREM[letra] || LETREM.clasica, fu = s => `${peso} ${s}px "${fam}", Georgia, serif`; tope *= ek;
+  const pal = texto.split(/\s+/).filter(Boolean); let L = [], t = 0; g.font = fu(100);
+  for (let n = 1; n <= Math.min(4, pal.length); n++) { const M = ['']; for (const p of pal) { const a = M.at(-1); if (a && M.length < n && (a + ' ' + p).length > texto.length / n * 1.12) M.push(p); else M[M.length - 1] = a ? a + ' ' + p : p; } const u = Math.min(mw / Math.max(...M.map(l => g.measureText(l).width)) * 100, mh / M.length / 1.12, tope); if (u > t * 1.05) { t = u; L = M; } }
+  if (L.length) { g.font = fu(t); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = tinta; L.forEach((l, i) => g.fillText(l, cx, cy + (i - (L.length - 1) / 2) * t * 1.12)); }
+}
 // lado: 'grande' o 'chica' en el frente, 'espalda' con la estampa grande
 function unaRem(g, z, x, y, aw, lado, { c, logo, texto, tinta, ej, letra }) {
-  const [, fam, peso, ek] = LETREM[letra] || LETREM.clasica, fu = s => `${peso} ${s}px "${fam}", Georgia, serif`;
   const esp = lado === 'espalda', chica = lado === 'chica', im = remera[c + (esp ? '-espalda' : '')]; if (!im?.naturalWidth) return; const ah = aw * im.height / im.width;
   g.save(); g.shadowColor = '#5a174655'; g.shadowBlur = 46 * z; g.shadowOffsetY = 26 * z; g.drawImage(im, x, y, aw, ah); g.restore();
   const cx = x + aw * (chica ? .635 : .5), cy = y + ah * (chica ? .3 : esp ? .36 : .42), mw = aw * (chica ? .17 : ej || esp ? .46 : .42), mh = ah * (chica ? .13 : ej || esp ? .3 : .36); g.globalAlpha = .95;
   if (logo) { if (logo.naturalWidth || logo.width) { const e = Math.min(mw / logo.width, mh / logo.height); g.drawImage(logo, cx - logo.width * e / 2, cy - logo.height * e / 2, logo.width * e, logo.height * e); } }
   else {
-    const pal = texto.split(/\s+/).filter(Boolean), tope = aw * (chica ? .062 : .17) * ek; let L = [], t = 0; g.font = fu(100);
-    for (let n = 1; n <= Math.min(4, pal.length); n++) { const M = ['']; for (const p of pal) { const a = M.at(-1); if (a && M.length < n && (a + ' ' + p).length > texto.length / n * 1.12) M.push(p); else M[M.length - 1] = a ? a + ' ' + p : p; } const u = Math.min(mw / Math.max(...M.map(l => g.measureText(l).width)) * 100, mh / M.length / 1.12, tope); if (u > t * 1.05) { t = u; L = M; } }
-    if (L.length) { g.font = fu(t); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = tinta; L.forEach((l, i) => g.fillText(l, cx, cy + (i - (L.length - 1) / 2) * t * 1.12)); }
+    ponerTexto(g, texto, letra, tinta, cx, cy, mw, mh, aw * (chica ? .062 : .17));
   }
   g.globalAlpha = 1;
 }
@@ -267,7 +272,7 @@ const talle = t => $(`[data-tal="${t}"]`), nTalle = t => Math.max(0, Math.min(99
 const precioRem = () => { const n = cantRem(); $('#rp').textContent = !n ? `Podés mezclar talles: desde ${MINREM} en total salen ${plata(PRECIO.remera)} cada una.` : n >= MINREM ? `${n} remeras: ${plata(n * PRECIO.remera)}` : `Llevás ${n}. Desde ${MINREM} salen ${plata(PRECIO.remera)} cada una; por menos, te pasamos el precio por WhatsApp.`; };
 $$('[name=rc]').forEach(r => r.onchange = () => { tintaPor(r.value); dibujar(); });
 $$('[name=rl]').forEach(r => r.onchange = dibujar); $('#rcol').onchange = () => { tocado = true; mia(); }; $('#rt').oninput = mia; $('#rlet').onchange = mia;
-new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); letras ||= ponerLetras(); letras.then(() => cargarLetras(LETREM)).then(dibujar); }).observe($('#remeras'));
+new IntersectionObserver((e, o) => { if (!e.some(x => x.isIntersecting)) return; o.disconnect(); letras ||= ponerLetras(); letras.then(() => cargarLetras(LETREM)).then(dibujar); }).observe($('#remeras'));
 const NOTA = $('#rn').textContent;
 $('#rf').onchange = e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { if (!i.width) { i.width = i.height = 600; } logo = i; $('#rx').hidden = false; $('#rn').textContent = NOTA; mia(); }; i.onerror = () => { $('#rn').textContent = 'No pudimos abrir ese archivo. Probá con un PNG o JPG.'; }; i.src = u; e.target.value = ''; };
 $('#rx').onclick = () => { logo = null; $('#rx').hidden = true; mia(); };
@@ -276,13 +281,52 @@ $('#rtal').oninput = precioRem; $('#rtal').addEventListener('focusin', e => { if
 $('#radd').onclick = () => { if (ejr && !logo && !$('#rt').value.trim()) { $('#rn').textContent = 'Ese logo es un ejemplo. Escribí tu marca o subí tu logo para agregarla.'; $('#rt').focus(); return mia(); } if (ejr) mia(); $('#rn').textContent = NOTA; const t = $('#rt').value.trim(), l = { ambas: 'frente chica y espalda grande', chica: 'solo frente, chica en el pecho', grande: 'solo frente, grande al centro' }[val('rl')]; if (!cantRem()) { $('#rp').textContent = 'Elegí cuántas querés de cada talle para agregarlas.'; return talle(TALLES[1]).focus(); } const det = logo ? `mi logo, ${l} (lo mando por WhatsApp)` : t ? `«${t}», letra ${LETREM[val('rt')][0].toLowerCase()} en ${TINTAS.find(x => x[1] === val('rk'))[0].toLowerCase()}, ${l}` : 'estampa a definir'; for (const t of TALLES) if (nTalle(t)) agregar('re:' + val('rc'), nTalle(t), `talle ${t}, ${det}`); TALLES.forEach(t => talle(t).value = 0); precioRem(); };
 $('#rg').onclick = () => { const c = document.createElement('canvas'); c.width = lz.width; c.height = lz.height; const q = c.getContext('2d'); q.fillStyle = '#f9d5e1'; q.fillRect(0, 0, c.width, c.height); q.drawImage(lz, 0, 0); const a = document.createElement('a'); a.download = 'mi-remera-elece.png'; a.href = c.toDataURL('image/png'); a.click(); };
 
+// Probador de totebags
+{
+  const cz = $('#tlz'), bolsa = {}, D = { corazon: ['un corazón', 'M50 88C12 60 4 40 12 24 21 7 42 9 50 27 58 9 79 7 88 24 96 40 88 60 50 88Z'], flor: ['una flor', [0, 72, 144, 216, 288].map(a => { const r = a * Math.PI / 180, x = 50 + 25 * Math.sin(r), y = 50 - 25 * Math.cos(r); return `M${x + 20} ${y}A20 20 0 1 1 ${x - 20} ${y}A20 20 0 1 1 ${x + 20} ${y}Z`; }).join('')], estrella: ['una estrella', 'M50 6 63 37 96 40 71 62 79 95 50 77 21 95 29 62 4 40 37 37Z'] };
+  const IDEAS = ['La mejor amiga del mundo', 'Feliz cumple, Sofi', 'Seño favorita', 'Libros, mate y vos'], EJ = { empresa: ['', 'Escribí tu marca y mirala en la bolsa', 'Subir mi logo'], regalo: ['La mejor amiga del mundo', 'Ej.: Feliz cumple, Sofi', 'Subir una foto o dibujo'] };
+  let img = null, tinta = false;
+  $('#tide').innerHTML = IDEAS.map(x => `<button type="button">${x}</button>`).join('');
+  $('#tlet').innerHTML = Object.entries(LETREM).map(([k, [n, f]], i) => `<label><input type="radio" name="tl" value="${k}"${i ? '' : ' checked'}><span><i style="font-family:'${f}'">${n}</i></span></label>`).join('');
+  $('#tcol').innerHTML = TINTAS.map(([n, h]) => `<label title="${n}"><input type="radio" name="ti" value="${h}" aria-label="${n}"${n === 'Ciruela' ? ' checked' : ''}><span style="--k:${h}"></span></label>`).join('');
+  const pintarTo = () => {
+    const g = cz.getContext('2d'), c = val('tc'), im = bolsa[c], uso = val('tu'), txt = $('#tt').value.trim(), d = val('td') || (uso === 'regalo' && !txt && !img ? 'corazon' : ''); g.clearRect(0, 0, 1000, 1180); if (!im?.naturalWidth) return; g.imageSmoothingQuality = 'high';
+    const ah = 1090, aw = ah * im.width / im.height, x = 500 - aw / 2, y = 34; g.save(); g.shadowColor = '#5a174655'; g.shadowBlur = 46; g.shadowOffsetY = 26; g.drawImage(im, x, y, aw, ah); g.restore();
+    const cx = 500, mw = aw * .68, ej = uso === 'empresa' && !txt && !img && !d ? ejLogo['shine' + (c === 'negra' ? 'negra' : 'blanca')] : null, fig = img || ej; let cy = y + ah * .69, mh = ah * .38; g.globalAlpha = .94;
+    if (d) { const e = (fig || txt || uso === 'regalo' ? .26 : .5) * aw / 100, solo = !fig && !txt && uso !== 'regalo'; g.save(); g.translate(cx - 50 * e, (solo ? cy : y + ah * .54) - 50 * e); g.scale(e, e); g.fillStyle = val('ti'); g.fill(new Path2D(D[d][1])); if (d === 'flor') { g.globalAlpha = 1; g.fillStyle = c === 'negra' ? '#39363a' : '#eee3cf'; g.beginPath(); g.arc(50, 50, 12, 0, 7); g.fill(); } g.restore(); if (solo) { g.globalAlpha = 1; return; } cy = y + ah * .765; mh = ah * .27; }
+    if (fig && txt) { const e = Math.min(mw / fig.width, mh * .66 / fig.height); g.drawImage(fig, cx - fig.width * e / 2, cy - mh * .16 - fig.height * e / 2, fig.width * e, fig.height * e); ponerTexto(g, txt, val('tl'), val('ti'), cx, cy + mh * .38, mw, mh * .22, aw * .12); }
+    else if (fig) { if (fig.width) { const e = Math.min(mw / fig.width, mh / fig.height); g.drawImage(fig, cx - fig.width * e / 2, cy - fig.height * e / 2, fig.width * e, fig.height * e); } }
+    else ponerTexto(g, txt || EJ[uso][0] || 'Tu marca', val('tl'), val('ti'), cx, cy, mw, mh, aw * .19);
+    g.globalAlpha = 1;
+  };
+  const nota = () => { $('#tp').textContent = PRECIO.tote ? `${plata(PRECIO.tote)} cada una.` : 'El precio depende de la cantidad. Te lo pasamos por WhatsApp.'; }, NT = $('#tn').textContent;
+  for (const c of ['cruda', 'negra']) { bolsa[c] = new Image(); bolsa[c].onload = pintarTo; }
+  new IntersectionObserver((e, o) => { if (!e.some(x => x.isIntersecting)) return; o.disconnect(); nota(); for (const c in bolsa) bolsa[c].src = `img/tote-${c}.webp`; letras ||= ponerLetras(); letras.then(() => cargarLetras(LETREM)).then(pintarTo); }).observe($('#tote'));
+  $('#fto').addEventListener('change', e => {
+    const n = e.target.name; if (n === 'ti') tinta = true;
+    if (n === 'tc' && !tinta) $(`[name=ti][value="${e.target.value === 'negra' ? '#f9b9cd' : '#7b2460'}"]`).checked = true;
+    if (n === 'tu') { const r = e.target.value === 'regalo', q = $('#tk'); $('#tid').hidden = !r; $('#tt').placeholder = EJ[e.target.value][1]; $('#tfl').textContent = EJ[e.target.value][2]; if (q.value === (r ? '10' : '1')) q.value = r ? '1' : '10'; }
+    pintarTo();
+  });
+  $('#tt').oninput = () => { $('#tn').textContent = NT; pintarTo(); };
+  $('#tide').onclick = e => { if (e.target.closest('button')) { $('#tt').value = e.target.textContent; $('#tt').oninput(); } };
+  $('#tf').onchange = e => { const f = e.target.files[0]; if (!f) return; const i = new Image(); i.onload = () => { if (!i.width) i.width = i.height = 600; img = i; $('#tx').hidden = false; $('#tn').textContent = NT; pintarTo(); }; i.onerror = () => { $('#tn').textContent = 'No pudimos abrir ese archivo. Probá con un PNG o JPG.'; }; i.src = URL.createObjectURL(f); e.target.value = ''; };
+  $('#tx').onclick = () => { img = null; $('#tx').hidden = true; pintarTo(); };
+  $('#fto').onsubmit = e => {
+    e.preventDefault(); const t = $('#tt').value.trim(), d = val('td'); if (!t && !img && !d) { $('#tn').textContent = 'Lo que ves es un ejemplo. Escribí un texto, elegí un dibujo o subí tu imagen.'; return $('#tt').focus(); }
+    const col = TINTAS.find(x => x[1] === val('ti'))[0].toLowerCase();
+    agregar('to:' + val('tc'), cant('#tk', 1), [val('tu') === 'regalo' ? 'para regalo' : 'para mi marca', t && `«${t}», letra ${LETREM[val('tl')][0].toLowerCase()} en ${col}`, d && `con ${D[d][0]}${t ? '' : ' en ' + col}`, img && 'con mi imagen (la mando por WhatsApp)'].filter(Boolean).join(', '));
+  };
+  $('#tg').onclick = () => { const c = document.createElement('canvas'); c.width = cz.width; c.height = cz.height; const q = c.getContext('2d'); q.fillStyle = '#f9d5e1'; q.fillRect(0, 0, c.width, c.height); q.drawImage(cz, 0, 0); const a = document.createElement('a'); a.download = 'mi-totebag-elece.png'; a.href = c.toDataURL('image/png'); a.click(); };
+}
+
 // Precios y stock del panel: pisan los de datos.js
 if (SB) api('productos?select=id,tipo,precio,estado').then(r => r.ok ? r.json() : []).then(l => { l.forEach(({ id, tipo, precio, estado }) => { if (tipo === 'precio') { if (id in PRECIO) PRECIO[id] = precio; } else if (tiene(porId, id)) { porId[id].agotado = estado === 'agotado'; porId[id].oculto = estado === 'oculto'; } }); carro = carro.filter(x => datosDe(x.id)); pintar(); precioRem(); notaMarco(); pintarCarro(); }).catch(() => {});
 pintar(); precioRem(); notaMarco(); pintarEv(); pintarMa(); pintarCarro(); deLink(); addEventListener('hashchange', deLink);
 
 // Encabezado: menú de categorías y buscador de toda la tienda
 {
-  const CAT = { tapas: ['Agendas y cuadernos', 'Con tu nombre, en 3D', 'agenda cuaderno tapa a5 semanal diaria perpetua pediatrico'], remeras: ['Remeras', 'Con tu logo o tu texto', 'remera estampa dtf vinilo ropa uniforme talle camiseta'], eventos: ['Eventos', 'Invitaciones, sobres y tarjetas', 'evento invitacion casamiento boda quince cumpleaños sobre fiesta tarjeta'], marca: ['Tu marca', 'Stickers y tarjetas', 'marca logo sticker etiqueta tarjeta contacto personal'], ramo: ['Tu ramo', 'Tu día especial, en vidrio', 'ramo flores boda casamiento nacimiento bebe recibida cuadro'], enmarcados: ['Enmarcados', 'Títulos, fotos y flores', 'enmarcado marco titulo diploma cuadro foto vidrio'], fotos: ['Fotos', 'Impresas desde el celular', 'foto impresion imprimir polaroid'], comprar: ['Cómo comprar', 'Pasos, envíos y preguntas', 'comprar envio andreani uber retiro pago transferencia ayuda'] };
+  const CAT = { tapas: ['Agendas y cuadernos', 'Con tu nombre, en 3D', 'agenda cuaderno tapa a5 semanal diaria perpetua pediatrico'], remeras: ['Remeras', 'Con tu logo o tu texto', 'remera estampa dtf vinilo ropa uniforme talle camiseta'], tote: ['Totebags', 'Con tu marca o para regalar', 'totebag tote bag bolsa tela lienzo empresa merchandising regalo amiga amigo cumpleaños'], eventos: ['Eventos', 'Invitaciones, sobres y tarjetas', 'evento invitacion casamiento boda quince cumpleaños sobre fiesta tarjeta'], marca: ['Tu marca', 'Stickers y tarjetas', 'marca logo sticker etiqueta tarjeta contacto personal'], ramo: ['Tu ramo', 'Tu día especial, en vidrio', 'ramo flores boda casamiento nacimiento bebe recibida cuadro'], enmarcados: ['Enmarcados', 'Títulos, fotos y flores', 'enmarcado marco titulo diploma cuadro foto vidrio'], fotos: ['Fotos', 'Impresas desde el celular', 'foto impresion imprimir polaroid'], comprar: ['Cómo comprar', 'Pasos, envíos y preguntas', 'comprar envio andreani uber retiro pago transferencia ayuda'] };
   const mini = id => $('#p-' + id + ' img')?.getAttribute('src'), mega = $('#mega'), catb = $('#catb'), gr = $('#gr'), gq = $('#gq');
   const fila = id => `<a href="#${id}">${mini(id) ? `<img src="${mini(id)}" width="52" height="52" alt="">` : ''}<span><b>${CAT[id][0]}</b><small>${CAT[id][1]}</small></span></a>`;
   mega.innerHTML = `<div class="mcat">${Object.keys(CAT).filter(k => k !== 'comprar').map(fila).join('')}</div><div class="mcol"><b>Tapas por colección</b>${Object.entries(COLEC).map(([k, n]) => `<a href="#tapas" data-mc="${k}">${n}</a>`).join('')}</div>`;
