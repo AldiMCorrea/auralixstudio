@@ -100,6 +100,20 @@ function pintarRem(lz, o) {
   const g = lz.getContext('2d'), z = lz.width / 1000; g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, 1000, lz.height / z); g.imageSmoothingQuality = 'high';
   if (o.lado === 'ambas') { unaRem(g, z, 352, 18, 640, 'espalda', o); unaRem(g, z, 8, 268, 590, 'chica', o); } else unaRem(g, z, 131, 24, 738, o.lado, o);
 }
+// Taza. o: { c taza, x texto, l letra, k tinta, d dibujo, img }. La estampa se hace plana y se curva sobre la foto (mismas medidas que herramientas/tazas.html). Con «solo» queda plana, para imprimir
+function planoTaza(g, o) {
+  const W = 760, H = 560, fig = o.img, txt = o.x, dib = DIBUJO[o.d], uno = !fig && !txt; g.imageSmoothingQuality = 'high'; let cy = H / 2, mh = H * .8;
+  if (dib) { const e = (uno ? 3 : 1.35), y = uno ? cy : H * .17; g.save(); g.translate(W / 2 - 50 * e, y - 50 * e); g.scale(e, e); g.fillStyle = o.k; g.fill(new Path2D(dib[1])); if (o.d === 'flor') { g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(50, 50, 12, 0, 7); g.fill(); } g.restore(); if (uno) return; cy = H * .63; mh = H * .58; }
+  if (fig?.width) { const h = txt ? mh * .66 : mh, e = Math.min(W * .84 / fig.width, h / fig.height); g.drawImage(fig, W / 2 - fig.width * e / 2, cy - (txt ? mh * .16 : 0) - fig.height * e / 2, fig.width * e, fig.height * e); if (txt) ponerTexto(g, txt, o.l, o.k, W / 2, cy + mh * .38, W * .84, mh * .22, 80); }
+  else if (txt) ponerTexto(g, txt, o.l, o.k, W / 2, cy, W * .84, mh, 130);
+}
+function pintarTaza(cz, im, o) {
+  const g = cz.getContext('2d'); g.clearRect(0, 0, 1000, 900); if (!im?.naturalWidth) return; g.drawImage(im, 0, 0, 1000, 900);
+  const f = document.createElement('canvas'); f.width = 760; f.height = 560; planoTaza(f.getContext('2d'), o);
+  const s = 1000 / 1.42, r = .41 * s, A = 14 * Math.PI / 180, cx = 500 - .1 * s, al = .7 * s * Math.cos(A), y0 = 450 - s * (.82 - .5) * Math.cos(A), abre = 1.02; g.save(); g.globalAlpha = .95; g.imageSmoothingQuality = 'high';
+  for (let x = -Math.ceil(r); x < r; x++) { const a = Math.asin(Math.max(-1, Math.min(1, (x + .5) / r))); if (Math.abs(a) > abre) continue; const u = (a / abre + 1) / 2 * 760, w = Math.max(1, 760 / (2 * abre * r * Math.cos(a))); g.drawImage(f, Math.min(760 - w, Math.max(0, u - w / 2)), 0, w, 560, cx + x, y0 + r * Math.cos(a) * Math.sin(A), 1, al); }
+  g.restore();
+}
 // Totebag. o: { c bolsa, x texto, l letra, k tinta, d dibujo, img }. Con «solo» dibuja nada más que la estampa, sin la bolsa
 function pintarTote(cz, im, o, solo) {
   const g = cz.getContext('2d'); if (!solo) g.clearRect(0, 0, 1000, 1180); if (!im?.naturalWidth) return; g.imageSmoothingQuality = 'high';
