@@ -17,8 +17,9 @@ function renglones(g, t, max) {
   return mejor;
 }
 // d: { x texto, l letra, c tinta, p lugar, e etiqueta, z zoom, dx, dy }
-function componerTapa(c, im, d, propia) {
-  c.width = AW; c.height = AH; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.fillStyle = '#fdeaf0'; g.fillRect(0, 0, AW, AH);
+// solo: escala para imprimir. Deja nada más que el texto y la etiqueta, sin fondo ni sombras
+function componerTapa(c, im, d, propia, solo) {
+  c.width = AW * (solo || 1); c.height = AH * (solo || 1); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; if (solo) { g.scale(solo, solo); im = null; } else { g.fillStyle = '#fdeaf0'; g.fillRect(0, 0, AW, AH); }
   if (im) { const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.max(AW / iw, AH / ih) * (propia ? d.z || 1 : 1), w = iw * k, h = ih * k; g.drawImage(im, (AW - w) * (propia ? d.dx ?? .5 : .5), (AH - h) * (propia ? d.dy ?? .5 : .5), w, h); }
   const t = (d.x || '').trim(); if (!t) return c;
   const [, fam, peso, esc] = LETRA[d.l] || LETRA.clasica, col = (TINTA[d.c] || TINTA.ciruela)[1], cx = AW * (propia ? .52 : .45), cy = AH * (LUGAR[d.p] || LUGAR.centro)[1], eti = d.e !== 'no';
@@ -27,18 +28,18 @@ function componerTapa(c, im, d, propia) {
   const alto = s * (d.l === 'manuscrita' ? .92 : 1.12), M = L.map(l => g.measureText(l)), sube = Math.max(...M.map(m => m.actualBoundingBoxAscent)), baja = M.at(-1).actualBoundingBoxDescent, H = sube + alto * (L.length - 1) + baja, y0 = cy - H / 2 + sube, W = Math.max(...M.map(m => m.width));
   if (eti) {
     const w = Math.min(AW * .72, W + 92), h = H + 78, x = cx - w / 2, y = cy - h / 2, claro = d.c === 'blanco';
-    g.save(); g.shadowColor = '#2b102455'; g.shadowBlur = 16; g.shadowOffsetY = 5; g.fillStyle = claro ? '#5a1746' : '#fffaf6'; g.beginPath(); g.roundRect(x, y, w, h, 14); g.fill(); g.restore();
+    g.save(); if (!solo) { g.shadowColor = '#2b102455'; g.shadowBlur = 16; g.shadowOffsetY = 5; } g.fillStyle = claro ? '#5a1746' : '#fffaf6'; g.beginPath(); g.roundRect(x, y, w, h, 14); g.fill(); g.restore();
     g.strokeStyle = claro ? '#f9d5e1' : col; g.lineWidth = 2; g.beginPath(); g.roundRect(x + 11, y + 11, w - 22, h - 22, 7); g.stroke();
   }
-  g.save(); if (!eti) { g.shadowColor = d.c === 'blanco' || d.c === 'dorado' || d.c === 'rosa' ? '#1b1018aa' : '#ffffffcc'; g.shadowBlur = 14; }
+  g.save(); if (!eti && !solo) { g.shadowColor = d.c === 'blanco' || d.c === 'dorado' || d.c === 'rosa' ? '#1b1018aa' : '#ffffffcc'; g.shadowBlur = 14; }
   if (d.c === 'dorado') { const o = g.createLinearGradient(cx - W / 2, y0 - sube, cx + W / 2, y0 + H); [[0, '#9a6b22'], [.3, '#d8ab58'], [.5, '#b58433'], [.75, '#e3bd70'], [1, '#9c6d25']].forEach(q => o.addColorStop(...q)); g.fillStyle = o; } else g.fillStyle = col;
   L.forEach((l, i) => g.fillText(l, cx, y0 + i * alto)); g.restore(); return c;
 }
 // Hojas de muestra. q: { tipo: semana | dia | cuaderno | ped, raya, fechas, hoja }. Enero de 2027 empieza la semana el lunes 4
 function componerHojas(q) {
-  const nat = q.hoja === 'natural', con = q.fechas === '2027', T = '#5a1746', R = nat ? '#cdb793' : '#e3c3d1', S = nat ? '#80684a' : '#7d5a70';
+  const nat = q.hoja === 'natural', con = q.fechas === '2027', T = '#4f1a3d', R = nat ? '#b99f74' : '#9c9194', S = nat ? '#80684a' : '#6a6066';
   return [0, 1].map(der => {
-    const [c, g] = lienzo(AW, AH), a = der ? 88 : 46, b = der ? AW - 46 : AW - 88, f = (t, x, y, s, w = 400, col = T, fam = 'Figtree', al = 'left') => { g.font = `${w} ${s}px "${fam}", sans-serif`; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); }, li = (x, y, u, v, col = R, w = 1.5) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.stroke(); };
+    const [c, g] = lienzo(AW, AH), a = der ? 88 : 46, b = der ? AW - 46 : AW - 88, f = (t, x, y, s, w = 400, col = T, fam = 'Figtree', al = 'left') => { g.font = `${w} ${s}px "${fam}", sans-serif`; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); }, li = (x, y, u, v, col = R, w = 2) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.stroke(); };
     g.fillStyle = nat ? '#f4eddf' : '#fffefd'; g.fillRect(0, 0, AW, AH);
     if (nat) for (let i = 0; i < 900; i++) { const r = k => { const s = Math.sin(i * 12.9898 + k * 78.233 + der * 7) * 43758.5453; return s - Math.floor(s); }; g.fillStyle = `rgba(150,115,65,${.05 + r(1) * .12})`; g.fillRect(r(2) * AW, r(3) * AH, 1 + r(4) * 5, 1); }
     if (q.tipo === 'semana') {
@@ -50,11 +51,50 @@ function componerHojas(q) {
       f(der ? 'Martes' : 'Lunes', a, 88, 48, 400, T, 'Gloock'); con ? f(`${4 + der} de enero`, b, 86, 23, 600, S, 'Figtree', 'right') : li(b - 170, 86, b, 86, S); li(a, 116, b, 116, T, 2);
       for (let i = 0; i < 13; i++) { const y = 160 + i * 49; f(`${8 + i}:00`, a, y, 19, 600, S); li(a + 74, y + 6, b, y + 6); } f('Notas', a, 826, 23, 600); for (let y = 866; y < AH - 40; y += 34) li(a, y, b, y);
     } else if (q.tipo === 'ped') {
-      f(der ? 'Vacunas' : 'Controles', a, 92, 48, 400, T, 'Gloock'); const C = der ? ['Vacuna', 'Dosis', 'Fecha'] : ['Fecha', 'Edad', 'Peso', 'Talla'], w = (b - a) / C.length; g.fillStyle = '#f9d5e1'; g.fillRect(a, 128, b - a, 50); C.forEach((t, i) => f(t, a + i * w + 14, 161, 21, 600)); for (let y = 178; y < AH - 60; y += 54) li(a, y, b, y); for (let i = 0; i <= C.length; i++) li(a + i * w, 128, a + i * w, 934);
+      f(der ? 'Vacunas' : 'Controles', a, 92, 48, 400, T, 'Gloock'); const C = der ? ['Vacuna', 'Dosis', 'Fecha'] : ['Fecha', 'Edad', 'Peso', 'Talla'], w = (b - a) / C.length; g.fillStyle = '#ead6c4'; g.fillRect(a, 128, b - a, 50); C.forEach((t, i) => f(t, a + i * w + 14, 161, 21, 600)); for (let y = 178; y < AH - 60; y += 54) li(a, y, b, y); for (let i = 0; i <= C.length; i++) li(a + i * w, 128, a + i * w, 934);
     } else if (q.raya === 'rayado') { for (let y = 96; y < AH - 40; y += 36) li(a, y, b, y); }
-    else if (q.raya === 'cuadriculado') { for (let y = 52; y < AH - 40; y += 26) li(a, y, a + 21 * 26, y, R, 1.1); for (let i = 0; i <= 21; i++) li(a + i * 26, 52, a + i * 26, 52 + 34 * 26, R, 1.1); }
-    else if (q.raya === 'punteado') { g.fillStyle = S; g.globalAlpha = .55; for (let y = 60; y < AH - 40; y += 27) for (let x = a; x <= b; x += 27) { g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill(); } g.globalAlpha = 1; }
-    const s = g.createLinearGradient(der ? 0 : AW, 0, der ? 90 : AW - 90, 0); s.addColorStop(0, '#5a174626'); s.addColorStop(1, '#5a174600'); g.fillStyle = s; g.fillRect(0, 0, AW, AH);
+    else if (q.raya === 'cuadriculado') { for (let y = 52; y < AH - 40; y += 26) li(a, y, a + 21 * 26, y, R, 1.5); for (let i = 0; i <= 21; i++) li(a + i * 26, 52, a + i * 26, 52 + 34 * 26, R, 1.5); }
+    else if (q.raya === 'punteado') { g.fillStyle = S; g.globalAlpha = .8; for (let y = 60; y < AH - 40; y += 27) for (let x = a; x <= b; x += 27) { g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill(); } g.globalAlpha = 1; }
+    const s = g.createLinearGradient(der ? 0 : AW, 0, der ? 90 : AW - 90, 0); s.addColorStop(0, '#1d151838'); s.addColorStop(1, '#1d151800'); g.fillStyle = s; g.fillRect(0, 0, AW, AH);
     return c;
   });
+}
+
+// Remeras y totebags: las usan los probadores de la tienda y el panel de taller
+const TINTAS = [['Rosa', '#f9b9cd'], ['Blanco', '#ffffff'], ['Ciruela', '#7b2460'], ['Negro', '#161214'], ['Dorado', '#e0ad4a'], ['Verde', '#2f7d5b'], ['Azul', '#2f6fb5']], remera = {};
+// Dónde va cada estampa: centro x, centro y, ancho, alto y letra más grande, en proporción a la prenda
+const ESTAMPA = { espalda: [.5, .36, .46, .3, .17], grande: [.5, .42, .42, .36, .17], chica: [.635, .3, .17, .13, .062] };
+const DIBUJO = { corazon: ['un corazón', 'M50 88C12 60 4 40 12 24 21 7 42 9 50 27 58 9 79 7 88 24 96 40 88 60 50 88Z'], flor: ['una flor', [0, 72, 144, 216, 288].map(a => { const r = a * Math.PI / 180, x = 50 + 25 * Math.sin(r), y = 50 - 25 * Math.cos(r); return `M${x + 20} ${y}A20 20 0 1 1 ${x - 20} ${y}A20 20 0 1 1 ${x + 20} ${y}Z`; }).join('')], estrella: ['una estrella', 'M50 6 63 37 96 40 71 62 79 95 50 77 21 95 29 62 4 40 37 37Z'] };
+// Acomoda el texto en 1 a 4 renglones, lo más grande que entre
+function ponerTexto(g, texto, letra, tinta, cx, cy, mw, mh, tope) {
+  const [, fam, peso, ek] = LETREM[letra] || LETREM.clasica, fu = s => `${peso} ${s}px "${fam}", Georgia, serif`; tope *= ek;
+  const pal = texto.split(/\s+/).filter(Boolean); let L = [], t = 0; g.font = fu(100);
+  for (let n = 1; n <= Math.min(4, pal.length); n++) { const M = ['']; for (const p of pal) { const a = M.at(-1); if (a && M.length < n && (a + ' ' + p).length > texto.length / n * 1.12) M.push(p); else M[M.length - 1] = a ? a + ' ' + p : p; } const u = Math.min(mw / Math.max(...M.map(l => g.measureText(l).width)) * 100, mh / M.length / 1.12, tope); if (u > t * 1.05) { t = u; L = M; } }
+  if (L.length) { g.font = fu(t); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = tinta; L.forEach((l, i) => g.fillText(l, cx, cy + (i - (L.length - 1) / 2) * t * 1.12)); }
+}
+// lado: 'grande' o 'chica' en el frente, 'espalda' con la estampa grande
+function unaRem(g, z, x, y, aw, lado, { c, logo, texto, tinta, ej, letra }) {
+  const esp = lado === 'espalda', chica = lado === 'chica', im = remera[c + (esp ? '-espalda' : '')]; if (!im?.naturalWidth) return; const ah = aw * im.height / im.width;
+  g.save(); g.shadowColor = '#5a174655'; g.shadowBlur = 46 * z; g.shadowOffsetY = 26 * z; g.drawImage(im, x, y, aw, ah); g.restore();
+  const m = ESTAMPA[lado], cx = x + aw * m[0], cy = y + ah * m[1], mw = aw * (ej && !chica ? .46 : m[2]), mh = ah * (ej && !chica ? .3 : m[3]); g.globalAlpha = .95;
+  if (logo) { if (logo.naturalWidth || logo.width) { const e = Math.min(mw / logo.width, mh / logo.height); g.drawImage(logo, cx - logo.width * e / 2, cy - logo.height * e / 2, logo.width * e, logo.height * e); } }
+  else {
+    ponerTexto(g, texto, letra, tinta, cx, cy, mw, mh, aw * m[4]);
+  }
+  g.globalAlpha = 1;
+}
+function pintarRem(lz, o) {
+  const g = lz.getContext('2d'), z = lz.width / 1000; g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, 1000, lz.height / z); g.imageSmoothingQuality = 'high';
+  if (o.lado === 'ambas') { unaRem(g, z, 352, 18, 640, 'espalda', o); unaRem(g, z, 8, 268, 590, 'chica', o); } else unaRem(g, z, 131, 24, 738, o.lado, o);
+}
+// Totebag. o: { c bolsa, x texto, l letra, k tinta, d dibujo, img }. Con «solo» dibuja nada más que la estampa, sin la bolsa
+function pintarTote(cz, im, o, solo) {
+  const g = cz.getContext('2d'); if (!solo) g.clearRect(0, 0, 1000, 1180); if (!im?.naturalWidth) return; g.imageSmoothingQuality = 'high';
+  const ah = 1090, aw = ah * im.width / im.height, x = 500 - aw / 2, y = 34; if (!solo) { g.save(); g.shadowColor = '#5a174655'; g.shadowBlur = 46; g.shadowOffsetY = 26; g.drawImage(im, x, y, aw, ah); g.restore(); }
+  const cx = 500, mw = aw * .68, fig = o.img, txt = o.x; let cy = y + ah * .69, mh = ah * .38; g.globalAlpha = solo ? 1 : .94;
+  if (DIBUJO[o.d]) { const uno = !fig && !txt, e = (uno ? .5 : .26) * aw / 100; g.save(); g.translate(cx - 50 * e, (uno ? cy : y + ah * .54) - 50 * e); g.scale(e, e); g.fillStyle = o.k; g.fill(new Path2D(DIBUJO[o.d][1])); if (o.d === 'flor') { g.globalAlpha = 1; if (solo) g.globalCompositeOperation = 'destination-out'; g.fillStyle = o.c === 'negra' ? '#39363a' : '#eee3cf'; g.beginPath(); g.arc(50, 50, 12, 0, 7); g.fill(); } g.restore(); if (uno) { g.globalAlpha = 1; return; } cy = y + ah * .765; mh = ah * .27; }
+  if (fig && txt) { const e = Math.min(mw / fig.width, mh * .66 / fig.height); g.drawImage(fig, cx - fig.width * e / 2, cy - mh * .16 - fig.height * e / 2, fig.width * e, fig.height * e); ponerTexto(g, txt, o.l, o.k, cx, cy + mh * .38, mw, mh * .22, aw * .12); }
+  else if (fig) { if (fig.width) { const e = Math.min(mw / fig.width, mh / fig.height); g.drawImage(fig, cx - fig.width * e / 2, cy - fig.height * e / 2, fig.width * e, fig.height * e); } }
+  else if (txt) ponerTexto(g, txt, o.l, o.k, cx, cy, mw, mh, aw * .19);
+  g.globalAlpha = 1;
 }
