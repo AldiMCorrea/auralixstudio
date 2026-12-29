@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-ver="be73ad1910">
+<html lang="en" data-ver="d23e1d0620">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -41,7 +41,7 @@ return{hx,h:async x=>hx(await sha(x)),azar:n=>hx(crypto.getRandomValues(new Uint
  par:async()=>{const p=await S.generateKey({...R,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt']);return{pub:b(await S.exportKey('spki',p.publicKey)),priv:b(await S.exportKey('pkcs8',p.privateKey))}},
  sellar:async(pub,o)=>{const k=crypto.getRandomValues(new Uint8Array(32));return JSON.stringify({w:b(await S.encrypt(R,await S.importKey('spki',d(pub),R,false,['encrypt']),k)),d:await cif(k,o)})},
  abrir:async(priv,c)=>{c=JSON.parse(c);return des(await S.decrypt(R,await S.importKey('pkcs8',d(priv),R,false,['decrypt']),d(c.w)),c.d)}}})();
-const RPC=async(f,b)=>{const r=await fetch('https://muutvosgknyxttciovjx.supabase.co/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:'sb_publishable_YQ30xp-chR8Hxfhzszr1Qw_VCxrnWX8','Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error(r.status);return r.json()};
+const RPC=async(f,b)=>{const r=await fetch('https://wnofugjumkcxurgymkmf.supabase.co/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:'sb_publishable_342IRJKTmcW6T_aXvDK8Og_bmdTGsB-','Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error(r.status);return r.json()};
 
 (()=>{const $=i=>document.getElementById(i),T={en:{h:'Team panel',s:'Sign in with your username and password.',hi:'Hi, {0}',si:'Choose a password for your account. Only you will know it.',u:'Username',c:'Password',ci:'New password (10 characters or more)',r:'Repeat password',b:'Sign in',bi:'Create account',w:'One moment…',no:'The username or password is not right. If you forgot it, ask Aldi for a new invitation.',es:'Too many attempts. Try again in 15 minutes.',red:"Couldn't connect. Check your internet and try again.",inv:'This invitation expired or was already used. Ask Aldi for a new one, or sign in if you already chose a password.',co:'Use 10 characters or more.',di:"The passwords don't match.",ig:"Don't use your name as the password.",l:'Español'},
 es:{h:'Panel del equipo',s:'Entrá con tu usuario y tu clave.',hi:'Hola, {0}',si:'Elegí una clave para tu cuenta. Solo la vas a saber vos.',u:'Usuario',c:'Clave',ci:'Clave nueva (10 caracteres o más)',r:'Repetí la clave',b:'Entrar',bi:'Crear cuenta',w:'Un momento…',no:'El usuario o la clave no son correctos. Si te la olvidaste, pedile a Aldi una invitación nueva.',es:'Demasiados intentos. Probá de nuevo en 15 minutos.',red:'No hay conexión. Revisá internet y probá de nuevo.',inv:'Esta invitación venció o ya se usó. Pedile otra a Aldi, o entrá si ya elegiste tu clave.',co:'Usá 10 caracteres o más.',di:'Las claves no coinciden.',ig:'No uses tu nombre como clave.',l:'English'}};
