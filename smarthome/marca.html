@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Auralix Smart Home</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#12191d;color:#f1f5f6;font:500 17px/1.5 system-ui,-apple-system,sans-serif}
+main{width:100%;max-width:380px}h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}p{margin:0 0 28px}
+label{display:block;font-weight:650;margin-bottom:8px}.c{display:flex;border:1.5px solid #f1f5f6;border-radius:12px;background:#fff;overflow:hidden}.c:focus-within{outline:3px solid #08707f;outline-offset:2px}
+input{flex:1;min-width:0;border:0;outline:0;padding:14px 16px;font:inherit;color:#161616;background:none}.c button{border:0;background:none;color:#161616;font:inherit;font-size:15px;padding:0 16px;cursor:pointer}
+#ir{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#08707f;color:#fff;font:inherit;font-weight:650;cursor:pointer}#ir:disabled{opacity:.7}button:focus-visible,a:focus-visible{outline:3px solid #f1f5f6;outline-offset:2px}
+#e{margin:14px 0 0;min-height:26px;font-weight:600}a{color:inherit}.v{margin:18px 0 0;font-size:15px}
+</style></head><body><main><h1>Auralix Smart Home</h1><p>Esta página es privada. Escribí la clave para entrar.</p>
+<form id="f"><label for="k">Clave</label><div class="c"><input id="k" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button type="button" id="o" aria-pressed="false">Mostrar</button></div><button id="ir">Entrar</button><p id="e" role="alert"></p></form><p class="v"><a href="/">Ir a Auralix Studio</a></p></main>
+<script>
+const $=i=>document.getElementById(i),B='/smarthome/',SAL='pbP227ZbtRZqfRzsOTAC/g==',PRUEBA='8x6cQJgPvZzu3bbviF93u4mRBwf7BFpPcQQOaV3EFHR2jrM=',de=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),e8=s=>new TextEncoder().encode(s);
+const db=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('auralix-candado',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
+const sirve=async k=>{const b=de(PRUEBA);try{await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));return true}catch{return false}};
+async function pasar(){const r=await navigator.serviceWorker.register(B+'sw.js',{scope:B,updateViaCache:'none'});await r.update().catch(()=>{});const w=r.installing||r.waiting||r.active;if(w.state!=='activated')await new Promise(ok=>{w.addEventListener('statechange',()=>w.state==='activated'&&ok());if(w.state==='activated')ok()});
+ const [n,t]=(sessionStorage.vueltas||'0,0').split(',').map(Number),v=Date.now()-t<15000?n:0;if(v>2){sessionStorage.removeItem('vueltas');throw Error('vueltas')}sessionStorage.vueltas=(v+1)+','+Date.now();location.reload()}
+const falla=()=>{$('e').textContent='No se pudo abrir en este navegador. Probá con Safari o Chrome, sin modo privado.';$('ir').disabled=false;$('ir').textContent='Entrar'};
+const puede='serviceWorker' in navigator&&window.indexedDB&&window.crypto&&crypto.subtle;
+if(!puede)falla();else db('readonly',s=>s.get('clave')).then(async k=>{if(k&&await sirve(k)){$('ir').disabled=true;$('ir').textContent='Abriendo';await pasar()}}).catch(falla);
+$('o').onclick=()=>{const v=$('k').type==='password';$('k').type=v?'text':'password';$('o').textContent=v?'Ocultar':'Mostrar';$('o').setAttribute('aria-pressed',v)};
+$('f').onsubmit=async ev=>{ev.preventDefault();if(!puede)return falla();$('e').textContent='';$('ir').disabled=true;$('ir').textContent='Abriendo';
+ try{const m=await crypto.subtle.importKey('raw',e8($('k').value.toLowerCase().replace(/[\s-]/g,'')),'PBKDF2',false,['deriveKey']);const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:de(SAL),iterations:600000},m,{name:'AES-GCM',length:256},false,['decrypt']);
+ if(!await sirve(k)){$('e').textContent='Esa clave no es. Revisala y probá de nuevo.';$('ir').disabled=false;$('ir').textContent='Entrar';$('k').select();return}
+ sessionStorage.removeItem('vueltas');await db('readwrite',s=>s.put(k,'clave'));await pasar()}catch{falla()}};
+</script></body></html>
