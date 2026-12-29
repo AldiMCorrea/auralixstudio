@@ -55,3 +55,18 @@ $$('.compra').forEach(f => {
     else if (await preguntar(`¿Borrar «${x.nombre || x.concepto}»?`)) { try { await datos.borrarCompra(t, x.id); if (+f.dataset.id === x.id) limpiarF(f); await verCompras(); } catch { avisar('No se pudo borrar.'); } }
   });
 });
+
+// Lo que se cargó cuando el panel era de prueba quedó en el navegador: se puede pasar a la base. Cada cosa se saca de la lista recién cuando se guardó
+const VIEJO = 'elece-panel-1', viejo = () => { try { return JSON.parse(localStorage.getItem(VIEJO)); } catch { return null; } };
+const deEjemplo = (t, x) => t === 'proveedores' ? x.nombre === 'Pencilbag Librería' : t === 'costos' ? x.monto == null : t === 'clientes' && /^0+\d$/.test(x.whatsapp || '');
+const paraSubir = m => m ? TC.flatMap(t => (m.compras?.[t] || []).filter(x => !deEjemplo(t, x)).map(x => [t, x])) : [], cambiosProd = m => Object.entries(m?.prod || {});
+function ofrecerSubir() { const m = viejo(), n = paraSubir(m).length + cambiosProd(m).length; $('#subir').hidden = !n; $('#subir span').textContent = n === 1 ? 'En este navegador hay 1 cosa que cargaste cuando el panel era de prueba.' : `En este navegador hay ${n} cosas que cargaste cuando el panel era de prueba.`; }
+$('#subir button').onclick = async e => {
+  const b = e.currentTarget, m = viejo(), ids = m.mapa ||= {}; b.disabled = true; const anotar = () => localStorage.setItem(VIEJO, JSON.stringify(m)); let n = 0;
+  try {
+    for (const [id, c] of cambiosProd(m)) { await datos.producto(id, c); delete m.prod[id]; anotar(); n++; }
+    for (const [t, x] of paraSubir(m)) { const { id, ...o } = x; if (t === 'costos') o.producto = ids[o.producto] || o.producto; const [r] = await real(db.from(t).insert(o).select('id')); if (t === 'propios') ids['pr:' + id] = 'pr:' + r.id; m.compras[t] = m.compras[t].filter(y => y !== x); anotar(); n++; }
+    avisar(`Listo: ${n === 1 ? 'se guardó 1 cosa' : `se guardaron ${n} cosas`} en la base.`);
+  } catch { avisar(`Se guardaron ${n}. El resto sigue en este navegador: probá de nuevo.`); }
+  b.disabled = false; PROD = []; await verCompras(); ofrecerSubir();
+};

@@ -1,5 +1,7 @@
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const DEMO = !SB, db = DEMO ? null : supabase.createClient(SB, SBKEY);
+// Link privado: panel.html#llave=… Se guarda en este dispositivo y se saca de la dirección. La base compara su huella, nunca la llave
+const LLAVE = (() => { const k = 'elece-llave', h = new URLSearchParams(location.hash.slice(1)).get('llave'); try { if (h) localStorage.setItem(k, h); } catch {} if (h) history.replaceState(null, '', location.pathname + location.search); try { return h || localStorage.getItem(k) || ''; } catch { return h || ''; } })();
+const DEMO = !SB, db = DEMO ? null : supabase.createClient(SB, SBKEY, LLAVE ? { global: { headers: { 'x-llave': LLAVE } } } : {});
 const plata = n => '$ ' + Math.round(n || 0).toLocaleString('es-AR');
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const llano = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -67,10 +69,10 @@ const datos = DEMO ? {
 };
 
 // Ingreso
-let factor = null;
-const vista = v => { ['vLogin', 'vMfa', 'vNo', 'vApp'].forEach(x => $('#' + x).hidden = x !== v); $('#salir').hidden = DEMO || v === 'vLogin'; };
+let factor = null, conLlave = false;
+const vista = v => { ['vLogin', 'vMfa', 'vNo', 'vApp'].forEach(x => $('#' + x).hidden = x !== v); $('#salir').hidden = DEMO || conLlave || v === 'vLogin'; };
 async function arrancar() {
-  if (DEMO) { $('#prueba').hidden = false; $('#fpass').hidden = true; } else {
+  if (DEMO) { $('#prueba').hidden = false; $('#fpass').hidden = true; } else if (LLAVE && await db.rpc('es_admin').then(({ data, error }) => { if (error) throw error; return data; }).catch(() => { avisar('No se pudo conectar. Recargá la página.'); return false; })) { conLlave = true; $('#fpass').hidden = true; } else {
     const { data: { session } } = await db.auth.getSession(); if (!session) return vista('vLogin');
     $('#quien').textContent = session.user.email;
     const { data: esta, error } = await db.rpc('en_lista_admin'); if (error) { vista('vLogin'); return avisar('No se pudo conectar. Probá de nuevo.'); }
@@ -81,7 +83,7 @@ async function arrancar() {
   if (!DEMO) try { localStorage.setItem('elece-nocontar', '1'); } catch {} // las visitas de quien administra no cuentan
   vista('vApp');
   try { AJ = await datos.ajustes(); for (const e of $('#faj').elements) if (e.name) e.value = AJ[e.name] || ''; } catch { avisar('No se pudieron cargar los ajustes.'); }
-  await cargarPropios(); await traer();
+  await cargarPropios(); await traer(); if (!DEMO) ofrecerSubir();
 }
 async function codigo(tiene) {
   vista('vMfa'); $('#mqr').hidden = tiene;
