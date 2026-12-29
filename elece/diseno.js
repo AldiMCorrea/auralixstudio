@@ -35,14 +35,27 @@ function componerTapa(c, im, d, propia, solo) {
   if (d.c === 'dorado') { const o = g.createLinearGradient(cx - W / 2, y0 - sube, cx + W / 2, y0 + H); [[0, '#9a6b22'], [.3, '#d8ab58'], [.5, '#b58433'], [.75, '#e3bd70'], [1, '#9c6d25']].forEach(q => o.addColorStop(...q)); g.fillStyle = o; } else g.fillStyle = col;
   L.forEach((l, i) => g.fillText(l, cx, y0 + i * alto)); g.restore(); return c;
 }
-// Hojas de muestra. q: { tipo: semana | dia | cuaderno | ped, raya, fechas, hoja }. Enero de 2027 empieza la semana el lunes 4
+// Hojas propias de cada agenda: qué va a la izquierda y, a la derecha, el título, las columnas y cuánto ocupa cada una
+const PAGINA = { docente: ['semana', 'Alumnos', ['Nombre', 'Asist.', 'Nota', 'Nota'], [.46, .18, .18, .18]], estudiante: ['semana', 'Exámenes y entregas', ['Materia', 'Fecha', 'Nota'], [.52, .28, .2]], emprendedora: ['semana', 'Ventas y gastos', ['Detalle', 'Entra', 'Sale'], [.5, .25, .25]], manicura: ['turnos', 'Clientas', ['Nombre', 'Servicio', 'Color', 'Valor'], [.3, .28, .21, .21]], lashista: ['turnos', 'Clientas', ['Nombre', 'Efecto', 'Curva', 'Largo'], [.32, .26, .21, .21]], abogado: ['semana', 'Vencimientos', ['Expediente', 'Fecha', 'Trámite'], [.4, .24, .36]] };
+// Hojas de muestra. q: { tipo: semana | dia | cuaderno | ped | uno de PAGINA | turnos | bullet | gratitud, raya, fechas, hoja }. Enero de 2027 empieza la semana el lunes 4
 function componerHojas(q) {
   const nat = q.hoja === 'natural', con = q.fechas === '2027', T = '#4f1a3d', R = nat ? '#b99f74' : '#9c9194', S = nat ? '#80684a' : '#6a6066';
   return [0, 1].map(der => {
     const [c, g] = lienzo(AW, AH), a = der ? 88 : 46, b = der ? AW - 46 : AW - 88, f = (t, x, y, s, w = 400, col = T, fam = 'Figtree', al = 'left') => { g.font = `${w} ${s}px "${fam}", sans-serif`; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); }, li = (x, y, u, v, col = R, w = 2) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.stroke(); };
     g.fillStyle = nat ? '#f4eddf' : '#fffefd'; g.fillRect(0, 0, AW, AH);
     if (nat) for (let i = 0; i < 900; i++) { const r = k => { const s = Math.sin(i * 12.9898 + k * 78.233 + der * 7) * 43758.5453; return s - Math.floor(s); }; g.fillStyle = `rgba(150,115,65,${.05 + r(1) * .12})`; g.fillRect(r(2) * AW, r(3) * AH, 1 + r(4) * 5, 1); }
-    if (q.tipo === 'semana') {
+    const pg = PAGINA[q.tipo], tipo = pg && !der ? pg[0] : pg ? 'tabla' : q.tipo;
+    if (tipo === 'tabla') {
+      const [, ti, C, P] = pg; f(ti, a, 92, 44, 400, T, 'Gloock'); g.fillStyle = '#ead6c4'; g.fillRect(a, 128, b - a, 50); let x = a; const X = [a]; C.forEach((t, i) => { f(t, x + 12, 161, 20, 600); x += (b - a) * P[i]; X.push(x); }); for (let y = 178; y < AH - 60; y += 54) li(a, y, b, y); X.forEach(x => li(x, 128, x, 934));
+    } else if (tipo === 'turnos') {
+      const D = der ? [['Jue', 7], ['Vie', 8], ['Sáb', 9]] : [['Lun', 4], ['Mar', 5], ['Mié', 6]], x0 = a + 66, w = (b - x0) / 3; f(der ? 'Turnos' : con ? 'Enero' : 'Semana del', a, 84, 42, 400, T, 'Gloock'); con && f('2027', b, 84, 24, 600, S, 'Figtree', 'right'); g.fillStyle = '#ead6c4'; g.fillRect(x0, 118, b - x0, 50); D.forEach(([n, k], i) => { f(n, x0 + i * w + 12, 151, 21, 600); con && f(k, x0 + (i + 1) * w - 12, 153, 25, 400, T, 'Gloock', 'right'); });
+      for (let i = 0; i < 13; i++) { const y = 168 + i * 60; li(i ? a : x0, y, b, y); f(`${8 + i}:00`, a, y + 28, 18, 600, S); } for (let i = 0; i <= 3; i++) li(x0 + i * w, 118, x0 + i * w, 948);
+    } else if (tipo === 'bullet') {
+      f(der ? 'Hábitos' : con ? 'Enero' : 'Mes', a, 92, 48, 400, T, 'Gloock'); g.fillStyle = S; g.globalAlpha = .75; for (let y = der ? 620 : 140; y < AH - 40; y += 27) for (let x = a; x <= b; x += 27) { g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill(); } g.globalAlpha = 1;
+      if (der) for (let r = 0; r < 7; r++) { li(a, 190 + r * 56, a + 190, 190 + r * 56); for (let k = 0; k < 10; k++) { g.strokeStyle = R; g.lineWidth = 2; g.strokeRect(a + 210 + k * 35, 166 + r * 56, 26, 26); } }
+    } else if (tipo === 'gratitud') {
+      let y = 92; const bl = (t, n, num) => { f(t, a, y, 34, 400, T, 'Gloock'); for (let i = 0; i < n; i++) { y += 62; num && f(`${i + 1}.`, a, y - 6, 23, 600, S); li(a + (num ? 36 : 0), y, b, y); } y += 92; }; if (der) { bl('Lo mejor de hoy', 4); bl('Algo que aprendí', 3); bl('Mañana quiero', 3); } else { f(con ? '4 de enero' : 'Fecha', b, 92, 22, 600, S, 'Figtree', 'right'); bl('Hoy agradezco', 3, 1); bl('Me hizo bien', 3); bl('A quién le doy las gracias', 3); }
+    } else if (tipo === 'semana') {
       if (!der) f(con ? 'Enero' : 'Semana del', a, 84, 46, 400, T, 'Gloock'), con ? f('2027', b, 84, 24, 600, S, 'Figtree', 'right') : li(a + 262, 86, b, 86, S);
       else f('Esta semana', a, 84, 24, 600, S), li(a + 150, 84, b, 84);
       const D = der ? [['Jueves', 7], ['Viernes', 8], ['Sábado', 9], ['Domingo', 10]] : [['Lunes', 4], ['Martes', 5], ['Miércoles', 6]], h = (AH - 170) / D.length;

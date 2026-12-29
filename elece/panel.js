@@ -5,8 +5,8 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const llano = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const EST = { nuevo: ['Nuevo', 'Nuevos'], esperando_pago: ['Esperando pago', 'Esperando pago'], pagado: ['Pagado', 'Pagados'], enviado: ['Enviado', 'Enviados'], resena_pedida: ['Reseña pedida', 'Reseña pedida'], entregado: ['Entregado', 'Entregados'], cancelado: ['Cancelado', 'Cancelados'] };
 const COBRADO = ['pagado', 'enviado', 'resena_pedida', 'entregado'];
-const TIPOS = { precio: 'Precios', magna: 'Tapas Magna', pulso: 'Tapas Pulso', nova: 'Tapas Nova', floral: 'Tapas florales y más', ped: 'Cuadernos pediátricos' };
-const PRECIOS = [['semana', 'Agenda semana a la vista'], ['dia', 'Agenda día por día'], ['cuaderno', 'Cuaderno A5'], ['pediatrico', 'Cuaderno pediátrico'], ['remera', 'Remera, desde 10 unidades'], ['tote', 'Totebag'], ['enmarcado', 'Enmarcado, precio desde'], ['ramo', 'Ramo enmarcado con fotos'], ['eventos', 'Tarjetas para eventos'], ['tarjetas', 'Tarjetas de contacto'], ['stickers', 'Stickers personalizados'], ['fotos', 'Impresión de fotos']];
+const TIPOS = { propia: 'Tapa con imagen propia', precio: 'Precios', magna: 'Tapas Magna', pulso: 'Tapas Pulso', nova: 'Tapas Nova', floral: 'Tapas florales y más', ped: 'Cuadernos pediátricos' };
+const PRECIOS = [['semana', 'Agenda semana a la vista'], ...Object.entries(INTERIOR).slice(1).map(([k, n]) => [k, n[1]]), ...CANTHOJAS.map(n => ['cuaderno' + n, `Cuaderno anillado de ${n} hojas`]), ['bullet', 'Bullet journal 2027'], ['gratitud', 'Diario de gratitud'], ['pediatrico', 'Cuaderno pediátrico'], ['remera', 'Remera, desde 10 unidades'], ['tote', 'Totebag'], ['enmarcado', 'Enmarcado, precio desde'], ['ramo', 'Ramo enmarcado con fotos'], ['eventos', 'Tarjetas para eventos'], ['tarjetas', 'Tarjetas de contacto'], ...Object.entries(STICKER).map(([k, n]) => [k, `Stickers, plancha A4: ${n[0]}`]), ['fotos', 'Impresión de fotos'], ...Object.entries(COMBO).map(([k, n]) => [k, n[0]]), ['libreria', 'Pedido de librería']];
 const grupo = p => p.tipo === 'precio' ? 'precio' : p.grupo;
 let PED = [], PROD = [], AJ = {}, filtro = 'nuevo';
 
@@ -15,24 +15,52 @@ const preguntar = t => new Promise(si => { const d = $('#dlg'); let r = false; $
 
 // Datos: la base real o, sin conectar, ejemplos en memoria
 const real = q => q.then(({ data, error }) => { if (error) throw error; return data; });
+// Sin base conectada, todo se guarda solo en este navegador
+const CAJA = 'elece-panel-1', hace = h => new Date(Date.now() - h * 36e5).toISOString(), dentroDe = n => fechaISO(new Date(Date.now() + n * 864e5));
+function fechaISO(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function ejemplos() {
+  let n = 0; const it = (ref, nombre, precio, cantidad, detalle, etapa = 'diseno', diseno = null) => ({ id: ++n, ref, nombre, precio, cantidad, detalle, etapa, diseno }), tp = (x, l, c, p = 'centro', e = 'si') => ({ x, l, c, p, e }), es = (x, l, k, z = '', d = '', i = 0) => ({ x, l, k, z, d, i });
+  const p = (id, codigo, cliente, estado, h, items, x = {}) => ({ id, codigo, cliente, whatsapp: '000000000' + id, estado, creado: hace(h), entrega: 'retiro', localidad: null, notas: null, nota_interna: null, seguimiento: null, origen: 'web', para_el: null, total_productos: items.reduce((s, i) => s + (i.precio || 0) * i.cantidad, 0), costo_envio: null, pagado_el: null, pedido_items: items, ...x });
+  return [
+    p(1, 'EL-EJ7K2', 'Clienta de ejemplo', 'nuevo', 1, [it('ag:purpura:semana:2027:blanca', 'Agenda semana a la vista', 28000, 2, 'Magna Púrpura, con fechas 2027, hojas blancas. «Sofía», letra clásica en ciruela', 'diseno', tp('Sofía', 'clasica', 'ciruela'))], { notas: '¿Llega antes de marzo?' }),
+    p(2, 'EL-EJ4M9', 'Cliente de prueba', 'nuevo', 5, [it('en:copia:flores', 'Enmarcado de copia de título', null, 1, 'con flores secas. 30 x 40 cm'), it('ag:nova-black:dia:perpetua:natural', 'Agenda día por día', 34000, 1, 'Nova Black, perpetua, sin fechas, hojas naturales')], { entrega: 'envio', localidad: 'Rosario, Santa Fe', promos: true }),
+    p(3, 'EL-EJ8T3', 'Ejemplo tres', 'esperando_pago', 26, [it('re:negra', 'Remera negra', 21000, 12, 'talle L, «Tu marca» en rosa, solo frente, grande al centro', 'diseno', es('Tu marca', 'clasica', '#f9b9cd', 'grande'))]),
+    p(4, 'EL-EJ2W6', 'Ejemplo cuatro', 'pagado', 40, [it('ag:oceano:semana:2027:blanca', 'Agenda semana a la vista', 28000, 1, 'Magna Océano, con fechas 2027, hojas blancas. «Martín Ruiz», letra moderna en blanco, con etiqueta', 'imprimir', tp('Martín Ruiz', 'moderna', 'blanco'))], { entrega: 'envio', localidad: 'Salta, Salta', costo_envio: 7000, pagado_el: hace(30), para_el: dentroDe(-1) }),
+    p(5, 'EL-EJ5N8', 'Club de ejemplo', 'pagado', 70, [it('re:negra', 'Remera negra', 21000, 6, 'talle M, «Club Norte», letra universitaria en rosa, frente chica y espalda grande', 'imprimir', es('Club Norte', 'universitaria', '#f9b9cd', 'ambas')), it('re:negra', 'Remera negra', 21000, 8, 'talle L, «Club Norte», letra universitaria en rosa, frente chica y espalda grande', 'armar', es('Club Norte', 'universitaria', '#f9b9cd', 'ambas'))], { pagado_el: hace(60), para_el: dentroDe(2) }),
+    p(6, 'EL-EJ3R5', 'Ejemplo seis', 'pagado', 20, [it('to:cruda', 'Totebag cruda', 15000, 1, 'para regalo, «Feliz cumple, Sofi», letra retro en ciruela, con una flor', 'ok', es('Feliz cumple, Sofi', 'retro', '#7b2460', '', 'flor'))], { origen: 'Instagram', pagado_el: hace(18), para_el: dentroDe(0), nota_interna: 'Es sorpresa: escribirle solo por Instagram.' }),
+    p(7, 'EL-EJ9B4', 'Ejemplo siete', 'pagado', 12, [it('pe:ped-osito', 'Cuaderno pediátrico', 26000, 1, 'Osito otoñal. «Benicio», letra redonda en ciruela, abajo', 'diseno', tp('Benicio', 'redonda', 'ciruela', 'abajo')), it('ra:bebe', 'Ramo enmarcado con fotos', 90000, 1, 'del nacimiento de tu bebé. 14 de marzo')], { pagado_el: hace(10), para_el: dentroDe(6) }),
+    p(8, 'EL-EJ6C1', 'Ejemplo ocho', 'pagado', 96, [it('cu:margaritas:punteado:natural:100', 'Cuaderno anillado de 100 hojas', 18000, 2, 'Margaritas rosa, punteado, hojas naturales. «Ideas», letra manuscrita en ciruela', 'listo', tp('Ideas', 'manuscrita', 'ciruela'))], { pagado_el: hace(90), para_el: dentroDe(1) })];
+}
+const M = (() => {
+  if (!DEMO) return null; let m; try { m = JSON.parse(localStorage.getItem(CAJA)); } catch {}
+  return m?.ped ? m : { ped: ejemplos(), prod: {}, aj: { retiro: 'Duarte Quirós 609, Centro, Córdoba', link_resena: 'https://www.instagram.com/elece.estudiografico/', dias: '7' } };
+})();
+// Lo que quedó anotado en el documento: falta averiguar los montos
+const comprasM = () => { const c = M.compras ||= { proveedores: [{ id: 1, nombre: 'Pencilbag Librería', rubro: 'Librería', contacto: '', link: 'https://pencilbaglibreria.com.ar/', nota: 'Página de referencia para la librería' }], gastos: [], costos: [{ id: 1, producto: 'ramo', concepto: 'Papel secante', monto: null, proveedor: '' }, { id: 2, producto: 'ramo', concepto: 'Marco', monto: null, proveedor: '' }, { id: 3, producto: 'enmarcado', concepto: 'Marco', monto: null, proveedor: '' }, { id: 4, producto: 'dtf', concepto: 'Plancha impresa por el proveedor', monto: null, proveedor: '' }] }; c.propios ||= []; c.clientes ||= []; return c; };
+const guardar = () => { try { localStorage.setItem(CAJA, JSON.stringify(M)); } catch { throw Error('sin lugar'); } }, elItem = id => M.ped.flatMap(p => p.pedido_items).find(i => i.id === id);
 const datos = DEMO ? {
-  async pedidos() {
-    const hace = h => new Date(Date.now() - h * 36e5).toISOString(), it = (id, nombre, precio, cantidad = 1, detalle = '') => ({ id, nombre, precio, cantidad, detalle });
-    const p = (id, codigo, cliente, estado, h, items, x = {}) => ({ id, codigo, cliente, whatsapp: '000000000' + id, estado, creado: hace(h), entrega: 'retiro', total_productos: items.reduce((s, i) => s + (i.precio || 0) * i.cantidad, 0), costo_envio: null, pedido_items: items, ...x });
-    return [p(1, 'EL-EJ7K2', 'Clienta de ejemplo', 'nuevo', 1, [it(1, 'Agenda semana a la vista', 28000, 2, 'Magna Púrpura, con fechas 2027, hojas blancas. Sofía')], { notas: '¿Llega antes de marzo?' }),
-      p(2, 'EL-EJ4M9', 'Cliente de prueba', 'nuevo', 5, [it(2, 'Enmarcado de copia de título', null, 1, 'con flores secas. 30 x 40 cm'), it(3, 'Agenda día por día', 34000, 1, 'Nova Black, perpetua, sin fechas, hojas naturales')], { entrega: 'envio', localidad: 'Rosario, Santa Fe' }),
-      p(3, 'EL-EJ8T3', 'Ejemplo tres', 'esperando_pago', 26, [it(4, 'Remera negra', 19000, 12, '«Tu marca» en rosa, grande al centro')]),
-      p(4, 'EL-EJ2W6', 'Ejemplo cuatro', 'pagado', 40, [it(5, 'Agenda semana a la vista', 28000, 1, 'Magna Océano, con fechas 2027, hojas blancas')], { entrega: 'envio', localidad: 'Salta, Salta', costo_envio: 7000, pagado_el: hace(30) })];
-  },
-  async pedido() {}, async quitar() {}, async item() {}, async producto() {}, async ajustes() { return { retiro: 'Duarte Quirós 609, Centro, Córdoba', link_resena: 'https://www.instagram.com/elece.estudiografico/' }; }, async guardarAjustes() {},
-  async productos() { return PRECIOS.map(([id, nombre]) => ({ id, nombre, tipo: 'precio', precio: PRECIO[id], estado: 'disponible' })).concat(TAPAS.map(t => ({ id: t.id, nombre: t.n, tipo: 'tapa', grupo: t.c, precio: null, estado: 'disponible', foto: t.img }))); }
+  async pedidos() { return M.ped.sort((a, b) => b.creado.localeCompare(a.creado)); },
+  async pedido(id, c) { Object.assign(M.ped.find(p => p.id === id), c); guardar(); },
+  async quitar(id) { M.ped.forEach(p => p.pedido_items = p.pedido_items.filter(i => i.id !== id)); guardar(); },
+  async item(id, c) { Object.assign(elItem(id), c); guardar(); },
+  async crear(p) { const n = Math.max(0, ...M.ped.flatMap(p => p.pedido_items.map(i => i.id))), id = Math.max(0, ...M.ped.map(p => p.id)) + 1; M.ped.push({ costo_envio: null, notas: null, seguimiento: null, creado: new Date().toISOString(), ...p, id, pedido_items: p.pedido_items.map((i, k) => ({ ...i, id: n + 1 + k, etapa: 'diseno' })) }); guardar(); },
+  async producto(id, c) { M.prod[id] = { ...M.prod[id], ...c }; guardar(); },
+  async compras(t) { return comprasM()[t]; }, async guardarCompra(t, o) { const l = comprasM()[t], y = l.find(x => x.id === o.id); y ? Object.assign(y, o) : l.push({ ...o, id: Date.now() }); try { guardar(); } catch (e) { if (!y) l.pop(); throw e; } }, async borrarCompra(t, id) { const c = comprasM(); c[t] = c[t].filter(x => x.id !== id); guardar(); },
+  async visitas(d) { return visitasEjemplo(d); },
+  async ajustes() { return { ...M.aj }; }, async guardarAjustes(o) { Object.assign(M.aj, o); guardar(); },
+  async productos() { return PRECIOS.map(([id, nombre]) => ({ id, nombre, tipo: 'precio', precio: PRECIO[id], estado: 'disponible', ...M.prod[id] })).concat(TAPAS.map(t => ({ id: t.id, nombre: t.n, tipo: 'tapa', grupo: t.c, precio: null, estado: 'disponible', foto: t.img, ...M.prod[t.id] }))); }
 } : {
-  pedidos: () => real(db.from('pedidos').select('*, pedido_items(id,nombre,detalle,precio,cantidad)').order('creado', { ascending: false }).limit(1000)),
+  pedidos: () => real(db.from('pedidos').select('*, pedido_items(id,ref,nombre,detalle,precio,cantidad,etapa,diseno)').order('creado', { ascending: false }).limit(1000)),
   // .select() confirma que la fila realmente cambió
   pedido: async (id, c) => { if (!(await real(db.from('pedidos').update(c).eq('id', id).select('id'))).length) throw Error('sin cambios'); },
   item: async (id, c) => { if (!(await real(db.from('pedido_items').update(c).eq('id', id).select('id'))).length) throw Error('sin cambios'); },
   quitar: async id => { if (!(await real(db.from('pedido_items').delete().eq('id', id).select('id'))).length) throw Error('sin cambios'); },
   producto: async (id, c) => { if (!(await real(db.from('productos').update(c).eq('id', id).select('id'))).length) throw Error('sin cambios'); },
+  crear: p => real(db.rpc('crear_manual', { p })),
+  compras: t => real(db.from(t).select('*').order('id')),
+  guardarCompra: async (t, { id, ...o }) => { if (!(await real(id ? db.from(t).update(o).eq('id', id).select('id') : db.from(t).insert(o).select('id'))).length) throw Error('sin cambios'); },
+  borrarCompra: async (t, id) => { if (!(await real(db.from(t).delete().eq('id', id).select('id'))).length) throw Error('sin cambios'); },
+  visitas: d => real(db.rpc('estadisticas', { p_dias: d })),
   productos: () => real(db.from('productos').select('*').order('orden')),
   ajustes: async () => Object.fromEntries((await real(db.from('ajustes').select('*'))).map(x => [x.clave, x.valor || ''])),
   guardarAjustes: o => real(db.from('ajustes').upsert(Object.entries(o).map(([clave, valor]) => ({ clave, valor }))))
@@ -50,9 +78,10 @@ async function arrancar() {
     const { data: n } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
     if (n?.currentLevel !== 'aal2') return codigo(n?.nextLevel === 'aal2');
   }
+  if (!DEMO) try { localStorage.setItem('elece-nocontar', '1'); } catch {} // las visitas de quien administra no cuentan
   vista('vApp');
   try { AJ = await datos.ajustes(); for (const e of $('#faj').elements) if (e.name) e.value = AJ[e.name] || ''; } catch { avisar('No se pudieron cargar los ajustes.'); }
-  await traer();
+  await cargarPropios(); await traer();
 }
 async function codigo(tiene) {
   vista('vMfa'); $('#mqr').hidden = tiene;
@@ -74,15 +103,17 @@ $('#salir').onclick = async () => { await db.auth.signOut(); location.reload(); 
 
 $('#tabs').onclick = async e => {
   const v = e.target.dataset.v; if (!v) return;
-  $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); ['pedidos', 'precios', 'ajustes'].forEach(x => $('#' + x).hidden = x !== v);
+  $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); ['taller', 'pedidos', 'elece', 'precios', 'clientes', 'visitas', 'proveedores', 'gastos', 'costos', 'ajustes'].forEach(x => $('#' + x).hidden = x !== v);
+  if (['elece', 'clientes', 'proveedores', 'gastos', 'costos'].includes(v)) verCompras(v); if (v === 'visitas') verVisitas();
   if (v === 'precios' && !PROD.length) try { PROD = await datos.productos(); pintarProds(); } catch { avisar('No se pudieron cargar los productos.'); }
 };
 
 // Pedidos
 async function traer() { try { PED = await datos.pedidos(); pintar(); return true; } catch { avisar('No se pudieron cargar los pedidos.'); } }
-const correo = p => p.entrega === 'envio', MEDIO = { envio: ' por Andreani' }, sinPrecio = p => p.pedido_items.filter(i => i.precio == null); // lo que lleva costo de envío y seguimiento
+const correo = p => ['envio', 'encomienda'].includes(p.entrega), MEDIO = { envio: ' por Andreani', encomienda: ' por encomienda desde Alta Córdoba' }, sinPrecio = p => p.pedido_items.filter(i => i.precio == null); // lo que lleva costo de envío y seguimiento
 const total = p => p.total_productos + (p.costo_envio || 0);
 function pintar() {
+  pintarTaller();
   const q = llano($('#pbus').value.trim()), n = {}; PED.forEach(p => n[p.estado] = (n[p.estado] || 0) + 1);
   const hoy = new Date(), mes = PED.filter(p => COBRADO.includes(p.estado) && p.pagado_el && new Date(p.pagado_el).getMonth() === hoy.getMonth() && new Date(p.pagado_el).getFullYear() === hoy.getFullYear());
   $('#resumen').innerHTML = [['Para responder', n.nuevo || 0], ['Para preparar', n.pagado || 0], ['Cobrado este mes', plata(mes.reduce((s, p) => s + total(p), 0))]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
@@ -95,7 +126,8 @@ function tarjeta(p) {
   const acc = { nuevo: b('confirmar', 'Confirmar y pasar datos de pago'), esperando_pago: b('pagado', 'Recibí la transferencia') + b('recordar', 'Recordarle el pago', 'linea'), pagado: b('enviado', p.entrega === 'retiro' ? 'Avisar que está listo' : 'Avisar que salió'), enviado: b('resena', 'Pedir reseña') + b('entregado', 'Marcar entregado', 'linea') }[p.estado] || b('hablar', 'Escribirle', 'linea');
   return `<article class="ped" data-id="${p.id}"><div class="cab"><h2>${esc(p.codigo)}</h2><time>${f.toLocaleDateString('es-AR', { day: 'numeric', month: 'short' })}, ${f.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}</time><span class="est ${p.estado}">${EST[p.estado][0]}</span></div>
   <p><strong>${esc(p.cliente)}</strong><br><a href="https://wa.me/${tel(p.whatsapp)}" target="_blank" rel="noopener">${esc(p.whatsapp)}</a></p>
-  <div class="dato">${p.entrega === 'retiro' ? 'Retira en Córdoba' : `${p.entrega === 'uber' ? 'Uber Moto (lo paga el cliente) a' : `Envío${MEDIO[p.entrega] || ''} a`} ${esc(p.localidad || (p.entrega === 'uber' ? 'confirmar dirección' : 'confirmar localidad'))}`}${p.notas ? `<br>Nota: ${esc(p.notas)}` : ''}</div>
+  <div class="dato">${p.entrega === 'retiro' ? 'Retira en Córdoba' : `${p.entrega === 'uber' ? 'Uber Moto (lo paga el cliente) a' : `Envío${MEDIO[p.entrega] || ''} a`} ${esc(p.localidad || (p.entrega === 'uber' ? 'confirmar dirección' : 'confirmar localidad'))}`}${p.notas ? `<br>Nota: ${esc(p.notas)}` : ''}${p.origen && p.origen !== 'web' ? `<br>Llegó por ${esc(p.origen)}` : ''}</div>
+  ${['nuevo', 'esperando_pago', 'pagado'].includes(p.estado) ? `<label class="fecha">Entregar el<input type="date" data-para value="${esc(p.para_el)}"></label>` : ''}
   <ul class="items">${p.pedido_items.map(i => `<li><span>${i.cantidad} x ${esc(i.nombre)}${i.detalle ? `<small>${esc(i.detalle)}</small>` : ''}</span>${nuevo || i.precio == null ? `<input type="number" min="0" step="100" placeholder="Precio c/u" value="${i.precio ?? ''}" data-item="${i.id}" aria-label="Precio por unidad de ${esc(i.nombre)}">` : `<span class="num">${plata(i.precio * i.cantidad)}</span>`}${nuevo && p.pedido_items.length > 1 ? `<button type="button" class="txt" data-quitar="${i.id}" aria-label="Quitar ${esc(i.nombre)}">Quitar</button>` : ''}</li>`).join('')}</ul>
   <div class="tot"><span>Productos</span><span class="num">${plata(p.total_productos)}</span>${correo(p) ? `<label for="e${p.id}">Envío</label>${nuevo || p.estado === 'esperando_pago' ? `<input id="e${p.id}" type="number" min="0" step="100" placeholder="A definir" value="${p.costo_envio ?? ''}" data-envio>` : `<span class="num">${p.costo_envio == null ? 'Aparte' : plata(p.costo_envio)}</span>`}` : ''}<span class="fin">Total</span><span class="fin num">${plata(total(p))}</span></div>
   ${p.estado === 'pagado' && correo(p) ? `<label>Número de seguimiento<input data-seg maxlength="80" value="${esc(p.seguimiento)}"></label>` : p.seguimiento ? `<p>Seguimiento: ${esc(p.seguimiento)}</p>` : ''}
@@ -114,12 +146,17 @@ const pago = () => [['Alias', 'alias'], ['CBU o CVU', 'cbu'], ['Titular', 'titul
 async function cambiar(p, c) { try { await datos.pedido(p.id, c); Object.assign(p, c); return true; } catch { avisar('No se pudo guardar el cambio.'); return false; } }
 $('#lista').onclick = async e => {
   const t = e.target.closest('button'); if (!t) return;
-  const p = PED.find(x => x.id === +t.closest('.ped').dataset.id), a = t.dataset.a, yo = new Date().toISOString(), nom = p.cliente.trim().split(/\s+/)[0];
+  const p = PED.find(x => x.id === +t.closest('.ped').dataset.id), a = t.dataset.a;
   if (t.dataset.quitar) {
     const i = p.pedido_items.find(x => x.id === +t.dataset.quitar); if (!await preguntar(`¿Quitar ${i.nombre} del pedido ${p.codigo}?`)) return;
     try { await datos.quitar(i.id); } catch { return avisar('No se pudo quitar.'); }
     p.pedido_items = p.pedido_items.filter(x => x !== i); await cambiar(p, { total_productos: p.pedido_items.reduce((s, x) => s + (x.precio || 0) * x.cantidad, 0) });
   }
+  await accion(p, a, ($('[data-seg]', t.closest('.ped'))?.value || '').trim()); pintar();
+};
+// Pasos del pedido: arma el WhatsApp y cambia el estado. s: número de seguimiento
+async function accion(p, a, s = '') {
+  const yo = new Date().toISOString(), nom = p.cliente.trim().split(/\s+/)[0];
   if (a === 'confirmar') {
     const falta = [sinPrecio(p).length && `Falta el precio de: ${sinPrecio(p).map(i => i.nombre).join(', ')}.`, correo(p) && p.costo_envio == null && 'No cargaste el costo de envío.', !pago() && 'Todavía no cargaste los datos bancarios en Ajustes.'].filter(Boolean);
     if (falta.length && !await preguntar(falta.join('\n') + '\n¿Seguir igual?')) return;
@@ -127,9 +164,8 @@ $('#lista').onclick = async e => {
     await cambiar(p, { estado: 'esperando_pago' });
   }
   if (a === 'recordar') wa(p, `¡Hola ${nom}! Te escribimos por tu pedido ${p.codigo} (${plata(total(p))}). ¿Pudiste hacer la transferencia?${pago() ? `\n\n${pago()}` : ''}`);
-  if (a === 'pagado') { wa(p, `¡Recibimos tu pago, ${nom}! Ya preparamos tu pedido ${p.codigo}. Te avisamos cuando ${p.entrega === 'retiro' ? 'esté listo para retirar' : 'salga'}.`); await cambiar(p, { estado: 'pagado', pagado_el: yo }); }
+  if (a === 'pagado') { wa(p, `¡Recibimos tu pago, ${nom}! Ya preparamos tu pedido ${p.codigo}. Te avisamos cuando ${p.entrega === 'retiro' ? 'esté listo para retirar' : 'salga'}.`); const dias = parseInt(AJ.dias); await cambiar(p, { estado: 'pagado', pagado_el: yo, ...(!p.para_el && dias > 0 ? { para_el: fechaISO(new Date(Date.now() + dias * 864e5)) } : {}) }); }
   if (a === 'enviado') {
-    const s = ($('[data-seg]', t.closest('.ped'))?.value || '').trim();
     wa(p, p.entrega === 'retiro' ? `¡${nom}, tu pedido ${p.codigo} está listo! Podés retirarlo en ${AJ.retiro}. ¿Qué día y horario te queda bien?` : p.entrega === 'uber' ? `¡${nom}, tu pedido ${p.codigo} ya sale por Uber Moto${p.localidad ? ` a ${p.localidad}` : ''}! Acordate de que el viaje está a tu cargo.` : `¡${nom}, tu pedido ${p.codigo} ya salió${MEDIO[p.entrega] || ''}!${s ? `\nNúmero de seguimiento: ${s}` : ''}`);
     await cambiar(p, { estado: 'enviado', enviado_el: yo, seguimiento: s || null });
   }
@@ -138,18 +174,18 @@ $('#lista').onclick = async e => {
   if (a === 'hablar') wa(p, `¡Hola ${nom}! `);
   if (a === 'cancelar') { if (!await preguntar(`¿Cancelar el pedido ${p.codigo}? Después lo podés reabrir.`)) return; await cambiar(p, { estado: 'cancelado' }); }
   if (a === 'reabrir') await cambiar(p, { estado: 'nuevo' });
-  pintar();
-};
+}
 $('#lista').onchange = async e => {
   const p = PED.find(x => x.id === +e.target.closest('.ped').dataset.id), d = e.target.dataset;
   if ('envio' in d) { await cambiar(p, { costo_envio: e.target.value === '' ? null : Math.max(0, Math.round(+e.target.value)) }); pintar(); }
   if ('item' in d) { const i = p.pedido_items.find(x => x.id === +d.item), v = e.target.value === '' ? null : Math.max(0, Math.round(+e.target.value)); try { await datos.item(i.id, { precio: v }); i.precio = v; await cambiar(p, { total_productos: p.pedido_items.reduce((s, x) => s + (x.precio || 0) * x.cantidad, 0) }); } catch { avisar('No se pudo guardar el precio.'); } pintar(); }
   if ('nota' in d && await cambiar(p, { nota_interna: e.target.value.trim() || null })) avisar('Nota guardada.');
+  if ('para' in d) { await cambiar(p, { para_el: e.target.value || null }); pintar(); }
   if ('seg' in d) await cambiar(p, { seguimiento: e.target.value.trim() || null });
 };
 $('#chips').onclick = e => { const b = e.target.closest('button'); if (b) { filtro = b.dataset.f; $('#pbus').value = ''; pintar(); } };
 $('#pbus').oninput = pintar; $('#recargar').onclick = async () => { if (await traer()) avisar('Pedidos actualizados.'); };
-if (!DEMO) setInterval(() => { if (!$('#vApp').hidden && !document.hidden && !$('#dlg').open && !document.activeElement.matches('input,textarea,select')) traer(); }, 60000);
+if (!DEMO) setInterval(() => { if (!$('#vApp').hidden && !document.hidden && !$('dialog[open]') && !document.activeElement.matches('input,textarea,select')) traer(); }, 60000);
 
 // Precios y stock
 function pintarProds() {
@@ -165,6 +201,4 @@ $('#prods').onchange = async e => {
 // Ajustes
 $('#faj').onsubmit = async e => { e.preventDefault(); const o = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()])); try { await datos.guardarAjustes(o); Object.assign(AJ, o); $('#faj .msg').textContent = 'Guardado.'; } catch { $('#faj .msg').textContent = 'No se pudo guardar.'; } };
 $('#fpass').onsubmit = async e => { e.preventDefault(); const m = $('#fpass .msg'); if ($('#p1').value !== $('#p2').value) return m.textContent = 'Las contraseñas no coinciden.'; const { error } = await db.auth.updateUser({ password: $('#p1').value }); m.textContent = error ? 'No se pudo cambiar. Probá con otra.' : 'Contraseña cambiada.'; if (!error) e.target.reset(); };
-$('#copia').onclick = async () => { try { const o = { creado: new Date().toISOString(), pedidos: await datos.pedidos(), productos: await datos.productos(), ajustes: await datos.ajustes() }, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })); a.download = `elece-copia-${o.creado.slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href); } catch { avisar('No se pudo preparar la copia.'); } };
-
-arrancar();
+$('#copia').onclick = async () => { try { const o = { creado: new Date().toISOString(), pedidos: await datos.pedidos(), productos: await datos.productos(), ajustes: await datos.ajustes(), propios: await datos.compras('propios'), clientes: await datos.compras('clientes'), proveedores: await datos.compras('proveedores'), gastos: await datos.compras('gastos'), costos: await datos.compras('costos') }, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })); a.download = `elece-copia-${o.creado.slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href); } catch { avisar('No se pudo preparar la copia.'); } };

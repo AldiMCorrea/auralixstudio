@@ -1,7 +1,15 @@
 // Catálogo de Elecé. Precios en pesos; null = a consultar. Con el panel conectado, precios y stock salen de la base.
 const TELEFONO = '5493513537473';
-const PRECIO = { semana: 28000, dia: 34000, cuaderno: null, pediatrico: null, remera: 19000, tote: null, enmarcado: null, ramo: null, eventos: null, tarjetas: null, stickers: null, fotos: null };
-const MINREM = 10; // la remera vale $19.000 desde 10 unidades
+const PRECIO = { semana: 28000, dia: 34000, turnos: null, docente: null, estudiante: null, emprendedora: null, manicura: null, lashista: null, abogado: null, cuaderno50: null, cuaderno100: null, cuaderno150: null, bullet: null, gratitud: null, pediatrico: null, remera: 21000, tote: null, enmarcado: null, ramo: null, eventos: null, tarjetas: null, papel: 6000, film: 8500, vinilo: 12000, dtf: 22000, fotos: null, limpieza: null, empresa: null, libreria: null };
+// Qué va adentro de la agenda. [nombre corto, nombre en el carrito]
+const INTERIOR = { semana: ['Semana a la vista', 'Agenda semana a la vista'], dia: ['Diaria', 'Agenda diaria'], turnos: ['De turnos, semana a la vista', 'Agenda de turnos, semana a la vista'],
+  docente: ['Docente', 'Agenda docente'], estudiante: ['Estudiantil y universitaria', 'Agenda estudiantil y universitaria'], emprendedora: ['Emprendedora', 'Agenda emprendedora'], manicura: ['Manicura', 'Agenda para manicura'], lashista: ['Lashista', 'Agenda para lashista'], abogado: ['Abogado', 'Agenda para abogado'] };
+const LIBRO = { cuaderno: ['Cuaderno anillado', 'Cuaderno anillado'], bullet: ['Bullet journal 2027', 'Bullet journal 2027'], gratitud: ['Diario de gratitud', 'Diario de gratitud'] };
+const CANTHOJAS = ['50', '100', '150'];
+// Stickers: precio por plancha A4 (propuesta de diciembre de 2026)
+const STICKER = { papel: ['Papel adhesivo', 'Línea económica, mate o brillante. Para agendas, cuadernos, etiquetas y packaging. No resiste el agua.'], film: ['Film símil vinilo', 'Línea intermedia, transparente o blanco. Mejor terminación y más resistencia al uso. La resistencia al agua depende del film y de la protección.'], vinilo: ['Vinilo adhesivo', 'Línea premium, blanco o transparente. El que más dura: para notebooks, botellas, packaging y stickers de marca.'], dtf: ['DTF UV', 'Línea especial, brillante y con relieve. Se pega sin calor en termos, vasos, frascos, acrílicos y superficies rígidas lisas.'] };
+const COMBO = { limpieza: ['Box 2027 Limpieza energética', 'bullet journal de tapa dura, palo santo, vela aromática, taza y sales de baño'], empresa: ['Box empresarial con tu logo', 'remera, gorra, tarjetas de contacto y taza'] };
+const MINREM = 10; // la remera vale $21.000 desde 10 unidades
 const TALLES = ['S', 'M', 'L', 'XL', 'XXL'];
 const COLEC = { magna: 'Magna', pulso: 'Pulso', nova: 'Nova', floral: 'Florales y más', ped: 'Pediátricos' };
 const TAPAS = [
@@ -31,3 +39,12 @@ const TAPAS = [
   ['ped-osita', 'Osita con flores', 'ped', 'Para anotar controles, vacunas y crecimiento.'],
   ['propia', 'Tu propia tapa', 'propia', 'Con una foto tuya o el diseño que quieras.']
 ].map(([id, n, c, d]) => ({ id, n, c, d, img: `img/${id === 'propia' ? 'perla' : id}.webp`, foto: `img/r/${id === 'propia' ? 'perla' : id}.webp?v=4` }));
+// Lo que Elecé ya vende: [nombre, foto o tapa, pestaña, descripción, medidas]. Todo menos el nombre se cambia desde el panel, sección Elecé
+const CASA = Object.fromEntries([
+  ...Object.entries(INTERIOR).map(([k, n], i) => [k, [n[1], ['purpura', 'oceano', 'perla', 'margaritas', 'petalos', 'margaritas-celeste', 'nova-black', 'rayas', 'nova-black'][i], 'tapas', '', 'A5']]),
+  ...CANTHOJAS.map((n, i) => ['cuaderno' + n, [`Cuaderno anillado de ${n} hojas`, ['petalos', 'oceano', 'margaritas'][i], 'tapas', '', 'A5']]),
+  ['bullet', ['Bullet journal 2027', 'perla', 'tapas', '', 'A5']], ['gratitud', ['Diario de gratitud', 'margaritas', 'tapas', '', 'A5']], ['pediatrico', ['Cuaderno pediátrico', 'ped-osito', 'tapas', '', '']],
+  ['remera', ['Remera', 'img/remera-negra.webp', 'remeras', '', 'Talles S a XXL']], ['tote', ['Totebag', 'img/tote-cruda.webp', 'tote', '', '']], ['enmarcado', ['Enmarcado', 'img/enmarcado.webp', 'enmarcados', '', '']], ['ramo', ['Ramo enmarcado con fotos', 'img/enmarcado-fotos.webp', 'ramo', '', '']], ['eventos', ['Tarjetas para eventos', 'img/tarjeta-lirios.webp', 'eventos', '', '']], ['tarjetas', ['Tarjetas de contacto', '', 'marca', 'Una faz o doble faz, con el diseño incluido.', '9 x 5 cm u 8,5 x 5,5 cm']],
+  ...Object.entries(STICKER).map(([k, n]) => [k, [`Stickers en ${n[0].replace(/^[PFV]/, c => c.toLowerCase())}`, '', 'marca', n[1], 'Plancha A4']]),
+  ['fotos', ['Impresión de fotos', 'img/foto1.webp', 'fotos', '', '']], ...Object.entries(COMBO).map(([k, n]) => [k, [n[0], `img/combo-${k}.webp`, 'combos', n[1][0].toUpperCase() + n[1].slice(1) + '.', '']]), ['libreria', ['Librería', 'img/cosidos.webp', 'libreria', '', '']]
+].map(([k, [nombre, foto, ir, descripcion, medidas]]) => [k, { nombre, foto: /^img|^$/.test(foto) ? foto : TAPAS.find(t => t.id === foto)?.foto || '', ir, descripcion, medidas, material: '' }]));
