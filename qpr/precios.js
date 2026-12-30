@@ -1,5 +1,5 @@
 // ÚNICA lista de precios, en pesos. PUBLICAR=true los muestra a todos; en false solo se ven agregando ?precios a la dirección.
-(()=>{const PUBLICAR=false,P={chapita:18900,otra:15900,perro:32900,metal:15000,airtag:14900,gato:24900,dona:.1};
+(()=>{const PUBLICAR=true,P={chapita:24900,otra:19900,perro:42900,metal:17000,airtag:17900,gato:29900,dona:.1};
 const ver=PUBLICAR||/[?&]precios/.test(location.search),plata=n=>'$'+Math.round(n).toLocaleString('es-AR'),$=s=>document.querySelector(s),v=n=>$(`[name=${n}]:checked`)?.value;
 const chapitas=n=>n?P.chapita+(n-1)*P.otra:0;
 window.PRECIOS={...P,ver,plata,chapitas};
