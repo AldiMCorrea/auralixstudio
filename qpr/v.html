@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Hola, me encontraste | Quick Pets Response</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+<style>:root{--cuelga:.2}
+:root{--marron:#5e3a30;--claro:#a67c5b;--rosa:#f4ebe6;--tinta:#2f2622;--gris:#6d625c;--linea:#e6d9d1}
+*{box-sizing:border-box;margin:0}
+body{font:500 17px/1.6 Raleway,system-ui,sans-serif;font-feature-settings:"lnum";color:var(--tinta);background:#fff;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--claro);outline-offset:3px}
+h1,h2{font-family:"Gilda Display",Georgia,serif;font-weight:400}
+.demo{display:flex;gap:14px;align-items:center;justify-content:center;font-size:14px;padding:6px 16px;border-bottom:1px solid var(--linea);color:var(--gris)}
+.demo button{border:0;background:none;padding:8px 6px;min-height:40px;border-bottom:2px solid transparent}
+.demo button[aria-pressed=true]{color:var(--marron);font-weight:700;border-color:var(--marron)}
+.tapa{position:relative;z-index:1;clip-path:inset(0 0 -160px 0);padding:18px 24px 0;text-align:center}
+.h:nth-of-type(6){display:none}.h{position:absolute;fill:#ece9e7;aspect-ratio:1}
+.tapa>*:not(.h){position:relative}
+.logo{width:92px;height:92px;overflow:visible;color:var(--tinta);display:block;margin:0 auto}
+.hola{margin-top:14px;letter-spacing:.12em;font-size:15px}
+h1{color:var(--claro);font-size:clamp(54px,16.5vw,68px);line-height:1.05;letter-spacing:.02em;text-transform:uppercase}
+.intro{display:none}
+.perro{display:block;width:262px;height:auto;margin:8px auto 0}
+.ayuda{background:var(--rosa);padding:28px 24px 34px;text-align:center;transition:background .4s,color .4s}
+.ayuda h2{font-size:29px;line-height:1.2;color:var(--marron);text-wrap:balance}
+.ayuda p{color:var(--gris);margin:8px auto 0;max-width:42ch;text-wrap:balance}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:20px auto 0}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:1.5px solid var(--marron);border-radius:99px;background:none;color:var(--marron);font-weight:700;padding:8px 16px;transition:background .2s,color .2s}
+.b svg{width:22px;height:22px;flex:none}
+.uno{grid-column:1/-1;background:var(--marron);color:#fff;min-height:62px;font-size:18px}
+@media(hover:hover){.b:hover{background:#fff}.uno:hover{background:#472a22}}
+.perdido .ayuda{background:var(--marron)}.perdido .ayuda h2{color:#fff}.perdido .ayuda p{color:#f1dfd6}
+.perdido .ayuda .b{border-color:#fff;color:#fff}.perdido .ayuda .uno{background:#fff;color:var(--marron)}
+.perdido .ayuda .b:not(.uno):hover{background:#ffffff1f}.perdido .ayuda :focus-visible{outline-color:#fff}
+main{max-width:1128px;margin:0 auto;padding:52px 24px 20px;display:grid;gap:52px}
+section h2{font-size:32px;line-height:1.15;color:var(--marron);margin-bottom:16px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-top:1px solid var(--linea)}
+dl div{padding:12px 0;border-bottom:1px solid var(--linea)}.w{grid-column:1/-1}
+dt{color:var(--gris);font-size:15px;line-height:1.4}dd{font-weight:600;line-height:1.4;margin:0}
+.importante{background:var(--rosa);border-radius:18px;padding:18px 20px;margin-bottom:18px}
+.importante b{color:var(--marron)}.importante p+p{margin-top:8px}
+.mapa{display:block;width:100%;height:250px;border-radius:18px}
+.pie{color:var(--gris);margin-top:12px}
+section .b{width:100%;margin-top:20px}@media(hover:hover){section .b:hover{background:var(--rosa)}}
+footer{text-align:center;color:var(--gris);padding:36px 24px 44px;font-size:15px}
+dialog{border:0;padding:0;width:100%;max-width:500px;color:inherit;background:#fff;margin:auto auto 0;border-radius:24px 24px 0 0}
+dialog::backdrop{background:#2f262299}
+dialog[open]{animation:sube .28s cubic-bezier(.2,.8,.3,1)}@keyframes sube{from{transform:translateY(50px);opacity:0}}
+.hoja{padding:28px 24px calc(20px + env(safe-area-inset-bottom))}.hoja h2{font-size:28px;line-height:1.2;color:var(--marron);margin-bottom:14px}
+.burbuja{background:var(--rosa);border-radius:18px 18px 4px 18px;padding:14px 18px;white-space:pre-line}
+.ubi{display:flex;gap:14px;align-items:center;padding:16px 0;cursor:pointer}.ubi input{width:24px;height:24px;accent-color:var(--marron);flex:none}
+.ubi small{display:block;font-size:15px;color:var(--gris)}.hoja .b{width:100%;margin-top:10px}.nota{color:var(--gris);font-size:15px;text-align:center;min-height:24px;margin-top:12px}
+@media(min-width:860px){
+ .tapa{padding:32px max(32px,calc(50vw - 540px)) 0;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:40px;text-align:left}
+ .logo{margin:0;width:120px;height:120px}.tapa>*:not(.perro){grid-column:1}
+ .h:nth-of-type(1){left:-125px!important;top:330px!important}.h:nth-of-type(6){display:block;left:45%!important;top:350px!important}
+ .hola{margin-top:40px;font-size:18px}h1{font-size:clamp(84px,9.4vw,124px)}
+ .intro{display:block;max-width:40ch;color:var(--gris);font-size:19px;margin:12px 0 40px}
+ .perro{grid-column:2;grid-row:1/5;width:min(500px,100%);align-self:end;margin:0 auto}
+ .ayuda{padding:44px max(32px,calc(50vw - 540px)) 48px;text-align:left}.ayuda>div{max-width:540px}.ayuda p,.botones{margin-left:0}.ayuda h2{font-size:36px}
+ main{grid-template-columns:1fr 1fr;gap:64px 72px;padding-top:88px}section h2{font-size:38px}.mapa{height:290px}
+ dialog{margin:auto;border-radius:24px}
+}
+.solo .demo{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{overflow-x:clip}body{overflow-x:clip}[hidden]{display:none!important}.perro.red{width:250px;height:250px;border-radius:50%;object-fit:cover;margin:14px auto -40px;border:8px solid #fff;position:relative;z-index:2}.ayuda{padding-top:62px}h1{overflow-wrap:anywhere}.vacio{min-height:100svh;display:grid;place-content:center;gap:16px;text-align:center;padding:40px 24px;max-width:520px;margin:0 auto}.vacio h1{font-size:46px;text-transform:none;color:var(--marron)}.vacio .b,a.b{text-decoration:none}.perd{background:#b03224;color:#fff;text-align:center;font-weight:700;padding:14px 20px;font-size:19px}dd{overflow-wrap:anywhere}
+@media(min-width:860px){.perro.red{width:400px;height:400px;margin:0 auto -60px;grid-column:2;grid-row:1/5}.ayuda{padding-top:44px}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="hu"><ellipse cx="16" cy="47" rx="11" ry="15" transform="rotate(-24 16 47)"/><ellipse cx="37" cy="23" rx="12" ry="17" transform="rotate(-6 37 23)"/><ellipse cx="65" cy="23" rx="12" ry="17" transform="rotate(8 65 23)"/><ellipse cx="86" cy="48" rx="11" ry="15" transform="rotate(26 86 48)"/><path d="M51 46c13 0 17 11 25 20 9 11 3 25-9 25-7 0-10-3-16-3s-9 3-16 3c-12 0-18-14-9-25 8-9 12-20 25-20z"/></g></defs></svg><div class="vacio" id="sin"><p role="status">Buscando su ficha...</p></div><div id="con" hidden><p class="perd" hidden>Estoy perdido y mi familia me busca</p><header class="tapa"><svg class="h" style="left:-26px;top:210px;width:112px;rotate:-14deg" viewBox="0 0 100 100" aria-hidden="true"><use href="#hu"/></svg><svg class="h" style="left:20%;top:-34px;width:84px;rotate:12deg" viewBox="0 0 100 100" aria-hidden="true"><use href="#hu"/></svg><svg class="h" style="right:19%;top:-22px;width:112px;rotate:-10deg" viewBox="0 0 100 100" aria-hidden="true"><use href="#hu"/></svg><svg class="h" style="right:-14px;top:120px;width:92px;rotate:18deg" viewBox="0 0 100 100" aria-hidden="true"><use href="#hu"/></svg><svg class="h" style="right:4%;top:330px;width:70px;rotate:-20deg" viewBox="0 0 100 100" aria-hidden="true"><use href="#hu"/></svg><svg class="h" style="left:30%;top:410px;width:76px;rotate:16deg" viewBox="0 0 100 100" aria-hidden="true"><use href="#hu"/></svg><svg class="logo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" role="img" aria-label="Quick Pets Response"><path d="M182.7 126.9A87 87 0 0 0 143.5 24.7M56.5 24.7A87 87 0 0 0 17.3 126.9"/><g transform="translate(-102 -12)"><ellipse cx="157" cy="95" rx="13" ry="16" transform="rotate(-8 157 95)"/><ellipse cx="186" cy="69" rx="13" ry="18"/><ellipse cx="221" cy="69" rx="13" ry="18"/><ellipse cx="249" cy="95" rx="13" ry="16" transform="rotate(8 249 95)"/><path d="M200 101C182 104 162 135 163 152C164 172 188 176 200 160C206 152 210 142 202 141C194 142 198 152 204 160C216 176 240 172 241 152C242 135 226 108 213 105"/></g><path id="la" d="M20 100A80 80 0 0 1 180 100" stroke="none"/><path id="lb" d="M7 100A93 93 0 0 0 193 100" stroke="none"/><g fill="currentColor" stroke="none" font-family="Raleway" font-weight="500" font-size="20" text-anchor="middle"><text letter-spacing="4"><textPath href="#la" startOffset="50%">QUICK</textPath></text><text letter-spacing="3.4"><textPath href="#lb" startOffset="50%">PETS RESPONSE</textPath></text></g></svg><p class="hola">Hola, mi nombre es</p><h1></h1><img class="perro red" alt="" hidden></header>
+<div class="ayuda"><div><h2>Si me encontraste, ayudame a volver a casa</h2><p id="por"></p><div class="botones"><button class="b uno" id="avisar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.5 19z"/></svg>Avisale a mi familia</button><a class="b" id="ll1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Llamar</a><a class="b" id="ll2" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Otro contacto</a><a class="b" id="ll3" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Mi vete</a></div></div></div><main></main><footer>Quick Pets Response</footer></div>
+<dialog aria-labelledby="t"><div class="hoja"><h2 id="t">Este es el mensaje</h2><p class="burbuja" id="m"></p><label class="ubi"><input type="checkbox" id="u"><span>Sumar mi ubicación<small>Solo la ve su familia.</small></span></label><button class="b uno" id="ok">Abrir WhatsApp</button><button class="b" id="no">Volver</button><p class="nota" id="n" role="status"></p></div></dialog>
+<script src="datos.js?v=2"></script><script src="v.js?v=2"></script></body></html>
