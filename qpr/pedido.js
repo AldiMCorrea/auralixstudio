@@ -6,14 +6,18 @@ let carro=leer('qpr-carro',[]),codigo='';
 const N={hueso:'Huesito',placa:'Placa',patita:'patita',corazon:'corazón',estrella:'estrella',luna:'luna',nada:'sin dibujo',clasica:'clásica',moderna:'moderna',divertida:'divertida'};
 const plata=n=>'$'+n.toLocaleString('es-AR'),total=()=>carro.reduce((a,x)=>a+x.c,0),esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
 const detalle=x=>`${N[x.forma]}, ${N[x.dibujo]}, letra ${N[x.letra]}${x.marca?'':', sin marca'}`;
-function pintar(){const n=total();$$('.cuenta').forEach(e=>{e.textContent=n;e.hidden=!n});dg.dataset.v=n?'lleno':'vacio';
+function pintar(){const n=total();$$('.cuenta').forEach(e=>{e.textContent=n;e.hidden=!n});$('.carro-f').setAttribute('aria-label',n?`Abrir el carrito, ${n} ${n==1?'chapita':'chapitas'}`:'Abrir el carrito');dg.dataset.v=n?'lleno':'vacio';
  $('#items').innerHTML=carro.map((x,i)=>`<li><img src="${x.foto}" alt="" width="104" height="104"><div><b>${esc(x.nombre)}</b><span>${detalle(x)}</span><span>${x.tel?'Atrás: '+esc(x.tel):'Sin celular atrás'}</span><div class="cant"><button type="button" data-m="${i}" aria-label="Quitar una de ${esc(x.nombre)}">−</button><output>${x.c}</output><button type="button" data-s="${i}" aria-label="Sumar una de ${esc(x.nombre)}">+</button><button type="button" class="sacar" data-x="${i}">Sacar</button></div></div></li>`).join('');
  $('#ct').textContent='Tu carrito';$('#total').textContent=PRECIO?`${n} ${n==1?'chapita':'chapitas'}: ${plata(PRECIO*n)}, más el envío`:`${n} ${n==1?'chapita':'chapitas'}. Te confirmamos el total con el envío antes de que transfieras.`;
  const u=leer('qpr-ultimo','');$$('.ultimo').forEach(e=>{e.hidden=!u;if(u){e.querySelector('b').textContent=u;e.querySelector('a').href=estado(u)}});guardar('qpr-carro',carro)}
 const wa=t=>`https://wa.me/${WPP}?text=${encodeURIComponent(t)}`,estado=c=>wa(`¡Hola! Quería saber cómo va mi pedido ${c}.`);
 $('#items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.s)carro[d.s].c++;if(d.m&&!--carro[d.m].c)carro.splice(d.m,1);if(d.x)carro.splice(d.x,1);codigo='';pintar()};
 const abrir=()=>{pintar();if(!dg.open)dg.showModal();dg.scrollTop=0};
-$$('[data-carro]').forEach(b=>b.onclick=abrir);$$('[data-cerrar]').forEach(b=>b.onclick=()=>dg.close());
+$$('[data-carro]').forEach(b=>b.onclick=abrir);
+// el botón flotante aparece cuando la barra de arriba ya no se ve
+const fl=$('.carro-f');new IntersectionObserver(x=>{const v=!x[0].isIntersecting;fl.classList.toggle('ve',v);fl.inert=!v}).observe($('nav'));
+dg.addEventListener('close',()=>{if(total()){fl.classList.remove('salta');void fl.offsetWidth;fl.classList.add('salta')}});
+$$('[data-cerrar]').forEach(b=>b.onclick=()=>dg.close());
 dg.addEventListener('click',e=>{if(e.target==dg)dg.close()});dg.addEventListener('close',()=>{if(dg.dataset.v=='listo')pintar()});
 $('#sumar').onclick=()=>{const i=$('[name=nombre]'),er=$('#sinnombre');if(!i.value.trim()){er.hidden=false;i.setAttribute('aria-invalid','true');i.focus();i.scrollIntoView({block:'center'});return}
  const x=window.CHAPITA?CHAPITA():{};x.foto=window.FOTO?FOTO():'';const k=o=>[o.nombre,o.forma,o.dibujo,o.letra,o.marca,o.tel].join('|'),y=carro.find(o=>k(o)==k(x));y?y.c++:carro.push({...x,c:1});codigo='';abrir()};
