@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="wasi BIOARQUITECTURA — Estudio del Arq. Marcos Bosetti. Diseño arquitectónico, bioconstrucción, permacultura, urbanismo y docencia en Río Ceballos, Córdoba." />
+  <title>wasi BIOARQUITECTURA — Arq. Marcos Bosetti</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Syne:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="fondo" aria-hidden="true"></div>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- Navigation -->
+  <header class="nav-wrapper">
+    <nav class="nav glass" aria-label="Navegación principal">
+      <a href="#home" class="nav-brand" aria-label="wasi BIOARQUITECTURA — Inicio">
+        <span class="brand-logo brand-logo--icon" data-logo3d="icono" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-line-2">wasi</span>
+          <span class="brand-line-1">BIOARQUITECTURA</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Áreas</a></li>
+        <li><a href="#approach">Proceso</a></li>
+        <li><a href="#work">Proyectos</a></li>
+        <li><a href="#obras">Obras</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+        <li><a href="#contact" class="nav-cta">Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <canvas id="casa3d" role="img" aria-label="Animación 3D: una casa de bioconstrucción se arma por etapas, de los cimientos al revoque de barro"></canvas>
+      <div class="hero-text glass">
+        <h1 class="display">Espacios que <em>dialogan</em> con su entorno y su gente.</h1>
+        <p class="lead">Arq. Marcos Bosetti · Bioarquitectura en Río Ceballos, Córdoba.</p>
+        <ul class="hero-credentials">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>Arquitecto · Matrícula Profesional 15244 · Córdoba</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9L12 4 2 9l10 5 10-5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500"/></svg>Docencia universitaria · UNC</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8"/></svg>Bioconstrucción · Permacultura · Inclusión edilicia y urbana</li>
+            </ul>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Ver proyectos</a>
+          <a href="#contact" class="btn btn-ghost">Conversemos</a>
+        </div>
+      </div>
+      <div class="clima glass" role="group" aria-label="Clima de la animación">
+        <button type="button" data-clima="sol" aria-pressed="true">Sol</button>
+        <button type="button" data-clima="viento" aria-pressed="false">Viento</button>
+        <button type="button" data-clima="lluvia" aria-pressed="false">Lluvia</button>
+      </div>
+      <div class="obra-etapas glass">
+        <p data-nombre aria-live="off">Cimientos de piedra</p>
+        <div role="group" aria-label="Etapas de la obra">
+          <button type="button" data-etapa data-titulo="Cimientos de piedra" aria-pressed="false" aria-label="Cimientos de piedra"></button>
+          <button type="button" data-etapa data-titulo="Estructura de madera" aria-pressed="false" aria-label="Estructura de madera"></button>
+          <button type="button" data-etapa data-titulo="Techo" aria-pressed="false" aria-label="Techo"></button>
+          <button type="button" data-etapa data-titulo="Entramado de caña" aria-pressed="false" aria-label="Entramado de caña"></button>
+          <button type="button" data-etapa data-titulo="Relleno de paja y barro" aria-pressed="false" aria-label="Relleno de paja y barro"></button>
+          <button type="button" data-etapa data-titulo="Revoque y entorno" aria-pressed="false" aria-label="Revoque y entorno"></button>
+          <button type="button" data-etapa data-titulo="Instalaciones y energía" aria-pressed="false" aria-label="Instalaciones y energía"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-text">
+          <h2>Una mirada positiva, propositiva y constructiva.</h2>
+          <div class="historia tabs" data-tabs="Sobre Marcos" data-tiempo="11000">
+            <article class="capitulo panel glass" data-foto="assets/images/obra/obra-6.jpg">
+              <h3>Cómo trabajo</h3>
+              <p class="about-quote">«Me caracterizo por abordar los desafíos desde una actitud proactiva y enérgica,
+              resolviendo situaciones laborales cotidianas de una manera práctica y eficiente.»</p>
+            </article>
+            <article class="capitulo panel glass" data-foto="assets/images/obra/obra-2.jpg">
+              <h3>Mi mirada</h3>
+              <p>En la elaboración de proyectos, la observación y el pensamiento crítico se
+              manifiestan siempre desde una mirada positiva, propositiva y constructiva,
+              prestando atención tanto a los detalles como al contexto macro que contiene
+              las partes.</p>
+              <p>De este modo es posible comprender lo que se está presentando de manera
+              intuitiva y objetiva a la vez, para dar curso a las estrategias y acciones
+              específicas que sean necesarias, de una manera creativa.</p>
+            </article>
+            <article class="capitulo panel glass" data-foto="assets/images/obra/obra-4.jpg">
+              <h3>Convicciones</h3>
+              <p>Como complemento a estas convicciones, busco interactuar con el medio y la
+              sociedad desde nuevas perspectivas, apoyando y legitimando a los movimientos
+              y prácticas emergentes como la economía circular, la soberanía alimentaria,
+              la agroecología, el reciclaje, compostaje, el consumo de productos locales
+              y regionales, entre otras.</p>
+            </article>
+            <article class="capitulo panel glass" data-foto="assets/images/obra/obra-9.jpg">
+              <h3>Paradigmas</h3>
+              <p class="about-quote">«Me interesan los cambios de paradigma como un campo de acción donde crear
+              nuevas formas de hacer, aprender y emprender.»</p>
+            </article>
+            <article class="capitulo panel glass" data-foto="assets/images/obra/obra-8.jpg">
+              <h3>En lo personal</h3>
+              <p class="about-quote">«Mi desarrollo personal se alimenta de disciplinas interiores como el Yoga
+              y el KungFu, y actividades en la naturaleza, como el trekking y el ciclismo.
+              Estos aspectos poseen un alto valor humano que aporta a la construcción de
+              espacios laborales agradables, saludables, sinérgicos y colaborativos.»</p>
+            </article>
+          </div>
+          <ul class="about-credentials">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>Arquitecto · Matrícula Profesional 15244 · Córdoba</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9L12 4 2 9l10 5 10-5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500"/></svg>Docencia universitaria · UNC</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8"/></svg>Bioconstrucción · Permacultura · Inclusión edilicia y urbana</li>
+            </ul>
+        </div>
+        <figure class="about-card">
+          <img src="assets/images/obra/obra-6.jpg" width="1066" height="1600" loading="lazy" alt="Momentos de obra" />
+          <figcaption class="glass"><strong>Arq. Marcos Bosetti</strong><span>Fundador de wasi</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SERVICES / ÁREAS -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Diseño, sostenibilidad, inclusión y docencia.</h2>
+          <p class="section-sub">Una práctica integral que cruza la arquitectura con la bioconstrucción, el territorio y la formación universitaria.</p>
+        </div>
+        <ul class="areas tabs" data-tabs="Áreas de práctica">
+          <li class="area panel glass">
+            <h3>Diseño</h3>
+            <div><p class="area-scope">Arquitectónico, urbanístico, paisajístico y gráfico-editorial</p><p>Proyectos que integran escala humana, territorio y comunicación visual. Desde una vivienda hasta la planificación de un fragmento urbano o paisaje.</p></div>
+          </li>
+          <li class="area panel glass">
+            <h3>Sostenibilidad</h3>
+            <div><p class="area-scope">Bioconstrucción y permacultura</p><p>Construir con materiales locales y de bajo impacto, diseñar con ciclos naturales y aprovechar lo que el sitio ya ofrece. Arquitectura como parte del ecosistema.</p></div>
+          </li>
+          <li class="area panel glass">
+            <h3>Inclusión</h3>
+            <div><p class="area-scope">Edilicia y urbana</p><p>Espacios accesibles y respetuosos de las diferencias. Diseño con perspectiva inclusiva en edificios, viviendas y planificación del espacio público.</p></div>
+          </li>
+          <li class="area panel glass">
+            <h3>Docencia</h3>
+            <div><p class="area-scope">Universitaria</p><p>Formación académica, transmisión de oficio y construcción colectiva de conocimiento. La cátedra como espacio para nuevas formas de hacer y aprender.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="approach" id="approach">
+      <div class="container">
+        <div class="section-head">
+          <h2>Seis fases para llegar bien al final.</h2>
+          <p class="section-sub">Una metodología clara, con puntos de control definidos para minimizar rediseños y controlar tiempos.</p>
+        </div>
+
+        <ol class="phases tabs" data-tabs="Fases del proceso">
+          <li class="phase panel glass">
+            <h3>Programación y verificación</h3>
+            <p>Escucha activa, observación del sitio y definición de objetivos. Levantamos las condiciones existentes para partir de información confiable.</p>
+          </li>
+          <li class="phase panel glass">
+            <h3>Diseño esquemático</h3>
+            <p>Exploramos opciones conceptuales con dibujos preliminares y definimos la estrategia de aprobación municipal.</p>
+          </li>
+          <li class="phase panel glass">
+            <h3>Desarrollo del diseño</h3>
+            <p>Refinamos la propuesta, seleccionamos materiales y coordinamos sistemas estructurales, eléctricos y sanitarios.</p>
+          </li>
+          <li class="phase panel glass">
+            <h3>Documentos de construcción</h3>
+            <p>Documentación técnica completa: el "manual de ensamblaje" del proyecto para constructores y proveedores.</p>
+          </li>
+          <li class="phase panel glass">
+            <h3>Licitación y adjudicación</h3>
+            <p>Acompañamos la selección del contratista a través de un proceso competitivo y transparente.</p>
+          </li>
+          <li class="phase panel glass">
+            <h3>Administración de obra</h3>
+            <p>Supervisión durante la construcción para preservar la integridad del diseño y la calidad de la ejecución.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SUSTAINABILITY -->
+    <section class="sustainability" id="sustainability">
+      <div class="container sustain-grid">
+        <div class="sustain-text glass">
+          <h2>Construir hoy sin comprometer el mañana.</h2>
+          <p class="lead">
+            Integramos criterios de sostenibilidad en cada decisión: orientación solar pasiva,
+            materiales locales y de bajo impacto, eficiencia energética, gestión de agua
+            y diseño que envejece bien.
+          </p>
+          <ul class="sustain-list">
+            <li>Diseño bioclimático y ventilación cruzada natural</li>
+            <li>Materiales locales de bajo impacto ambiental</li>
+            <li>Eficiencia energética y aprovechamiento solar</li>
+            <li>Manejo responsable del agua y residuos</li>
+          </ul>
+        </div>
+        <figure class="sustain-visual">
+          <img src="assets/images/obra/obra-10.jpg" width="900" height="1600" loading="lazy" alt="Detalle de un muro de fardos de paja y madera antes del revoque" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- WORK / PROYECTOS -->
+    <section class="work" id="work">
+      <div class="container">
+        <div class="section-head">
+          <h2>Proyectos</h2>
+          <p class="section-sub">Plantas de viviendas y espacios en las Sierras Chicas. Tocá un plano para verlo grande.</p>
+        </div>
+        <ul class="work-grid">
+          <li class="project">
+            <button type="button" data-zoom="assets/images/proyectos/proyecto-2.jpg" data-caption="Vivienda TYV · Unquillo, Córdoba">
+              <img src="assets/images/proyectos/proyecto-2.jpg" width="900" height="1200" loading="lazy" alt="Plano de Vivienda TYV, Unquillo" />
+              <span class="project-name">Vivienda TYV</span>
+              <span class="project-place">Unquillo, Córdoba</span>
+            </button>
+          </li>
+          <li class="project">
+            <button type="button" data-zoom="assets/images/proyectos/proyecto-3.jpg" data-caption="Refugio P. · El Pueblito, Córdoba">
+              <img src="assets/images/proyectos/proyecto-3.jpg" width="900" height="1200" loading="lazy" alt="Plano de Refugio P., El Pueblito" />
+              <span class="project-name">Refugio P.</span>
+              <span class="project-place">El Pueblito, Córdoba</span>
+            </button>
+          </li>
+          <li class="project">
+            <button type="button" data-zoom="assets/images/proyectos/proyecto-4.jpg" data-caption="Casa Aime · Río Ceballos, Córdoba">
+              <img src="assets/images/proyectos/proyecto-4.jpg" width="900" height="1200" loading="lazy" alt="Plano de Casa Aime, Río Ceballos" />
+              <span class="project-name">Casa Aime</span>
+              <span class="project-place">Río Ceballos, Córdoba</span>
+            </button>
+          </li>
+          <li class="project">
+            <button type="button" data-zoom="assets/images/proyectos/proyecto-5.jpg" data-caption="Casa Estrella · Unquillo, Córdoba">
+              <img src="assets/images/proyectos/proyecto-5.jpg" width="900" height="1200" loading="lazy" alt="Plano de Casa Estrella, Unquillo" />
+              <span class="project-name">Casa Estrella</span>
+              <span class="project-place">Unquillo, Córdoba</span>
+            </button>
+          </li>
+          <li class="project">
+            <button type="button" data-zoom="assets/images/proyectos/proyecto-6.jpg" data-caption="Espacio Yoga · Unquillo, Córdoba">
+              <img src="assets/images/proyectos/proyecto-6.jpg" width="900" height="1200" loading="lazy" alt="Plano de Espacio Yoga, Unquillo" />
+              <span class="project-name">Espacio Yoga</span>
+              <span class="project-place">Unquillo, Córdoba</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OBRAS / CARRUSEL -->
+    <section class="obras" id="obras">
+      <div class="container">
+        <div class="section-head">
+          <h2>Imágenes desde la obra</h2>
+          <p class="section-sub">Procesos constructivos, detalles y resultados en obra.</p>
+        </div>
+
+        <div class="carousel" data-carousel>
+          <button class="carousel-btn carousel-btn--prev" data-prev aria-label="Imagen anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+
+          <div class="carousel-track" data-track tabindex="0" aria-label="Galería de obras">
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-1.jpg" data-caption="Techo de madera y entramado de la cubierta"><span class="card3d glass"><img src="assets/images/obra/obra-1.jpg" width="1400" height="932" loading="lazy" alt="Techo de madera y entramado de la cubierta" /><span class="card-cap">Techo de madera y entramado de la cubierta</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-2.jpg" data-caption="Sol entrando por los muros de caña"><span class="card3d glass"><img src="assets/images/obra/obra-2.jpg" width="932" height="1400" loading="lazy" alt="Sol entrando por los muros de caña" /><span class="card-cap">Sol entrando por los muros de caña</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-3.jpg" data-caption="Listones de madera y sus sombras"><span class="card3d glass"><img src="assets/images/obra/obra-3.jpg" width="932" height="1400" loading="lazy" alt="Listones de madera y sus sombras" /><span class="card-cap">Listones de madera y sus sombras</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-4.jpg" data-caption="Preparando paja para la mezcla en el patio"><span class="card3d glass"><img src="assets/images/obra/obra-4.jpg" width="1400" height="932" loading="lazy" alt="Preparando paja para la mezcla en el patio" /><span class="card-cap">Preparando paja para la mezcla en el patio</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-5.jpg" data-caption="Grupo trabajando con la mezcladora dentro de la obra"><span class="card3d glass"><img src="assets/images/obra/obra-5.jpg" width="1400" height="932" loading="lazy" alt="Grupo trabajando con la mezcladora dentro de la obra" /><span class="card-cap">Grupo trabajando con la mezcladora dentro de la obra</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-6.jpg" data-caption="Colocando barro a mano en un muro de caña"><span class="card3d glass"><img src="assets/images/obra/obra-6.jpg" width="932" height="1400" loading="lazy" alt="Colocando barro a mano en un muro de caña" /><span class="card-cap">Colocando barro a mano en un muro de caña</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-7.jpg" data-caption="Cargando la mezcladora en equipo"><span class="card3d glass"><img src="assets/images/obra/obra-7.jpg" width="1400" height="932" loading="lazy" alt="Cargando la mezcladora en equipo" /><span class="card-cap">Cargando la mezcladora en equipo</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-8.jpg" data-caption="Muro de cañas con vista al monte"><span class="card3d glass"><img src="assets/images/obra/obra-8.jpg" width="1400" height="1050" loading="lazy" alt="Muro de cañas con vista al monte" /><span class="card-cap">Muro de cañas con vista al monte</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-9.jpg" data-caption="Reunión de taller dentro de la obra"><span class="card3d glass"><img src="assets/images/obra/obra-9.jpg" width="1400" height="1050" loading="lazy" alt="Reunión de taller dentro de la obra" /><span class="card-cap">Reunión de taller dentro de la obra</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-10.jpg" data-caption="Muro relleno de paja y barro"><span class="card3d glass"><img src="assets/images/obra/obra-10.jpg" width="787" height="1400" loading="lazy" alt="Muro relleno de paja y barro" /><span class="card-cap">Muro relleno de paja y barro</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-11.jpg" data-caption="Mezcladora y baldes bajo el techo de madera"><span class="card3d glass"><img src="assets/images/obra/obra-11.jpg" width="1050" height="1400" loading="lazy" alt="Mezcladora y baldes bajo el techo de madera" /><span class="card-cap">Mezcladora y baldes bajo el techo de madera</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-12.jpg" data-caption="Textura de un revoque de barro"><span class="card3d glass"><img src="assets/images/obra/obra-12.jpg" width="1050" height="1400" loading="lazy" alt="Textura de un revoque de barro" /><span class="card-cap">Textura de un revoque de barro</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-13.jpg" data-caption="Interior con muros de relleno y andamio"><span class="card3d glass"><img src="assets/images/obra/obra-13.jpg" width="1050" height="1400" loading="lazy" alt="Interior con muros de relleno y andamio" /><span class="card-cap">Interior con muros de relleno y andamio</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-14.jpg" data-caption="Mezclando barro a contraluz"><span class="card3d glass"><img src="assets/images/obra/obra-14.jpg" width="787" height="1400" loading="lazy" alt="Mezclando barro a contraluz" /><span class="card-cap">Mezclando barro a contraluz</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-15.jpg" data-caption="Fardos de paja en el interior"><span class="card3d glass"><img src="assets/images/obra/obra-15.jpg" width="787" height="1400" loading="lazy" alt="Fardos de paja en el interior" /><span class="card-cap">Fardos de paja en el interior</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-16.jpg" data-caption="Pausa de mate en la obra"><span class="card3d glass"><img src="assets/images/obra/obra-16.jpg" width="787" height="1400" loading="lazy" alt="Pausa de mate en la obra" /><span class="card-cap">Pausa de mate en la obra</span></span></button>
+            <button type="button" class="carousel-slide" data-zoom="assets/images/obra/obra-17.jpg" data-caption="Esquina con columnas de madera y muros de paja"><span class="card3d glass"><img src="assets/images/obra/obra-17.jpg" width="786" height="1400" loading="lazy" alt="Esquina con columnas de madera y muros de paja" /><span class="card-cap">Esquina con columnas de madera y muros de paja</span></span></button>
+          </div>
+
+          <button class="carousel-btn carousel-btn--next" data-next aria-label="Imagen siguiente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <div class="carousel-meta">
+            <span class="carousel-counter" data-counter>1 / 17</span>
+            <span class="carousel-bar" aria-hidden="true"><i></i></span>
+            <button type="button" class="carousel-play" data-play aria-pressed="false">Pausar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="faqs" id="faqs">
+      <div class="container">
+        <div class="section-head">
+          <h2>Lo que más nos consultan.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq glass">
+            <summary>
+              <span>¿Cuánto demora un proyecto desde el inicio hasta la construcción?</span>
+              <span class="faq-icon"></span>
+            </summary>
+            <div class="faq-body">
+              <p>Depende del alcance, pero un proyecto residencial típico toma entre 3 y 6 meses de diseño y documentación, más el tiempo de obra. Para proyectos comerciales o institucionales el plazo puede extenderse.</p>
+            </div>
+          </details>
+
+          <details class="faq glass">
+            <summary>
+              <span>¿Trabajan con presupuestos definidos?</span>
+              <span class="faq-icon"></span>
+            </summary>
+            <div class="faq-body">
+              <p>Sí. Iniciamos cada proyecto con un estudio de factibilidad para validar que el alcance es compatible con tu presupuesto antes de comprometernos al diseño definitivo.</p>
+            </div>
+          </details>
+
+          <details class="faq glass">
+            <summary>
+              <span>¿Pueden hacerse cargo de los permisos municipales?</span>
+              <span class="faq-icon"></span>
+            </summary>
+            <div class="faq-body">
+              <p>Por supuesto. Gestionamos toda la documentación técnica y los trámites ante las autoridades locales como parte del servicio integral o como servicio independiente.</p>
+            </div>
+          </details>
+
+          <details class="faq glass">
+            <summary>
+              <span>¿Atienden proyectos fuera de la ciudad?</span>
+              <span class="faq-icon"></span>
+            </summary>
+            <div class="faq-body">
+              <p>Sí, trabajamos en proyectos regionales y nacionales. Para sitios distantes coordinamos visitas periódicas y supervisión remota con apoyo de contratistas locales de confianza.</p>
+            </div>
+          </details>
+
+          <details class="faq glass">
+            <summary>
+              <span>¿Cómo se estructuran los honorarios?</span>
+              <span class="faq-icon"></span>
+            </summary>
+            <div class="faq-body">
+              <p>Trabajamos con honorarios profesionales en base a un porcentaje del costo de obra, tarifa fija o por hora según el tipo de servicio. Te entregamos una propuesta detallada tras la reunión inicial.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-head section-head">
+          <h2>¿Tienes un proyecto en mente?</h2>
+          <p class="section-sub">Una conversación inicial sin compromiso nos permite entender el alcance y proponerte el camino más eficiente.</p>
+        </div>
+
+        <div class="contact-links">
+          <a href="https://wa.me/5493516575533?text=Hola%20Marcos%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener" class="contact-link glass">
+            <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.2l1.3-4A8.3 8.3 0 1 1 8 18.8z"/><path d="M9.2 8.3c-.6.6-.8 1.700.1 3.200a9 9 0 0 0 3.6 3.400c1.300.6 2.200.3 2.800-.5l.2-.9-2.100-1-.9 1.100c-1.500-.6-2.600-1.700-3.200-3l.9-1-.9-2z"/></svg></span>
+            <div class="contact-link-body">
+              <span class="contact-kind">WhatsApp</span>
+              <h3>+54 9 351 657 5533</h3>
+              <p>Respuesta directa al estudio</p>
+            </div>
+          </a>
+
+          <a href="mailto:marcos.bosetti@mi.unc.edu.ar" class="contact-link glass">
+            <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3.8 7.5L12 13l8.2-5.500"/><path d="M12 13c0-2.300 1.500-3.600 3.800-3.600 0 2.300-1.500 3.600-3.800 3.600z"/></svg></span>
+            <div class="contact-link-body">
+              <span class="contact-kind">Email</span>
+              <h3>marcos.bosetti@mi.unc.edu.ar</h3>
+              <p>Correo profesional</p>
+            </div>
+          </a>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=Turuv%C3%AD+Saetilla+Lomas+del+Cha%C3%B1ar+R%C3%ADo+Ceballos+C%C3%B3rdoba" target="_blank" rel="noopener" class="contact-link glass">
+            <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.100-7-11.700a7 7 0 0 1 14 0c0 5.600-7 11.700-7 11.700z"/><path d="M8.6 10.200L12 7.200l3.4 3M9.600 9.500v3.700h4.800V9.500"/></svg></span>
+            <div class="contact-link-body">
+              <span class="contact-kind">Ubicación</span>
+              <h3>Río Ceballos, Córdoba</h3>
+              <p>Turuví esq. Saetilla · B° Lomas del Chañar</p>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/marcos-bosetti" target="_blank" rel="noopener" class="contact-link glass">
+            <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 11v5.5M8 7.800v.1M11.800 16.500V11m0 2.200c.4-1.500 1.400-2.300 2.600-2.300 1.400 0 2.1.9 2.1 2.6v3"/></svg></span>
+            <div class="contact-link-body">
+              <span class="contact-kind">LinkedIn</span>
+              <h3>Marcos Bosetti</h3>
+              <p>Perfil profesional y trayectoria</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="nav-brand footer-brand-link" aria-label="wasi BIOARQUITECTURA">
+          <span class="brand-logo brand-logo--full" data-logo3d="todo" aria-hidden="true"></span>
+        </a>
+        <p class="footer-tag">Bioarquitectura, diseño y docencia desde Río Ceballos, Córdoba.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="#services">Áreas</a>
+        <a href="#approach">Proceso</a>
+        <a href="#sustainability">Sostenibilidad</a>
+        <a href="#work">Proyectos</a>
+        <a href="#obras">Obras</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/5493516575533" target="_blank" rel="noopener">+54 9 351 657 5533</a>
+        <a href="mailto:marcos.bosetti@mi.unc.edu.ar">marcos.bosetti@mi.unc.edu.ar</a>
+        <span>Río Ceballos, Córdoba</span>
+      </div>
+      <div class="footer-col">
+        <h4>Redes</h4>
+        <a href="https://www.linkedin.com/in/marcos-bosetti" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/5493516575533" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <span>© 2026 wasi BIOARQUITECTURA · Arq. Marcos Bosetti — M.P. 15244</span>
+      <span>Diseñado con propósito.</span>
+    </div>
+<!--auralix--><style>.hx-p{width:100%;flex:0 0 100%;display:flex;justify-content:center;margin:24px 0 0;position:relative;z-index:1}
+.hx-p a.hx.hx{display:grid;gap:4px;justify-items:center;padding:8px 0;color:inherit;text-decoration:none;font-size:14px;line-height:1.4;letter-spacing:normal;text-transform:none;opacity:1;max-width:100%}
+.hx-p .hx .hx-by{display:flex;align-items:center;gap:12px}
+.hx-p .hx svg{flex:none;width:124px;height:20px;margin:0;fill:none;stroke-width:12;overflow:visible}
+.hx-p .hx .hx-x{stroke:#d6c5a8}
+.hx-p .hx .hx-ad{font-weight:600;text-decoration:underline;text-decoration-color:#d6c5a8;text-decoration-thickness:2px;text-underline-offset:4px}
+.hx-p .hx:hover .hx-ad{text-decoration-thickness:3px}</style><div class="hx-p"><a class="hx" href="https://auralixstudio.com/?lang=es" target="_blank" rel="noopener"><span class="hx-by">Creado por<svg viewBox="-2 -4 680 110" width="124" height="20" fill="none" stroke-width="12" stroke-miterlimit="10" role="img" aria-label="Auralix"><path stroke="currentColor" d="M6 98L44 14L82 98M118 0V58Q118 94 153 94Q188 94 188 58V0M224 100V6H264Q292 6 292 33Q292 60 264 60H224M260 60L294 100M328 98L366 14L404 98M440 0V94H496M528 0V100M570 4L609.58 50L570 96"/><path class="hx-x" d="M670 4L630.42 50L670 96"/></svg></span><span class="hx-ad">¿También necesitás un website para tu negocio?</span></a></div><!--/auralix-->  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Imagen ampliada">
+    <form method="dialog"><button class="viewer-close">Cerrar</button></form>
+    <img alt="" />
+    <p></p>
+  </dialog>
+
+  <script src="js/main.js"></script>
+  <script src="js/logo-3d.js"></script>
+  <script src="js/clima.js"></script>
+  <script src="js/casa-3d.js"></script>
+  <script src="js/arquitecto.js"></script>
+  <script src="js/escenas-3d.js"></script>
+  <script src="js/anima.js"></script>
+</body>
+</html>
