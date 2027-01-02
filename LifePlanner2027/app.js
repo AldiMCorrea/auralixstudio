@@ -63,7 +63,8 @@ ajustes(){return`<section class="card"><h2>${L('Ajustes','Settings')}</h2><div c
 function pinta(){D.mod=[...new Set(D.mod.map(m=>({diario:'salud',libros:'aprender',gastos:'finanzas'})[m]||m))];
  document.documentElement.lang=IDI;document.documentElement.dataset.tema=D.tema;document.documentElement.dataset.paleta=D.paleta;
  $('#marca').innerHTML=marca()+(ALP.edicion?`<div class="m"><b>${L('Edición','Edition')} #${ALP.edicion}</b> · ${L('hecho para','made for')} ${ALP.nombre}</div>`:'');
- $('#demo').textContent=SB?'':L('Demo: se guarda solo en este navegador','Demo: saved only in this browser');
+ $('#demo')?.remove();let pie=$('#pie');if(!pie){pie=document.createElement('div');pie.id='pie';$('footer').append(pie)}
+ pie.innerHTML=legal()+(SB?'':`<div class="m legal">${L('Demo: se guarda solo en este navegador','Demo: saved only in this browser')}</div>`);
  if(SB&&!SES){$('#nav').innerHTML=idiomas();fondo(true);app.innerHTML=saludo()+acceso();return}
  if(!D.listo){$('#nav').innerHTML=idiomas();fondo(true);app.innerHTML=saludo()+bienvenida();return}
  const v=['inicio',...Object.keys(MOD).filter(m=>D.mod.includes(m)),'ajustes'];if(!v.includes(VISTA))VISTA='inicio';
