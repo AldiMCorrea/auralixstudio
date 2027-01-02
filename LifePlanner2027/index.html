@@ -20,12 +20,12 @@ const boton=(c='')=>`<a class="btn p ${c}" href="${comprar}">🌸 ${L('Quiero el
 const lista=l=>`<ul>${l.map(x=>`<li><span>✓ ${x}</span></li>`).join('')}</ul>`;
 const bloque=(img,rev,t,p,l)=>`<section class="bloque ver${rev?' alreves':''}"><div><h2>${t}</h2><p>${p}</p>${lista(l)}</div><div>${tel(img,t)}</div></section>`;
 const tarjeta=([e,t,d])=>`<article class="card ver"><span class="icono">${e}</span><h2>${t}</h2><p class="m">${d}</p></article>`;
-const F=[['🎯',L('Metas y bingo','Goals and bingo'),L('Metas del año y del mes, y un cartón de retos.','Yearly and monthly goals, plus a challenge card.')],
-['📖',L('Diario y ánimo','Journal and mood'),L('Cómo dormiste, cómo te sentís y qué pasó.','How you slept, how you feel and what happened.')],
-['💸',L('Gastos','Expenses'),L('En qué se va la plata, en tu moneda.','Where your money goes, in your currency.')],
-['📚',L('Libros','Books'),L('Lo que leíste y lo que querés leer.','What you read and want to read.')],
-['💧',L('Agua y sueño','Water and sleep'),L('Lo básico, a un toque.','The basics, one tap away.')],
-['🌎',L('Dos idiomas','Two languages'),L('Español e inglés, cuando quieras.','Spanish and English, whenever you want.')]];
+const F=[['🎯',L('Metas y planes','Goals & plans'),L('Metas del año y del mes, creación de contenido, regalos y notas.','Yearly and monthly goals, content creation, gifts and notes.')],
+['🌿',L('Salud y bienestar','Health & wellness'),L('Diario, plan de comidas, fitness, limpieza y orden, rutinas y varios.','Journal, meal planning, fitness, cleaning, routines and more.')],
+['📚',L('Siempre aprendiendo','Always learning'),L('Libros, idiomas, universidad, terapia y descarga mental.','Books, languages, university, therapy and thought dumps.')],
+['💸',L('Finanzas','Finances'),L('En qué se va la plata, en tu moneda.','Where your money goes, in your currency.')],
+['💧',L('Agua, ánimo y sueño','Water, mood and sleep'),L('Lo básico, a un toque.','The basics, one tap away.')],
+['🎲',L('Bingo del año','Bingo of the year'),L('Un cartón de retos, en español o en inglés.','A challenge card, in Spanish or English.')]];
 const P=[['✉️',L('1. Lo pedís','1. Order it'),L('Nos escribís y coordinamos el pago.','Write to us and we arrange payment.')],
 ['🔑',L('2. Recibís tu código','2. Get your code'),L('Con él creás tu cuenta.','Use it to create your account.')],
 ['🌸',L('3. Florecés','3. Bloom'),L('Elegís tus hábitos y empezás.','Pick your habits and start.')]];

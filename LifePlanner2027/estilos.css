@@ -52,3 +52,4 @@ nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-
 .google{width:100%}
 .saludo{text-align:center;margin-bottom:14px}.saludo h1{font-size:clamp(1.8rem,6vw,2.8rem);font-style:italic}
 .logo{display:inline-grid;gap:5px;justify-items:center;font-weight:600;font-size:13px;letter-spacing:.24em;line-height:1;white-space:nowrap}.logo svg{display:block;width:150px;height:25px}.logo>span{margin-right:-.24em}
+.subs{margin-bottom:14px}.subs button{font-size:.9rem}.banner.sub{min-height:150px;margin-bottom:16px}.banner.sub .emo{font-size:2.4rem;position:relative}.banner.sub h1{margin:4px 0}.banner[data-cat=salud]{filter:hue-rotate(95deg) saturate(.8)}.banner[data-cat=aprender]{filter:hue-rotate(-75deg)}.banner[data-cat=finanzas]{filter:hue-rotate(45deg) saturate(.9)}.banner[data-cat] .emo,.banner[data-cat] h1{filter:none}textarea[data-nota]{width:100%;box-sizing:border-box}
