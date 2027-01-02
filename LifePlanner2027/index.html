@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Auralix Life Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilos.css"></head><body>
+<main class="caja"></main><footer class="caja"><!--auralix--><style>.hx-p{width:100%;flex:0 0 100%;display:flex;justify-content:center;margin:20px 0 0;position:relative;z-index:1}
+.hx-p a.hx.hx{display:grid;gap:4px;justify-items:center;padding:8px 0;color:inherit;text-decoration:none;font-size:14px;line-height:1.4;letter-spacing:normal;text-transform:none;opacity:1;max-width:100%}
+.hx-p .hx .hx-by{display:flex;align-items:center;gap:12px}
+.hx-p .hx svg{flex:none;width:124px;height:20px;margin:0;fill:none;stroke-width:12;overflow:visible}
+.hx-p .hx .hx-x{stroke:var(--ac)}
+.hx-p .hx .hx-ad{font-weight:600;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:4px}
+.hx-p .hx:hover .hx-ad{text-decoration-thickness:3px}
+.hx-p .hx-es{display:none}html:lang(es) .hx-p .hx-es{display:inline}html:lang(es) .hx-p .hx-en{display:none}</style><div class="hx-p"><a class="hx" href="https://auralixstudio.com/" target="_blank" rel="noopener"><span class="hx-by"><span class="hx-en">Created by</span><span class="hx-es">Creado por</span><svg viewBox="-2 -4 680 110" width="124" height="20" fill="none" stroke-width="12" stroke-miterlimit="10" role="img" aria-label="Auralix"><path stroke="currentColor" d="M6 98L44 14L82 98M118 0V58Q118 94 153 94Q188 94 188 58V0M224 100V6H264Q292 6 292 33Q292 60 264 60H224M260 60L294 100M328 98L366 14L404 98M440 0V94H496M528 0V100M570 4L609.58 50L570 96"/><path class="hx-x" d="M670 4L630.42 50L670 96"/></svg></span><span class="hx-ad"><span class="hx-en">Need a website for your business too?</span><span class="hx-es">¿También necesitás un website para tu negocio?</span></span></a></div><!--/auralix--></footer>
+<script src="i18n.js"></script>
+<script>
+const anio=new Date().getFullYear();
+function pinta(){document.documentElement.lang=IDI;
+const F=[['🌸',L('Hábitos con sakura','Habits with a sakura'),L('Marcá tu día y mirá cómo florece.','Tick your day and watch it bloom.')],
+['🎯',L('Metas y bingo','Goals and bingo'),L('Del año, del mes y un cartón de retos.','Yearly, monthly and a challenge card.')],
+['📖',L('Diario y ánimo','Journal and mood'),L('Cómo dormiste, cómo te sentís y qué pasó.','How you slept, how you feel and what happened.')],
+['💸',L('Gastos','Expenses'),L('En qué se va la plata, en tu moneda.','Where money goes, in your currency.')],
+['📚',L('Libros','Books'),L('Lo que leíste y lo que querés leer.','What you read and want to read.')],
+['🧩',L('A tu medida','Your way'),L('Prendé solo los módulos que usás.','Turn on only the modules you use.')]];
+document.querySelector('main').innerHTML=`<div class="cab">${marca()}<button id="idi">${L('English','Español')}</button></div>
+<section style="text-align:center;padding:48px 0"><h1>${L('Tu año, en un solo lugar','Your year, in one place')}</h1><p class="m">Life Planner ${anio} · ${L('en español e inglés, en el celu y la compu','in Spanish and English, on phone and computer')}</p><a class="btn p" href="app.html">${L('Probar la demo','Try the demo')}</a></section>
+<div class="grilla">${F.map(([e,t,d])=>`<article class="card"><h2>${e} ${t}</h2><p class="m">${d}</p></article>`).join('')}</div>
+<section class="card" style="text-align:center;margin-top:20px"><h2>${L('Precio de lanzamiento','Launch price')}</h2><p class="precio"><s>USD 19</s> USD 12</p><p class="m">${L('Pago único por el año. En Argentina: $ 15.000.','One payment for the year. In Argentina: ARS 15,000.')}</p><button class="p" disabled>${L('Preventa: muy pronto','Pre-sale: coming soon')}</button></section>`;
+document.getElementById('idi').onclick=()=>{IDI=L('en','es');guardarLS('alp-idioma',IDI);pinta()}}
+pinta();
+</script></body></html>
