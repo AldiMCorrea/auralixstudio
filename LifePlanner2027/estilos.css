@@ -49,3 +49,4 @@ nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-
 @keyframes gira{to{transform:rotate(360deg)}}
 @keyframes cae{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(30px,27vh) rotate(100deg) scaleX(.6)}50%{transform:translate(-14px,54vh) rotate(190deg)}75%{transform:translate(36px,81vh) rotate(280deg) scaleX(.6)}100%{transform:translate(6px,108vh) rotate(380deg)}}
 @media(prefers-reduced-motion:reduce){.flor-f{animation:none}.petalo{display:none}}
+.google{width:100%}

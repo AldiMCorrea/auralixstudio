@@ -69,6 +69,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.hab){const h=D.hab.find(v=>v.id==d.hab);h.d=h.d.includes(d.f)?h.d.filter(f=>f!=d.f):[...h.d,d.f]}
  else if(d.bingo){const c=D.bingo[d.bingo];if(c.x)c.ok=!c.ok;else{c.x=(prompt(L('Tu reto','Your challenge'))||'').slice(0,40)}}
  else if(d.paleta)D.paleta=d.paleta;
+ else if(d.acc=='google'){location.href=`${SB}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin+location.pathname)}`;return}
  else if(d.acc=='cambiar'){creando=!creando;return pinta()}
  else if(d.acc=='salir'){subir().then(()=>rpc('salir',{t:SES})).catch(()=>{}).finally(cerrar);return}
  else if(d.acc=='baja'){if(confirm(L('¿Borrar tu cuenta y todos tus datos? No se puede deshacer.','Delete your account and all your data? This cannot be undone.')))rpc('borrar_cuenta',{t:SES}).then(cerrar);return}
@@ -89,3 +90,4 @@ document.addEventListener('change',async e=>{const d=e.target.dataset;
   D={...vacio(),...limpia(n)};listo()}catch{alert(L('No pude leer esa copia.','I couldn’t read that copy.'))}}});
 pinta();
 if(SB&&SES)bajar().then(pinta).catch(()=>{});
+else if(SB&&G)entrarGoogle('');
