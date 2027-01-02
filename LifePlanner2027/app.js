@@ -21,6 +21,8 @@ function bienvenida(){return`<section class="card"><h1>${L('Armemos tu planner',
 <h2 style="margin-top:18px">${L('¿Qué querés usar?','What do you want to use?')}</h2><div class="fila">${Object.keys(MOD).map(m=>`<label class="btn"><input type="checkbox" name="m" value="${m}" checked> ${MOD[m][0]} ${nom(m)}</label>`).join('')}</div>
 <p class="m" id="aviso" role="alert"></p><button class="p">${L('Empezar','Start')}</button></form></section>`}
 
+// saludo de las copias personales, en el ingreso y al armar el planner
+const saludo=()=>ALP.nombre?`<section class="card saludo"><h1>🌸✨ ${L('Bienvenida','Welcome')}, ${ALP.nombre}, ${L('a tu','to your')} Life Planner 2027 ✨🌸</h1><p>🌷 ${L('Que este año florezcas a tu ritmo, un pétalo a la vez.','May you bloom this year at your own pace, one petal at a time.')} 💖</p></section>`:'';
 const VISTAS={
 inicio(){const h=new Date().getHours(),n=D.hab.filter(x=>x.d.includes(hoy())).length,ag=D.agua[hoy()]||0,flores=D.hab.reduce((s,x)=>s+x.d.length,0),d=dia();
  return`<div class="banner${D.foto?' con-foto':''}"><i></i><i></i><i></i>${D.foto?'<img alt="" id="fondo">':''}<h1>${h<12?L('Buen día','Good morning'):h<20?L('Buenas tardes','Good afternoon'):L('Buenas noches','Good evening')}, ${esc(D.nombre)}</h1>
@@ -46,8 +48,8 @@ ajustes(){return`<section class="card"><h2>${L('Ajustes','Settings')}</h2><div c
 function pinta(){document.documentElement.lang=IDI;document.documentElement.dataset.tema=D.tema;document.documentElement.dataset.paleta=D.paleta;
  $('#marca').innerHTML=marca()+(ALP.edicion?`<div class="m"><b>${L('Edición','Edition')} #${ALP.edicion}</b> · ${L('hecho para','made for')} ${ALP.nombre}</div>`:'');
  $('#demo').textContent=SB?'':L('Demo: se guarda solo en este navegador','Demo: saved only in this browser');
- if(SB&&!SES){$('#nav').innerHTML=idiomas();fondo(true);app.innerHTML=acceso();return}
- if(!D.listo){$('#nav').innerHTML=idiomas();fondo(true);app.innerHTML=bienvenida();return}
+ if(SB&&!SES){$('#nav').innerHTML=idiomas();fondo(true);app.innerHTML=saludo()+acceso();return}
+ if(!D.listo){$('#nav').innerHTML=idiomas();fondo(true);app.innerHTML=saludo()+bienvenida();return}
  const v=['inicio',...Object.keys(MOD).filter(m=>D.mod.includes(m)),'ajustes'];if(!v.includes(VISTA))VISTA='inicio';
  $('#nav').innerHTML=v.map(k=>`<button data-vista="${k}" aria-pressed="${k==VISTA}">${MOD[k]?MOD[k][0]+' '+nom(k):k=='inicio'?'🏠 '+L('Inicio','Home'):'⚙️ '+L('Ajustes','Settings')}</button>`).join('');
  app.innerHTML=VISTAS[VISTA]();fondo(VISTA=='ajustes');
