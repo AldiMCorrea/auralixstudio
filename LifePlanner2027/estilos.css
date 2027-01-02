@@ -51,3 +51,4 @@ nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-
 @media(prefers-reduced-motion:reduce){.flor-f{animation:none}.petalo{display:none}}
 .google{width:100%}
 .saludo{text-align:center;margin-bottom:14px}.saludo h1{font-size:clamp(1.8rem,6vw,2.8rem);font-style:italic}
+.logo{display:inline-grid;gap:5px;justify-items:center;font-weight:600;font-size:13px;letter-spacing:.24em;line-height:1;white-space:nowrap}.logo svg{display:block;width:150px;height:25px}.logo>span{margin-right:-.24em}
